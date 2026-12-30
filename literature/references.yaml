@@ -1,0 +1,1660 @@
+schema_version: "1.0"
+references:
+  - id: REF-GEDDES-2022
+    title: Postural orthostatic tachycardia syndrome explained using a baroreflex response model
+    authors: [Justen R. Geddes, Johnny T. Ottesen, Jesper Mehlsen, Mette S. Olufsen]
+    year: 2022
+    journal: Journal of the Royal Society Interface
+    volume: "19"
+    issue: "193"
+    pages: "20220220"
+    doi: 10.1098/rsif.2022.0220
+    pmid: "36000360"
+    pmcid: PMC9399868
+    url: https://pubmed.ncbi.nlm.nih.gov/36000360/
+    study_type: Computational cardiovascular modeling
+    population: Model parameterized against POTS and control orthostatic observations
+    relevant_findings: Closed-loop compartments and sigmoidal baroreflex control can reproduce orthostatic tachycardia and phenotype-specific dynamics.
+    limitations: Model structure and parameter sensitivity are not independent clinical validation; archived OCPE metadata had an inconsistent PMID, corrected against PubMed.
+    diseases: [POTS]
+  - id: REF-RAJ-2005
+    title: Renin-aldosterone paradox and perturbed blood volume regulation underlying postural tachycardia syndrome
+    authors: [Satish R. Raj, Italo Biaggioni, Perry C. Yamhure, Bonnie K. Black, Sachin Y. Paranjape, David W. Byrne, David Robertson]
+    year: 2005
+    journal: Circulation
+    volume: "111"
+    issue: "13"
+    pages: "1574-1582"
+    doi: 10.1161/01.CIR.0000160356.97313.5D
+    url: https://www.ahajournals.org/doi/10.1161/01.CIR.0000160356.97313.5d
+    study_type: Controlled clinical physiology study
+    population: 15 POTS patients and 14 healthy controls
+    sample_size: 29
+    pmid: "15781744"
+    measured_variables: [plasma volume, red-cell volume, renin activity, aldosterone]
+    relevant_findings: POTS plasma volume 2348±438 versus 2823±480 mL in controls; mean plasma-volume deficit 334±187 mL (12.8±7.6% of ideal).
+    limitations: Small selected cohort; plasma-volume deficit is not equivalent to the model's stressed-volume scaling factor.
+    diseases: [POTS]
+  - id: REF-LOW-2009
+    title: Postural tachycardia syndrome (POTS)
+    authors: [Phillip A. Low, Paola Sandroni, Michael Joyner, Win-Kuang Shen]
+    year: 2009
+    journal: Journal of Cardiovascular Electrophysiology
+    volume: "20"
+    issue: "3"
+    pages: "352-358"
+    doi: 10.1111/j.1540-8167.2008.01407.x
+    url: https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-8167.2008.01407.x
+    study_type: Mechanistic clinical review
+    relevant_findings: Reviews heterogeneous neuropathic, hypovolemic and hyperadrenergic contributions and compensatory orthostatic tachycardia.
+    limitations: Narrative synthesis; subtype boundaries overlap.
+    diseases: [POTS]
+  - id: REF-SHELDON-2015
+    title: 2015 Heart Rhythm Society expert consensus statement on the diagnosis and treatment of postural tachycardia syndrome, inappropriate sinus tachycardia, and vasovagal syncope
+    authors: [Robert S. Sheldon, Blair P. Grubb, Brian Olshansky, et al.]
+    year: 2015
+    journal: Heart Rhythm
+    volume: "12"
+    issue: "6"
+    pages: "e41-e63"
+    doi: 10.1016/j.hrthm.2015.03.029
+    pmid: "25980576"
+    url: https://pubmed.ncbi.nlm.nih.gov/25980576/
+    study_type: Expert consensus statement
+    relevant_findings: Defines sustained orthostatic heart-rate criteria and the absence of orthostatic hypotension used for scenario checks, not as evidence of model validity.
+    limitations: Consensus diagnostic criterion rather than a physiological effect-size estimate.
+    diseases: [POTS]
+  - id: REF-MUENTER-2005
+    title: Baroreflex control of muscle sympathetic nerve activity in postural orthostatic tachycardia syndrome
+    authors: [N. Muenter Swift, N. Charkoudian, et al.]
+    year: 2005
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    doi: 10.1152/ajpheart.01243.2004
+    url: https://journals.physiology.org/doi/abs/10.1152/ajpheart.01243.2004
+    study_type: Clinical autonomic physiology study
+    measured_variables: [muscle sympathetic nerve activity, blood pressure, heart rate]
+    relevant_findings: Supports baroreflex and sympathetic compensation as measurable POTS mechanisms while showing physiological heterogeneity.
+    limitations: Does not justify a universal baroreflex gain or a single POTS mechanism.
+    diseases: [POTS]
+  - id: REF-STEWART-2003
+    title: Local vascular responses affecting blood flow in postural tachycardia syndrome
+    authors: [Julian M. Stewart, Marvin S. Medow, et al.]
+    year: 2003
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    doi: 10.1152/ajpheart.00429.2003
+    url: https://journals.physiology.org/doi/abs/10.1152/ajpheart.00429.2003
+    study_type: Clinical vascular physiology study
+    measured_variables: [peripheral blood flow, vascular resistance, venous pooling]
+    relevant_findings: Regional vascular abnormalities and impaired vasoconstriction support a neuropathic pooling phenotype.
+    limitations: Regional measurements cannot directly identify lumped whole-body compliance.
+    diseases: [POTS]
+  - id: REF-FU-2018
+    title: Exercise and non-pharmacological treatment of POTS
+    authors: [Qi Fu, Benjamin D. Levine]
+    year: 2018
+    journal: Autonomic Neuroscience
+    volume: "215"
+    pages: "20-27"
+    pmcid: PMC6289756
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6289756/
+    study_type: Clinical review
+    relevant_findings: Reviews blood volume, venous pooling, stroke volume and exercise responses relevant to model interpretation.
+    limitations: Treatment effects are outside this assignment; no treatment recommendations are encoded.
+    diseases: [POTS]
+  - id: REF-ROWE-1999
+    title: Orthostatic intolerance and chronic fatigue syndrome associated with Ehlers-Danlos syndrome
+    authors: [Peter C. Rowe, David F. Barron, Hugh Calkins, Irene H. Maumenee, et al.]
+    year: 1999
+    journal: Journal of Pediatrics
+    volume: "135"
+    issue: "4"
+    pages: "494-499"
+    doi: 10.1016/S0022-3476(99)70173-3
+    url: https://www.sciencedirect.com/science/article/pii/S0022347699701733
+    study_type: Clinical case series
+    population: 12 patients with EDS, chronic fatigue and orthostatic intolerance
+    sample_size: 12
+    pmid: "10518084"
+    relevant_findings: Establishes a clinical association between EDS, orthostatic intolerance and fatigue; does not establish a vascular-compliance parameter.
+    limitations: Early terminology and selected clinical sample; association is not causal proof of connective-tissue-mediated pooling.
+    diseases: [EDS, hEDS, ME/CFS]
+  - id: REF-CELLETTI-2017
+    title: Orthostatic intolerance and postural orthostatic tachycardia syndrome in joint hypermobility syndrome/Ehlers-Danlos syndrome, hypermobility type
+    authors: [C. Celletti, F. Camerota, M. Castori, et al.]
+    year: 2017
+    journal: BioMed Research International
+    pages: "9161865"
+    doi: 10.1155/2017/9161865
+    url: https://onlinelibrary.wiley.com/doi/abs/10.1155/2017/9161865
+    study_type: Clinical observational study
+    relevant_findings: Supports co-occurrence of hypermobility-spectrum disease and autonomic/orthostatic abnormalities.
+    limitations: Observational design and historical diagnostic categories; not generalizable to every EDS subtype.
+    diseases: [hEDS, POTS]
+  - id: REF-MILLER-2020
+    title: Arterial elasticity in Ehlers-Danlos syndromes
+    authors: [A. J. Miller, J. R. Schubart, T. Sheehan, R. Bascom, et al.]
+    year: 2020
+    journal: Genes
+    volume: "11"
+    issue: "1"
+    pages: "55"
+    doi: 10.3390/genes11010055
+    url: https://www.mdpi.com/2073-4425/11/1/55
+    study_type: Cross-sectional vascular mechanics study with external reference values
+    population: 60 people with EDS, including 13 with hypermobile EDS; no contemporaneous healthy control group
+    sample_size: 60
+    pmid: "31947929"
+    pmcid: PMC7016526
+    measured_variables: [central and peripheral pulse-wave velocity, orthostatic vital signs]
+    relevant_findings: Central PWV was lower than published healthy reference values; PWV did not correlate with standing HR/BP changes and did not differ across EDS types. No venous-compliance value for hEDS is supplied.
+    limitations: Arterial elasticity cannot be substituted for peripheral venous compliance; heterogeneous subtypes and non-contemporaneous reference values.
+    diseases: [EDS, hEDS]
+  - id: REF-IOM-2015
+    title: "Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness"
+    authors: [Institute of Medicine Committee on Diagnostic Criteria for ME/CFS]
+    year: 2015
+    journal: National Academies Press
+    doi: 10.17226/19012
+    pmid: "25695122"
+    isbn: "978-0-309-31689-7"
+    url: https://doi.org/10.17226/19012
+    study_type: Consensus evidence review
+    relevant_findings: PEM is a core disease feature with delayed exacerbation and prolonged recovery; repeated CPET abnormalities are reviewed.
+    limitations: Consensus synthesis rather than primary dynamic data.
+    diseases: [ME/CFS]
+  - id: REF-STUSSMAN-2020
+    title: Characterization of post-exertional malaise in patients with myalgic encephalomyelitis/chronic fatigue syndrome
+    authors: [Barbara Stussman, Ashley Williams, Joseph Snow, et al.]
+    year: 2020
+    journal: Frontiers in Neurology
+    volume: "11"
+    pages: "1025"
+    doi: 10.3389/fneur.2020.01025
+    url: https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2020.01025/full
+    study_type: Qualitative focus-group study
+    population: ME/CFS patients in nine NIH focus groups
+    sample_size: 43
+    relevant_findings: After daily activity, PEM onset was commonly 12–48 h, peak around 48 h and duration 2–7 days; after CPET most respondents reported onset within 24 h and peak within 72 h.
+    limitations: Recall-based qualitative data; temporal windows constrain phenomenology rather than identifying molecular dynamics.
+    diseases: [ME/CFS]
+  - id: REF-KELLER-2014
+    title: Inability of myalgic encephalomyelitis/chronic fatigue syndrome patients to reproduce VO2peak indicates functional impairment
+    authors: [Betsy A. Keller, J. Luke Pryor, Ludovic Giloteaux]
+    year: 2014
+    journal: Journal of Translational Medicine
+    volume: "12"
+    pages: "104"
+    doi: 10.1186/1479-5876-12-104
+    pmid: "24755065"
+    pmcid: PMC4004422
+    study_type: Prospective repeated-CPET case series
+    sample_size: 22
+    relevant_findings: Day-2 VO2peak declined 13.8%, peak work 12.5%, and work at ventilatory threshold 21.3% on tests 24 h apart.
+    limitations: No control group and only patients able to complete maximal testing.
+    diseases: [ME/CFS]
+  - id: REF-SNELL-2013
+    title: Discriminative validity of metabolic and workload measurements for identifying people with chronic fatigue syndrome
+    authors: [Christopher R. Snell, Staci R. Stevens, Todd E. Davenport, J. Mark Van Ness]
+    year: 2013
+    journal: Physical Therapy
+    volume: "93"
+    issue: "11"
+    pages: "1484-1492"
+    doi: 10.2522/ptj.20110368
+    pmid: "23813081"
+    study_type: Repeated-CPET case-control study
+    sample_size: 61
+    relevant_findings: Fifty-one CFS participants had lower day-2 VO2 and workload than ten controls despite similar day-1 findings.
+    limitations: Small all-female control group and spectrum bias toward participants able to complete CPET.
+    diseases: [ME/CFS]
+  - id: REF-KELLER-2024
+    title: Cardiopulmonary and metabolic responses during a 2-day CPET in myalgic encephalomyelitis/chronic fatigue syndrome
+    authors: [B. Keller, C. N. Receno, C. J. Franconi, et al.]
+    year: 2024
+    journal: Journal of Translational Medicine
+    volume: "22"
+    pages: "627"
+    doi: 10.1186/s12967-024-05410-5
+    pmid: "38965566"
+    pmcid: PMC11229500
+    study_type: Multisite repeated-CPET case-control study
+    sample_size: 155
+    relevant_findings: Eighty-four ME/CFS and seventy-one sedentary controls showed group differences in day-2 reproducibility; ME/CFS VO2 declined 5.3% at peak and 6.7% at ventilatory threshold.
+    limitations: Effect sizes vary across cohorts and negative replications exist; use ranges and uncertainty rather than a universal decrement.
+    diseases: [ME/CFS]
+  - id: REF-JOSEPH-2021
+    title: Insights from invasive cardiopulmonary exercise testing of patients with myalgic encephalomyelitis/chronic fatigue syndrome
+    authors: [Phillip Joseph, C. Arevalo, R. K. F. Oliveira, et al.]
+    year: 2021
+    journal: CHEST
+    volume: "160"
+    issue: "2"
+    pages: "642-651"
+    doi: 10.1016/j.chest.2021.01.082
+    pmid: "33577778"
+    pmcid: PMC8727854
+    study_type: Retrospective invasive-CPET case-control study
+    sample_size: 196
+    relevant_findings: Exercise right-atrial pressure was 1.9±2 versus 8.3±1.5 mmHg; selected high-flow participants had impaired systemic oxygen extraction.
+    limitations: Cohort preselected for low right-atrial pressure; prevalence in unselected ME/CFS cannot be inferred.
+    diseases: [ME/CFS]
+  - id: REF-VANCAMPEN-2020
+    title: Cerebral blood flow is reduced in ME/CFS during head-up tilt testing even in the absence of hypotension or tachycardia
+    authors: [C. L. M. C. van Campen, F. W. A. Verheugt, P. C. Rowe, F. C. Visser]
+    year: 2020
+    journal: Clinical Neurophysiology Practice
+    volume: "5"
+    pages: "50-58"
+    doi: 10.1016/j.cnp.2020.01.003
+    pmid: "32140630"
+    pmcid: PMC7044650
+    study_type: Controlled tilt-table Doppler study
+    sample_size: 473
+    relevant_findings: End-tilt cerebral blood flow reduction averaged 26% in 429 ME/CFS patients versus 7% in 44 controls, including reduction with normal HR/BP responses.
+    limitations: Single-center extracranial Doppler surrogate; the model's cerebral-flow index is not a direct Doppler reconstruction.
+    diseases: [ME/CFS]
+  - id: REF-VANCAMPEN-2021
+    title: Cerebral blood flow remains reduced after tilt testing in myalgic encephalomyelitis/chronic fatigue syndrome patients
+    authors: [C. L. M. C. van Campen, P. C. Rowe, F. C. Visser]
+    year: 2021
+    journal: Clinical Neurophysiology Practice
+    volume: "6"
+    pages: "245-255"
+    doi: 10.1016/j.cnp.2021.09.001
+    pmid: "34667909"
+    pmcid: PMC8505270
+    study_type: Tilt-recovery clinical case series
+    relevant_findings: Cerebral-flow recovery after return to supine was incomplete despite cardiac-index normalization.
+    limitations: No healthy recovery-phase control group; exact recovery time constants require calibration.
+    diseases: [ME/CFS]
+  - id: REF-WALITT-2024
+    title: Deep phenotyping of post-infectious myalgic encephalomyelitis/chronic fatigue syndrome
+    authors: [Brian Walitt, K. Singh, S. R. LaMunion, et al.]
+    year: 2024
+    journal: Nature Communications
+    volume: "15"
+    pages: "1293"
+    doi: 10.1038/s41467-024-45107-3
+    pmid: "38383456"
+    pmcid: PMC10881493
+    study_type: Deep-phenotyping case-control study
+    sample_size: 38
+    relevant_findings: Seventeen PI-ME/CFS and twenty-one controls showed autonomic and exertional differences; no resting mitochondrial defect was detected.
+    limitations: Small ambulatory cohort; findings constrain dynamic rather than universal resting metabolic models.
+    diseases: [ME/CFS]
+  - id: REF-NAVIAUX-2016
+    title: Metabolic features of chronic fatigue syndrome
+    authors: [Robert K. Naviaux, Jane C. Naviaux, Kefeng Li, et al.]
+    year: 2016
+    journal: Proceedings of the National Academy of Sciences
+    volume: "113"
+    issue: "37"
+    pages: "E5472-E5480"
+    doi: 10.1073/pnas.1607571113
+    pmid: "27573827"
+    pmcid: PMC5027464
+    study_type: Targeted plasma metabolomics case-control study
+    sample_size: 84
+    relevant_findings: Reports a hypometabolic plasma signature in forty-five CFS participants versus thirty-nine controls.
+    limitations: Resting metabolite associations do not identify cellular causal dynamics and require independent replication.
+    diseases: [ME/CFS]
+  - id: REF-THAWEETHAI-2023
+    title: Development of a definition of postacute sequelae of SARS-CoV-2 infection
+    authors: [Tanayott Thaweethai, Sarah E. Jolley, Elizabeth W. Karlson, et al.]
+    year: 2023
+    journal: JAMA
+    volume: "329"
+    issue: "22"
+    pages: "1934-1946"
+    doi: 10.1001/jama.2023.8823
+    pmid: "37278994"
+    pmcid: PMC10214179
+    study_type: Prospective multicenter observational cohort
+    sample_size: 9764
+    relevant_findings: RECOVER identified symptom-defined heterogeneity and PEM as a highly weighted PASC feature.
+    limitations: Symptom definitions do not identify physiological mechanism or a single Long COVID phenotype.
+    diseases: [Long COVID]
+  - id: REF-DAVIS-2023
+    title: "Long COVID: major findings, mechanisms and recommendations"
+    authors: [Hannah E. Davis, Lisa McCorkell, Julia M. Vogel, Eric J. Topol]
+    year: 2023
+    journal: Nature Reviews Microbiology
+    volume: "21"
+    issue: "3"
+    pages: "133-146"
+    doi: 10.1038/s41579-022-00846-2
+    pmid: "36639608"
+    study_type: Narrative mechanistic review
+    relevant_findings: Synthesizes autonomic, endothelial, immune, metabolic and PEM evidence and their overlap with ME/CFS.
+    limitations: Narrative synthesis; emerging hypotheses must not be promoted to established causal mechanisms.
+    diseases: [Long COVID]
+  - id: REF-SINGH-2022
+    title: "Persistent exertional intolerance after COVID-19: insights from invasive cardiopulmonary exercise testing"
+    authors: [Inderjit Singh, Phillip Joseph, Paul M. Heerdt, et al.]
+    year: 2022
+    journal: CHEST
+    volume: "161"
+    issue: "1"
+    pages: "54-63"
+    doi: 10.1016/j.chest.2021.08.010
+    pmid: "34389297"
+    pmcid: PMC8354807
+    study_type: Invasive-CPET case-control study
+    sample_size: 20
+    relevant_findings: Ten post-COVID participants had extraction 0.49±0.1 versus 0.78±0.1 in ten controls with preserved peak cardiac index.
+    limitations: Very small referral-selected sample; 0.49 is not a population-wide Long COVID parameter.
+    diseases: [Long COVID]
+  - id: REF-DURSTENFELD-2022
+    title: Use of cardiopulmonary exercise testing to evaluate Long COVID-19 symptoms in adults
+    authors: [Matthew S. Durstenfeld, K. Sun, P. Tahir, et al.]
+    year: 2022
+    journal: JAMA Network Open
+    volume: "5"
+    issue: "10"
+    pages: "e2236057"
+    doi: 10.1001/jamanetworkopen.2022.36057
+    pmid: "36223120"
+    pmcid: PMC9557896
+    study_type: Systematic review and meta-analysis
+    sample_size: 2160
+    relevant_findings: Thirty-eight studies showed 4.9 mL/kg/min lower exercise capacity in symptomatic Long COVID; peripheral extraction, chronotropic and ventilatory patterns varied.
+    limitations: Heterogeneous studies and few controlled longitudinal designs.
+    diseases: [Long COVID]
+  - id: REF-APPELMAN-2024
+    title: Muscle abnormalities worsen after post-exertional malaise in long COVID
+    authors: [B. Appelman, B. T. Charlton, R. P. Goulding, et al.]
+    year: 2024
+    journal: Nature Communications
+    volume: "15"
+    pages: "17"
+    doi: 10.1038/s41467-023-44432-3
+    pmid: "38177128"
+    pmcid: PMC10766651
+    study_type: Longitudinal exercise-provocation case-control study
+    sample_size: 46
+    relevant_findings: Twenty-five Long COVID participants with PEM and twenty-one controls showed exertion-related metabolic and muscle-tissue abnormalities and next-day PEM.
+    limitations: Observational tissue findings do not prove microclot or mitochondrial causality; post-exercise pathology interpretation is debated.
+    diseases: [Long COVID]
+  - id: REF-HAFFKE-2022
+    title: Endothelial dysfunction and altered endothelial biomarkers in patients with post-COVID-19 syndrome and chronic fatigue syndrome
+    authors: [M. Haffke, H. Freitag, G. Rudolf, M. Seifert, et al.]
+    year: 2022
+    journal: Journal of Translational Medicine
+    doi: 10.1186/s12967-022-03346-2
+    url: https://link.springer.com/article/10.1186/s12967-022-03346-2
+    study_type: Clinical endothelial biomarker study
+    relevant_findings: Supports endothelial involvement in selected post-COVID and ME/CFS groups.
+    limitations: Biomarker associations do not determine whole-body vascular resistance or microvascular flow.
+    diseases: [Long COVID, ME/CFS]
+  - id: REF-PRETORIUS-2021
+    title: Persistent clotting protein pathology in Long COVID/post-acute sequelae of COVID-19 is accompanied by increased levels of antiplasmin
+    authors: [E. Pretorius, M. Vlok, C. Venter, et al.]
+    year: 2021
+    journal: Cardiovascular Diabetology
+    volume: "20"
+    pages: "172"
+    doi: 10.1186/s12933-021-01359-7
+    pmid: "34425843"
+    study_type: Laboratory case-control study
+    relevant_findings: Reports anomalous fibrin(ogen) amyloid deposits and increased antiplasmin.
+    limitations: Measurement standardization and causal relevance to symptoms remain unresolved; kept exploratory.
+    diseases: [Long COVID]
+  - id: REF-WIRTH-2020
+    title: A unifying hypothesis of the pathophysiology of ME/CFS recognising findings of autoantibodies against beta2-adrenergic receptors
+    authors: [Klaus Wirth, Carmen Scheibenbogen]
+    year: 2020
+    journal: Autoimmunity Reviews
+    volume: "19"
+    issue: "6"
+    pages: "102527"
+    doi: 10.1016/j.autrev.2020.102527
+    pmid: "32247028"
+    study_type: Hypothesis review
+    relevant_findings: Proposes links among autonomic dysregulation, perfusion and metabolic downregulation.
+    limitations: Explicit hypothesis; autoantibody findings and causal chain are not uniformly replicated.
+    diseases: [ME/CFS]
+  - id: REF-FU-2010
+    title: Cardiac origins of the postural orthostatic tachycardia syndrome
+    authors: [Qi Fu, Tiffany B. VanGundy, M. M. Galbreath, et al.]
+    year: 2010
+    journal: Journal of the American College of Cardiology
+    volume: "55"
+    issue: "25"
+    pages: "2858-2868"
+    doi: 10.1016/j.jacc.2010.02.043
+    pmid: "20579544"
+    pmcid: PMC2914315
+    url: https://pubmed.ncbi.nlm.nih.gov/20579544/
+    study_type: Case-control physiology study with exercise intervention
+    population: 27 POTS patients and 16 controls at baseline; 19 patients completed training
+    sample_size: 43
+    measured_variables: [blood volume, left-ventricular mass, stroke volume, cardiac output, orthostatic heart rate]
+    relevant_findings: Baseline blood volume was 60 mL/kg [54,64] versus 71 mL/kg [65,78] and LV mass 1.26 g/kg [1.12,1.37] versus 1.45 g/kg [1.34,1.57]; training increased both and reduced upright HR.
+    limitations: Selected cohort and intervention completers; association and reversibility do not prove universal deconditioning causality.
+    diseases: [POTS]
+  - id: REF-JACOB-2000
+    title: The neuropathic postural tachycardia syndrome
+    authors: [Girris Jacob, Fernando Costa, John R. Shannon, et al.]
+    year: 2000
+    journal: New England Journal of Medicine
+    volume: "343"
+    issue: "14"
+    pages: "1008-1014"
+    doi: 10.1056/NEJM200010053431404
+    pmid: "11018167"
+    url: https://pubmed.ncbi.nlm.nih.gov/11018167/
+    study_type: Mechanistic case-control study
+    population: 12 patients selected for neuropathic POTS and 10 controls
+    sample_size: 22
+    relevant_findings: Supports partial sympathetic/sudomotor denervation and impaired peripheral vasoconstriction in a selected neuropathic subgroup.
+    limitations: Small selected sample; does not estimate prevalence or justify neuropathy in every POTS configuration.
+    diseases: [POTS]
+  - id: REF-GIBBONS-2013
+    title: Structural and functional small fiber abnormalities in the neuropathic postural tachycardia syndrome
+    authors: [Christopher H. Gibbons, et al.]
+    year: 2013
+    journal: PLOS ONE
+    volume: "8"
+    issue: "12"
+    pages: e84716
+    doi: 10.1371/journal.pone.0084716
+    pmid: "24386408"
+    pmcid: PMC3868615
+    study_type: Mechanistic case-control study
+    population: 24 neuropathic POTS patients and 10 controls
+    sample_size: 34
+    relevant_findings: Skin-biopsy and sudomotor findings provide structural and functional evidence of small-fiber abnormalities in neuropathic POTS.
+    limitations: Selected neuropathic sample and small control group; does not establish the entire causal pathway to tachycardia.
+    diseases: [POTS]
+  - id: REF-THIEBEN-2007
+    title: "Postural orthostatic tachycardia syndrome: the Mayo Clinic experience"
+    authors: [M. J. Thieben, P. Sandroni, D. M. Sletten, et al.]
+    year: 2007
+    journal: Mayo Clinic Proceedings
+    volume: "82"
+    issue: "3"
+    pages: "308-313"
+    doi: 10.4065/82.3.308
+    pmid: "17352367"
+    study_type: Retrospective tertiary-clinic cohort
+    sample_size: 152
+    relevant_findings: Reported overlapping neuropathic, hypovolemic and hyperadrenergic features; cohort fractions are not universal population probabilities.
+    limitations: Retrospective referral sample with potentially non-uniform testing and treatment/diet confounding.
+    diseases: [POTS]
+  - id: REF-DELPOZZI-2014
+    title: Reduced cerebral blood flow with orthostasis precedes hypocapnic hyperpnea and sympathetic activation in postural tachycardia syndrome
+    authors: [Andrew T. Del Pozzi, et al.]
+    year: 2014
+    journal: Hypertension
+    doi: 10.1161/HYPERTENSIONAHA.113.02266
+    pmid: "24711524"
+    pmcid: PMC3973409
+    study_type: Controlled orthostatic physiology study
+    measured_variables: [cerebral blood-flow velocity, end-tidal carbon dioxide, sympathetic activity]
+    relevant_findings: Supports early reduction of cerebral flow/velocity during orthostasis in POTS and motivates a distinct cerebral-flow output.
+    limitations: Small cohort; Doppler velocity is not necessarily volumetric CBF and ventilation/sympathetic confounding remains.
+    diseases: [POTS]
+  - id: REF-GAZIT-2003
+    title: Dysautonomia in the joint hypermobility syndrome
+    authors: [Y. Gazit, A. M. Nahir, R. Grahame, G. Jacob]
+    year: 2003
+    journal: American Journal of Medicine
+    volume: "115"
+    issue: "1"
+    pages: "33-40"
+    doi: 10.1016/S0002-9343(03)00235-3
+    pmid: "12867232"
+    study_type: Controlled clinical autonomic study
+    population: 48 JHS patients and 30 controls by questionnaire; 27 and 21 underwent autonomic testing
+    sample_size: 78
+    relevant_findings: Orthostatic intolerance was common in the selected JHS cohort and adrenergic hyperresponsiveness was observed.
+    limitations: Historical JHS criteria and referral confounding; cannot isolate connective-tissue mechanisms from pain, activity or adrenergic sensitivity.
+    diseases: [hEDS, POTS]
+  - id: REF-DEWANDELE-2014
+    title: Dysautonomia and its underlying mechanisms in the hypermobility type of Ehlers-Danlos syndrome
+    authors: [I. De Wandele, et al.]
+    year: 2014
+    journal: Seminars in Arthritis and Rheumatism
+    doi: 10.1016/j.semarthrit.2013.12.006
+    pmid: "24507822"
+    study_type: Controlled cross-sectional autonomic study
+    population: 39 women with EDS-HT and 35 age-matched controls
+    sample_size: 74
+    relevant_findings: Reports autonomic abnormalities including Valsalva and tilt responses in EDS-HT.
+    limitations: Female-only historical EDS-HT cohort; cross-sectional design and residual medication, pain and activity confounding.
+    diseases: [hEDS, POTS]
+  - id: REF-ROMA-2018
+    title: Postural tachycardia syndrome and other forms of orthostatic intolerance in Ehlers-Danlos syndrome
+    authors: [M. Roma, C. L. Marden, I. De Wandele, C. A. Francomano, P. C. Rowe]
+    year: 2018
+    journal: Autonomic Neuroscience
+    volume: "215"
+    pages: "89-96"
+    doi: 10.1016/j.autneu.2018.02.006
+    pmid: "29519641"
+    study_type: Narrative clinical review
+    relevant_findings: Synthesizes venous pooling, neuropathy, deconditioning, pain and medication hypotheses without reducing hEDS-associated OI to one mechanism.
+    limitations: Not a systematic review; underlying cohorts use inconsistent JHS/EDS-HT/hEDS definitions.
+    diseases: [EDS, hEDS, POTS]
+  - id: REF-MILLER-POTS-2020
+    title: Prevalence of hypermobile Ehlers-Danlos syndrome in postural orthostatic tachycardia syndrome
+    authors: [A. J. Miller, et al.]
+    year: 2020
+    journal: Autonomic Neuroscience
+    volume: "224"
+    pages: "102637"
+    doi: 10.1016/j.autneu.2019.102637
+    pmid: "31954224"
+    pmcid: PMC7282488
+    study_type: Retrospective single-center prevalence study
+    sample_size: 91
+    relevant_findings: Approximately 31% of a selected POTS clinic cohort met hEDS criteria; this is a clinic comorbidity estimate, not a population prevalence.
+    limitations: Single-center referral and ascertainment bias; association does not identify a causal vascular parameter.
+    diseases: [hEDS, POTS]
+  - id: REF-CHENG-2017
+    title: Cardiovascular profile in postural orthostatic tachycardia syndrome and Ehlers-Danlos syndrome type III
+    authors: [J. L. Cheng, J. S. Au, J. C. Guzman, C. A. Morillo, M. J. MacDonald]
+    year: 2017
+    journal: Clinical Autonomic Research
+    volume: "27"
+    pages: "113-116"
+    doi: 10.1007/s10286-016-0392-4
+    pmid: "28005189"
+    study_type: Small case-control cardiovascular study
+    population: Nine POTS plus EDS-III patients were verified in the reviewed record
+    relevant_findings: Provides cautionary evidence against assuming a large arterial-stiffness abnormality in POTS plus EDS-III.
+    limitations: Very small historical-diagnosis sample; arterial stiffness is not venous capacitance and small venous effects cannot be excluded.
+    diseases: [hEDS, POTS]
+  - id: REF-TANEJA-2007
+    title: Differential effects of lower body negative pressure and upright tilt on splanchnic blood volume
+    authors:
+    - I. Taneja
+    - C. Moran
+    - M. S. Medow
+    - J. L. Glover
+    - L. D. Montgomery
+    - J. M. Stewart
+    year: 2007
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    volume: '292'
+    pages: H1420-H1426
+    doi: 10.1152/ajpheart.01096.2006
+    url: https://doi.org/10.1152/ajpheart.01096.2006
+    study_type: Small controlled human physiology study
+    measured_variables:
+    - segmental splanchnic blood volume
+    - thoracic impedance
+    - heart rate
+    - blood pressure
+    relevant_findings: Splanchnic segmental volume increased during 70-degree upright tilt but decreased
+      during lower-body negative pressure; tilt and LBNP are not interchangeable splanchnic stressors.
+    limitations: Impedance-based measurements are relative, not absolute regional blood volumes; small cohort.
+    diseases:
+    - POTS
+  - id: REF-STEWART-2004
+    title: Regional blood volume and peripheral blood flow in postural tachycardia syndrome
+    authors:
+    - J. M. Stewart
+    - L. D. Montgomery
+    year: 2004
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    volume: '287'
+    pages: H1319-H1327
+    pmcid: PMC4515760
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4515760/
+    study_type: Controlled adolescent tilt physiology study
+    measured_variables:
+    - regional blood volume
+    - peripheral blood flow
+    - heart rate
+    - blood pressure
+    relevant_findings: Adolescent POTS and control tilt data support region-specific rather than uniform
+      pooling, including splanchnic filling on upright tilt.
+    limitations: Adolescent values are not healthy-adult parameter defaults; impedance estimates are relative.
+    diseases:
+    - POTS
+  - id: REF-SMITH-1994
+    title: Hemodynamic response to the upright posture
+    authors:
+    - J. J. Smith
+    - C. M. Porth
+    - M. Erickson
+    year: 1994
+    journal: Journal of Clinical Pharmacology
+    volume: '34'
+    pages: 375-386
+    pmid: '8089249'
+    url: https://pubmed.ncbi.nlm.nih.gov/8089249/
+    study_type: Authoritative human physiology synthesis
+    measured_variables:
+    - central blood volume
+    - cardiac output
+    - stroke volume
+    - heart rate
+    relevant_findings: Synthesizes roughly 500-800 mL redistribution below the diaphragm and an approximately
+      20% early cardiac-output reduction on standing.
+    limitations: Protocol and population differences preclude using these as exact model targets; used only
+      as a broad plausibility anchor.
+    diseases:
+    - shared
+  - id: REF-ROWELL-1972
+    title: Importance of the splanchnic vascular bed in human blood pressure regulation
+    authors:
+    - L. B. Rowell
+    - J. M. R. Detry
+    - J. R. Blackmon
+    - C. Wyss
+    year: 1972
+    journal: Journal of Applied Physiology
+    volume: '32'
+    pages: 213-220
+    doi: 10.1152/jappl.1972.32.2.213
+    url: https://doi.org/10.1152/jappl.1972.32.2.213
+    study_type: Controlled invasive human physiology study
+    measured_variables:
+    - splanchnic blood volume
+    - arterial pressure
+    - cardiac output
+    relevant_findings: Pharmacologic splanchnic vasoconstriction measurably defends arterial pressure, supporting
+      a distinct splanchnic capacitance and resistance bed.
+    limitations: Small invasive cohort; absolute awake-human splanchnic compliance and resistance values
+      are not supplied.
+    diseases:
+    - shared
+  - id: REF-TANI-2000
+    title: Splanchnic-mesenteric capacitance bed in the postural tachycardia syndrome (POTS)
+    authors:
+    - H. Tani
+    - et al.
+    year: 2000
+    journal: Autonomic Neuroscience
+    volume: '86'
+    pages: 107-113
+    pmid: '11269915'
+    url: https://pubmed.ncbi.nlm.nih.gov/11269915/
+    study_type: Controlled clinical physiology study
+    measured_variables:
+    - splanchnic-mesenteric capacitance
+    - orthostatic vital signs
+    relevant_findings: Supports exaggerated splanchnic pooling in a POTS subgroup rather than a universal
+      disease value.
+    limitations: Selected subgroup; regional capacitance estimates do not identify lumped whole-model parameters.
+    diseases:
+    - POTS
+  - id: REF-PERSICHINI-2022
+    title: 'Venous return and mean systemic filling pressure: physiology and clinical applications'
+    authors:
+    - R. Persichini
+    - et al.
+    year: 2022
+    journal: Critical Care
+    volume: '26'
+    pages: '150'
+    doi: 10.1186/s13054-022-04024-x
+    url: https://doi.org/10.1186/s13054-022-04024-x
+    study_type: Physiological review with human bedside estimates
+    measured_variables:
+    - mean systemic filling pressure
+    - venous return
+    - right atrial pressure
+    relevant_findings: Human bedside estimates support the importance of small filling-pressure gradients
+      driving venous return.
+    limitations: Bedside MSFP estimates remain model-dependent; not a direct calibration source.
+    diseases:
+    - shared
+  - id: REF-MAGDER-2016
+    title: Volume and its relationship to cardiac output and venous return
+    authors:
+    - S. Magder
+    year: 2016
+    journal: Critical Care
+    volume: '20'
+    pages: '271'
+    doi: 10.1186/s13054-016-1438-7
+    url: https://doi.org/10.1186/s13054-016-1438-7
+    study_type: Narrative physiological synthesis
+    measured_variables:
+    - stressed volume
+    - unstressed volume
+    - mean systemic filling pressure
+    relevant_findings: Clarifies the stressed/unstressed volume distinction underlying pressure-gradient
+      venous return; the 2017 erratum accompanies use.
+    limitations: Human regional stressed-volume fractions are inferred, not measured; no direct regional
+      parameter values.
+    diseases:
+    - shared
+  - id: REF-ROTHE-1983
+    title: Reflex control of veins and vascular capacitance
+    authors:
+    - C. F. Rothe
+    year: 1983
+    journal: Physiological Reviews
+    volume: '63'
+    pages: 1281-1342
+    pmid: '6361810'
+    url: https://pubmed.ncbi.nlm.nih.gov/6361810/
+    study_type: Authoritative review
+    measured_variables:
+    - venous capacitance
+    - venomotor reflexes
+    relevant_findings: Authoritative venous-capacitance review supporting explicit venous capacitance compartments.
+    limitations: Much quantitative venomotor evidence is animal-derived and is not promoted to human parameter
+      truth; no venomotor gain is implemented.
+    diseases:
+    - shared
+  - id: REF-GUYTON-1955
+    title: Effect of mean circulatory filling pressure and other peripheral circulatory factors on cardiac
+      output
+    authors:
+    - A. C. Guyton
+    - A. W. Lindsey
+    - B. N. Kaufmann
+    year: 1955
+    journal: American Journal of Physiology
+    volume: '180'
+    pages: 463-468
+    doi: 10.1152/ajplegacy.1955.180.3.463
+    url: https://doi.org/10.1152/ajplegacy.1955.180.3.463
+    study_type: Classical animal experimental study (right-heart bypass)
+    measured_variables:
+    - mean circulatory filling pressure
+    - venous return
+    - cardiac output
+    relevant_findings: Origin of the mean-filling-pressure analytical framework for pressure-gradient venous
+      return.
+    limitations: Classical dog values are explicitly indirect for human regional parameter values.
+    diseases:
+    - shared
+  - id: REF-GONZALEZALONSO-2008
+    title: 'Haemodynamic responses to exercise, ATP infusion and thigh compression in humans: insight into
+      the role of muscle mechanisms on cardiovascular function'
+    authors:
+    - J. Gonzalez-Alonso
+    - et al.
+    year: 2008
+    journal: Journal of Physiology
+    volume: '586'
+    pages: 2405-2417
+    doi: 10.1113/jphysiol.2008.152058
+    url: https://doi.org/10.1113/jphysiol.2008.152058
+    study_type: Controlled human exercise physiology study
+    measured_variables:
+    - cardiac output
+    - leg blood flow
+    - heart rate
+    relevant_findings: Small-muscle-mass exercise cardiac output can rise without obligatory muscle-pump
+      action; the pump is not the sole exercise cardiac-output mechanism.
+    limitations: One-legged exercise cannot be generalized to every upright activity; contested and generalizability-limited.
+    diseases:
+    - shared
+  - id: REF-ROWELL-1986
+    title: 'Human Circulation: Regulation During Physical Stress'
+    authors:
+    - L. B. Rowell
+    year: 1986
+    journal: Oxford University Press
+    isbn: 0-19-504075-4
+    study_type: Authoritative human physiology monograph
+    measured_variables:
+    - regional blood flow
+    - venous return
+    - muscle pump
+    relevant_findings: Classical synthesis supporting the rhythmic skeletal-muscle pump, regional vascular
+      distinctions, and flow impediment during sustained contractions.
+    limitations: Quantitative values require consultation of the underlying experiments rather than blind
+      transfer.
+    diseases:
+    - shared
+  - id: REF-ROWELL-1993
+    title: Human Cardiovascular Control
+    authors:
+    - L. B. Rowell
+    year: 1993
+    journal: Oxford University Press
+    study_type: Authoritative human physiology monograph
+    measured_variables:
+    - cardiovascular control
+    - orthostatic responses
+    - exercise responses
+    relevant_findings: Companion synthesis for muscle-pump, sustained-contraction and regional-control mechanisms
+      cited from this literature base.
+    limitations: Quantitative values require consultation of the underlying experiments rather than blind
+      transfer.
+    diseases:
+    - shared
+  - id: REF-COHEN-2002
+    title: 'Short-term cardiovascular oscillations in man: measuring and modelling the physiologies'
+    authors:
+    - M. A. Cohen
+    - J. A. Taylor
+    year: 2002
+    journal: Journal of Physiology
+    volume: '542'
+    pages: 669-683
+    doi: 10.1113/jphysiol.2002.017483
+    url: https://doi.org/10.1113/jphysiol.2002.017483
+    study_type: Human physiological measurement and modeling study
+    measured_variables:
+    - heart rate variability
+    - blood pressure variability
+    - autonomic transfer functions
+    relevant_findings: Supports faster vagal than sympathetic heart-rate effects and separate autonomic
+      transfer elements.
+    limitations: Does not identify one constant time lag across all people and conditions.
+    diseases:
+    - shared
+  - id: REF-CEVESE-2001
+    title: Baroreflex and oscillation of heart period at 0.1 Hz studied by alpha-blockade and cross-spectral
+      analysis in healthy humans
+    authors:
+    - A. Cevese
+    - et al.
+    year: 2001
+    journal: Journal of Physiology
+    volume: '531'
+    pages: 235-244
+    pmcid: PMC2278442
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2278442/
+    study_type: Controlled human pharmacologic physiology study
+    measured_variables:
+    - heart period
+    - blood pressure
+    - cross-spectral baroreflex measures
+    relevant_findings: Pharmacologic human evidence distinguishes vascular sympathetic and vagal cardiac
+      contributions to baroreflex-mediated oscillations.
+    limitations: Pharmacologic blockade in healthy volunteers; does not measure every regional sympathetic
+      bed.
+    diseases:
+    - shared
+  - id: REF-DEBOER-1987
+    title: 'Hemodynamic fluctuations and baroreflex sensitivity in humans: a beat-to-beat model'
+    authors:
+    - R. W. deBoer
+    - J. M. Karemaker
+    - J. Strackee
+    year: 1987
+    journal: American Journal of Physiology
+    volume: '253'
+    pages: H680-H689
+    doi: 10.1152/ajpheart.1987.253.3.H680
+    url: https://doi.org/10.1152/ajpheart.1987.253.3.H680
+    study_type: Human beat-to-beat modeling study
+    measured_variables:
+    - beat-to-beat blood pressure
+    - heart rate
+    - baroreflex sensitivity
+    relevant_findings: Supports delayed baroreflex coupling and fast vagal versus slower sympathetic heart-rate
+      control in humans.
+    limitations: Linear open-loop identification limits parameter transfer to this closed-loop reduced-order
+      model.
+    diseases:
+    - shared
+  - id: REF-FAGIUS-1985
+    title: Sympathetic outflow in man after anaesthesia of the glossopharyngeal and vagus nerves
+    authors:
+    - J. Fagius
+    - et al.
+    year: 1985
+    journal: Brain
+    volume: '108'
+    pages: 423-438
+    doi: 10.1093/brain/108.2.423
+    url: https://doi.org/10.1093/brain/108.2.423
+    study_type: Human microneurography study
+    measured_variables:
+    - muscle sympathetic nerve activity
+    - blood pressure
+    relevant_findings: Human neural evidence for baroreflex control of vascular sympathetic outflow.
+    limitations: MSNA does not measure cardiac or splanchnic sympathetic outflow directly.
+    diseases:
+    - shared
+  - id: REF-HAMMER-2005
+    title: 'Resonance in a mathematical model of baroreflex control: arterial blood pressure waves accompanying
+      postural stress'
+    authors:
+    - P. E. Hammer
+    - J. P. Saul
+    year: 2005
+    journal: American Journal of Physiology-Regulatory, Integrative and Comparative Physiology
+    volume: '288'
+    issue: '6'
+    pages: R1637-R1648
+    doi: 10.1152/ajpregu.00050.2004
+    pmid: '15718393'
+    url: https://pubmed.ncbi.nlm.nih.gov/15718393/
+    study_type: Computational baroreflex stability analysis
+    measured_variables:
+    - baroreflex open-loop frequency response
+    - postural blood-pressure oscillations
+    relevant_findings: Baroreflex delays and pathway gains govern feedback stability; reduced central volume
+      decreases stability margins during postural stress.
+    limitations: Does not validate arbitrary delay/gain combinations; supports pathway-specific lag structure
+      only.
+    diseases:
+    - shared
+    - POTS
+  - id: REF-LEVINE-1994
+    title: Cerebral versus systemic hemodynamics during graded orthostatic stress in humans
+    authors:
+    - B. D. Levine
+    - et al.
+    year: 1994
+    journal: Circulation
+    volume: '90'
+    pages: 298-306
+    doi: 10.1161/01.CIR.90.1.298
+    url: https://doi.org/10.1161/01.CIR.90.1.298
+    study_type: Controlled human graded orthostatic stress study
+    measured_variables:
+    - cerebral blood-flow velocity
+    - systemic hemodynamics
+    - orthostatic tolerance
+    relevant_findings: Brain-level cerebral perfusion pressure differs from brachial or systemic mean arterial
+      pressure during orthostasis.
+    limitations: Transcranial Doppler velocity is not volumetric cerebral blood flow.
+    diseases:
+    - shared
+  - id: REF-AASLID-1989
+    title: Cerebral autoregulation dynamics in humans
+    authors:
+    - R. Aaslid
+    - K. F. Lindegaard
+    - W. Sorteberg
+    - H. Nornes
+    year: 1989
+    journal: Stroke
+    volume: '20'
+    pages: 45-52
+    doi: 10.1161/01.STR.20.1.45
+    url: https://doi.org/10.1161/01.STR.20.1.45
+    study_type: Controlled human thigh-cuff step study
+    measured_variables:
+    - cerebral blood-flow velocity
+    - arterial pressure
+    relevant_findings: Establishes dynamic cerebral autoregulation acting over seconds and the CO2 dependence
+      of cerebral flow.
+    limitations: The step stimulus and TCD surrogate limit direct calibration of the model's normalized
+      curve.
+    diseases:
+    - shared
+  - id: REF-NOVAK-1998
+    title: Hypocapnia and cerebral hypoperfusion in orthostatic intolerance
+    authors:
+    - V. Novak
+    - J. M. Spies
+    - P. Novak
+    - et al.
+    year: 1998
+    journal: Stroke
+    volume: '29'
+    pages: 1876-1881
+    doi: 10.1161/01.STR.29.9.1876
+    url: https://doi.org/10.1161/01.STR.29.9.1876
+    study_type: Controlled human orthostatic physiology study
+    measured_variables:
+    - cerebral blood-flow velocity
+    - end-tidal carbon dioxide
+    - orthostatic symptoms
+    relevant_findings: Hypocapnia accompanies cerebral hypoperfusion in orthostatic intolerance, supporting
+      explicit CO2 dependence without licensing posture-only inference of hypocapnia.
+    limitations: Selected orthostatic-intolerance cohort; TCD velocity is not volumetric flow. The pre-Stage-1.1
+      model deliberately omitted CO2; Stage 1.1 instead requires a declared end-tidal-CO2 input.
+    diseases:
+    - shared
+    - POTS
+  - id: REF-CLAASSEN-2016
+    title: 'Transfer function analysis of dynamic cerebral autoregulation: a white paper from the International
+      Cerebral Autoregulation Research Network'
+    authors:
+    - J. A. H. R. Claassen
+    - et al.
+    year: 2016
+    journal: Journal of Cerebral Blood Flow & Metabolism
+    volume: '36'
+    pages: 665-680
+    doi: 10.1177/0271678X15626425
+    url: https://doi.org/10.1177/0271678X15626425
+    study_type: International methodological consensus white paper
+    measured_variables:
+    - dynamic cerebral autoregulation methods
+    relevant_findings: Consensus methods for dynamic autoregulation assessment; supports treating autoregulation
+      as a bounded dynamic process.
+    limitations: Methodological consensus; not a new physiological parameter source for this model.
+    diseases:
+    - shared
+  - id: REF-WILLIE-2014
+    title: Integrative regulation of human brain blood flow
+    authors:
+    - C. K. Willie
+    - Y. C. Tzeng
+    - J. A. Fisher
+    - P. N. Ainslie
+    year: 2014
+    journal: Journal of Physiology
+    volume: '592'
+    pages: 841-859
+    doi: 10.1113/jphysiol.2013.268953
+    url: https://doi.org/10.1113/jphysiol.2013.268953
+    study_type: Integrative physiological review
+    measured_variables:
+    - cerebral perfusion pressure
+    - blood gases
+    - autonomic influences
+    relevant_findings: Integrates cerebral perfusion pressure, blood gases, autonomic and cardiac-output
+      influences; explains why a pressure-only cerebral-flow index is incomplete.
+    limitations: Narrative integration; does not supply the model's normalized curve parameters.
+    diseases:
+    - shared
+  - id: REF-LEWIS-2014
+    title: Impact of hypocapnia and cerebral perfusion on orthostatic tolerance
+    authors:
+    - N. C. S. Lewis
+    - et al.
+    year: 2014
+    journal: Journal of Physiology
+    volume: '592'
+    pages: 5203-5219
+    doi: 10.1113/jphysiol.2014.280586
+    url: https://doi.org/10.1113/jphysiol.2014.280586
+    study_type: Controlled human orthostatic study
+    measured_variables:
+    - cerebral perfusion
+    - end-tidal carbon dioxide
+    - orthostatic tolerance
+    relevant_findings: Hypocapnia amplifies cerebral hypoperfusion while tolerance can be buffered by oxygen
+      extraction; a lower cerebral-flow index must not be equated with syncope.
+    limitations: Controlled laboratory protocol; CO2 effects cannot be inferred from posture alone, and a lower
+      cerebral-flow index must not be equated with syncope.
+    diseases:
+    - shared
+  - id: REF-HELDT-2002
+    title: Computational modeling of cardiovascular response to orthostatic stress
+    authors:
+    - T. Heldt
+    - E. B. Shim
+    - R. D. Kamm
+    - R. G. Mark
+    year: 2002
+    journal: Journal of Applied Physiology
+    volume: '92'
+    pages: 1239-1254
+    doi: 10.1152/japplphysiol.00241.2001
+    url: https://doi.org/10.1152/japplphysiol.00241.2001
+    study_type: Population-calibrated computational cardiovascular model
+    measured_variables:
+    - orthostatic cardiovascular responses
+    relevant_findings: Regional compartments and distinct autonomic effector pathways reproduce human orthostatic
+      responses; supports this model's compartment and effector structure.
+    limitations: Its parameter values are model assumptions, not direct measurements for this reduced-order
+      model.
+    diseases:
+    - shared
+  - id: REF-OLUFSEN-2005
+    title: 'Blood pressure and blood flow variation during postural change from sitting to standing: model
+      development and validation'
+    authors:
+    - M. S. Olufsen
+    - et al.
+    year: 2005
+    journal: Journal of Applied Physiology
+    volume: '99'
+    pages: 1523-1537
+    doi: 10.1152/japplphysiol.00177.2005
+    url: https://doi.org/10.1152/japplphysiol.00177.2005
+    study_type: Computational model with human validation
+    measured_variables:
+    - postural blood pressure
+    - cerebral flow
+    - heart rate
+    relevant_findings: Coupled gravity, autonomic and cerebral regulation reproduce sit-to-stand dynamics;
+      supports hydrostatic heart-to-head correction and autoregulated cerebral flow.
+    limitations: Detailed calibration relied on a limited number of subjects.
+    diseases:
+    - shared
+  - id: REF-VANHEUSDEN-2006
+    title: 'Mathematical modeling of gravitational effects on the circulation: importance of the time course
+      of venous pooling and blood volume changes in the lungs'
+    authors:
+    - K. van Heusden
+    - et al.
+    year: 2006
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    volume: '291'
+    pages: H2152-H2165
+    doi: 10.1152/ajpheart.01268.2004
+    url: https://doi.org/10.1152/ajpheart.01268.2004
+    study_type: Computational model validated against human tilt data
+    measured_variables:
+    - venous pooling time course
+    - orthostatic cardiovascular responses
+    relevant_findings: Gravitational pooling develops over a finite time course, supporting conservative
+      compartment dynamics rather than instantaneous volume reassignment.
+    limitations: Lung-volume dynamics remain outside this revision; no unique pooling time constant per
+      person or posture.
+    diseases:
+    - shared
+  - id: REF-HARMS-2021
+    title: 'Systemic and cerebral circulatory adjustment within the first 60 s after active standing: An integrative physiological view'
+    authors:
+    - Mark P. M. Harms
+    - Ciaran Finucane
+    - Laura Perez-Denia
+    - Stephen P. Juraschek
+    - Veera K. van Wijnen
+    - Lewis A. Lipsitz
+    - Johannes J. van Lieshout
+    - Wouter Wieling
+    year: 2021
+    journal: Autonomic Neuroscience
+    volume: '231'
+    pages: '102756'
+    doi: 10.1016/j.autneu.2020.102756
+    pmid: '33385733'
+    url: https://pubmed.ncbi.nlm.nih.gov/33385733/
+    study_type: Integrative human physiology review
+    measured_variables:
+    - active-standing cardiovascular time course
+    - cerebral perfusion
+    - heart-to-brain hydrostatic gradient
+    relevant_findings: Active standing produces a distinct early transient; the adult brain at eye level is typically
+      25-30 cm above the heart, lowering brain-level mean arterial pressure by about 20 mmHg. End-tidal CO2 is
+      useful but is not an exact arterial CO2 substitute during posture change.
+    limitations: Narrative synthesis of heterogeneous experiments; supports protocol structure and geometry ranges,
+      not unique receptor weights, regional heights, or patient-specific parameters.
+    diseases:
+    - shared
+  - id: REF-IMMINK-2006
+    title: The postural reduction in middle cerebral artery blood velocity is not explained by PaCO2
+    authors:
+    - R. V. Immink
+    - N. H. Secher
+    - C. M. Roos
+    - F. Pott
+    - P. L. Madsen
+    - J. J. van Lieshout
+    year: 2006
+    journal: European Journal of Applied Physiology
+    volume: '96'
+    issue: '5'
+    pages: 609-614
+    doi: 10.1007/s00421-006-0136-6
+    url: https://doi.org/10.1007/s00421-006-0136-6
+    study_type: Controlled human orthostatic physiology study
+    measured_variables:
+    - middle cerebral artery blood velocity
+    - arterial carbon dioxide tension
+    - end-tidal carbon dioxide
+    relevant_findings: Supports approximately 3.5% middle cerebral artery velocity change per mmHg PaCO2 near
+      normocapnia and shows that postural cerebral-velocity reduction is not explained by PaCO2 alone; end-tidal
+      and arterial CO2 changes can diverge during standing.
+    limitations: Doppler velocity is not volumetric cerebral blood flow; the slope cannot be transferred without
+      approximation to an end-tidal-CO2-driven normalized flow index.
+    diseases:
+    - shared
+  - id: REF-BATTISTI-2011
+    title: The cerebrovascular response to carbon dioxide in humans
+    authors:
+    - A. Battisti-Charbonney
+    - J. Fisher
+    - J. Duffin
+    year: 2011
+    journal: Journal of Physiology
+    volume: '589'
+    issue: '12'
+    pages: 3039-3048
+    doi: 10.1113/jphysiol.2011.206052
+    pmid: '21521758'
+    pmcid: PMC3139085
+    url: https://pubmed.ncbi.nlm.nih.gov/21521758/
+    study_type: Controlled human isoxic rebreathing study
+    measured_variables:
+    - middle cerebral artery blood velocity
+    - end-tidal carbon dioxide
+    - mean arterial pressure
+    relevant_findings: The cerebrovascular CO2 response is bounded and sigmoidal, with hypocapnic and hypercapnic
+      plateaus; CO2 vascular reactivity and pressure-related flow changes must be distinguished.
+    limitations: The model's exponential local factor and +/-15 mmHg clipping are computational approximations,
+      not a fitted reproduction of this study's sigmoid or a patient-specific reactivity estimate.
+    diseases:
+    - shared
+  - id: REF-GISOLF-2004
+    title: Human cerebral venous outflow pathway depends on posture and central venous pressure
+    authors:
+    - J. Gisolf
+    - J. J. van Lieshout
+    - K. van Heusden
+    - F. Pott
+    - W. J. Stok
+    - J. M. Karemaker
+    year: 2004
+    journal: Journal of Physiology
+    volume: '560'
+    issue: '1'
+    pages: 317-327
+    doi: 10.1113/jphysiol.2004.070409
+    url: https://doi.org/10.1113/jphysiol.2004.070409
+    study_type: Controlled human cerebral venous physiology study
+    measured_variables:
+    - cerebral venous outflow pathway
+    - internal jugular vein cross-sectional area
+    - central venous pressure
+    relevant_findings: Cerebral venous outflow pathways and jugular collapse depend on posture and central venous
+      pressure, precluding simple substitution of thoracic central venous pressure for effective cerebral downstream
+      pressure in every posture.
+    limitations: Does not identify a universal fixed effective outflow pressure; the model's 5 mmHg value remains
+      an explicit reduced-order approximation without separately resolved intracranial pressure.
+    diseases:
+    - shared
+  - id: REF-ZAIDI-2000
+    title: Haemodynamic effects of increasing angle of head up tilt
+    authors:
+    - A. Zaidi
+    - D. Benitez
+    - P. A. Gaydecki
+    - A. Vohra
+    - A. P. Fitzpatrick
+    year: 2000
+    journal: Heart
+    volume: '83'
+    issue: '3'
+    pages: 342-347
+    doi: 10.1136/heart.83.3.342
+    pmid: '10648492'
+    pmcid: PMC1729297
+    url: https://pubmed.ncbi.nlm.nih.gov/10648492/
+    study_type: Random-order graded head-up tilt physiology study
+    population: 20 healthy adults
+    sample_size: 20
+    measured_variables:
+    - cardiac output
+    - stroke volume
+    - heart rate
+    - blood pressure
+    relevant_findings: At two and five minutes, tilt reduced cardiac output by 17-20% and stroke volume by 28-34%;
+      45 degrees had smaller effects than steeper angles, with no significant additional cardiac-output reduction
+      from 60 to 90 degrees.
+    limitations: Small healthy cohort, impedance-derived flow estimates, and five-minute observations; these are
+      protocol-specific group anchors rather than universal thresholds or patient-level validation.
+    diseases:
+    - shared
+  - id: REF-MELCHIOR-1992
+    title: Mathematical modeling of human cardiovascular system for simulation of orthostatic response
+    authors:
+    - F. M. Melchior
+    - R. S. Srinivasan
+    - J. B. Charles
+    year: 1992
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    volume: '262'
+    issue: '6'
+    pages: H1920-H1933
+    doi: 10.1152/ajpheart.1992.262.6.H1920
+    url: https://doi.org/10.1152/ajpheart.1992.262.6.H1920
+    study_type: Established mathematical cardiovascular modeling study
+    measured_variables:
+    - orthostatic cardiovascular response
+    - venous pooling
+    - baroreflex control
+    relevant_findings: Provides a closed-loop mathematical framework for orthostatic hemodynamics and motivates
+      comparison of structurally different cardiovascular representations rather than treating a calibrated
+      response as proof of a unique mechanism.
+    limitations: A modeling reference, not direct measurement of the Stage 1.4 dependent venous constitutive
+      parameters.
+    diseases:
+    - shared
+  - id: REF-LIM-2013
+    title: A Cardiovascular Mathematical Model of Graded Head-Up Tilt
+    authors:
+    - Einly Lim
+    - Gregory S. H. Chan
+    - Socrates Dokos
+    - Siew C. Ng
+    - Lydia A. Latif
+    - Stijn Vandenberghe
+    - Mohan Karunanithi
+    - Nigel H. Lovell
+    year: 2013
+    journal: PLoS ONE
+    volume: '8'
+    issue: '10'
+    pages: e77357
+    doi: 10.1371/journal.pone.0077357
+    url: https://doi.org/10.1371/journal.pone.0077357
+    study_type: Mathematical modeling with human graded-tilt comparisons
+    measured_variables:
+    - graded head-up tilt
+    - heart rate
+    - blood pressure
+    - cardiac output
+    relevant_findings: Supports explicit tilt-angle-dependent hemodynamic modeling and comparison against
+      multiple physiological outputs across graded orthostatic stress.
+    limitations: Agreement of a different cardiovascular model with tilt observations does not identify
+      the constitutive form or parameters of this repository.
+    diseases:
+    - shared
+  - id: REF-JACOBSEN-1993
+    title: Relative contributions of cardiopulmonary and sinoaortic baroreflexes in causing sympathetic
+      activation in the human skeletal muscle circulation during orthostatic stress
+    authors:
+    - T. N. Jacobsen
+    - B. J. Morgan
+    - U. Scherrer
+    - S. F. Vissing
+    - R. A. Lange
+    - N. Johnson
+    - W. S. Ring
+    - P. S. Rahko
+    - P. Hanson
+    - R. G. Victor
+    year: 1993
+    journal: Circulation Research
+    volume: '73'
+    issue: '2'
+    pages: 367-378
+    doi: 10.1161/01.RES.73.2.367
+    url: https://doi.org/10.1161/01.RES.73.2.367
+    study_type: Controlled human orthostatic baroreflex physiology study
+    measured_variables:
+    - muscle sympathetic nerve activity
+    - cardiopulmonary baroreflex unloading
+    - sinoaortic baroreflex input
+    - orthostatic stress
+    relevant_findings: Demonstrates that cardiopulmonary and sinoaortic baroreflexes make distinguishable
+      contributions to sympathetic activation during orthostatic stress, motivating a low-pressure feedback
+      pathway separate from the arterial pressure-error sigmoid.
+    limitations: Does not supply the sigmoid, time constant, pressure scale, or vascular gain implemented
+      as the reduced-order Stage 1.4 candidate.
+    diseases:
+    - shared
+    - POTS
+  - id: REF-SHANNON-2000
+    title: Orthostatic Intolerance and Tachycardia Associated with Norepinephrine-Transporter Deficiency
+    authors:
+    - John R. Shannon
+    - Nancy L. Flattem
+    - Jens Jordan
+    - Giris Jacob
+    - Bonnie K. Black
+    - Italo Biaggioni
+    - Randy D. Blakely
+    - David Robertson
+    year: 2000
+    journal: New England Journal of Medicine
+    volume: '342'
+    issue: '8'
+    pages: 541-549
+    doi: 10.1056/NEJM200002243420803
+    url: https://doi.org/10.1056/NEJM200002243420803
+    study_type: Human mechanistic case and family physiological study
+    measured_variables:
+    - norepinephrine transport
+    - orthostatic heart rate
+    - catecholamines
+    - blood pressure
+    relevant_findings: Establishes that a specific catecholamine-handling defect can produce orthostatic
+      intolerance and tachycardia, supporting investigation of catecholamine effects that are not reducible
+      to arterial baroreflex error.
+    limitations: A specific norepinephrine-transporter defect is not a universal mechanism for hyperadrenergic
+      POTS and does not identify the normalized catecholamine-state gains.
+    diseases:
+    - POTS
+  - id: REF-GISOLF-CO2-2004
+    title: Tidal volume, cardiac output and functional residual capacity determine end-tidal CO2 transient
+      during standing up in humans
+    authors:
+    - Janneke Gisolf
+    - Ronald Wilders
+    - Rogier V. Immink
+    - Johannes J. Van Lieshout
+    - John M. Karemaker
+    year: 2004
+    journal: Journal of Physiology
+    volume: '554'
+    issue: '2'
+    pages: 579-590
+    doi: 10.1113/jphysiol.2003.056895
+    url: https://doi.org/10.1113/jphysiol.2003.056895
+    study_type: Human respiratory-circulatory physiology and mathematical modeling study
+    measured_variables:
+    - end-tidal carbon dioxide
+    - tidal volume
+    - cardiac output
+    - functional residual capacity
+    - standing transients
+    relevant_findings: Shows that posture-related end-tidal CO2 transients depend on ventilatory and circulatory
+      factors, not ventilation alone, motivating an explicit dynamic CO2 balance rather than posture-inferred
+      hypocapnia.
+    limitations: The Stage 1.4 single-store arterial-CO2 proxy omits breath dynamics, ventilation-perfusion
+      heterogeneity, lung gas stores, and an end-tidal-to-arterial transformation.
+    diseases:
+    - shared
+  - id: REF-GARRETT-2017
+    title: Postural effects on cerebral blood flow and autoregulation
+    authors:
+    - Zachary K. Garrett
+    - James Pearson
+    - Andrew W. Subudhi
+    year: 2017
+    journal: Physiological Reports
+    volume: '5'
+    issue: '4'
+    pages: e13150
+    doi: 10.14814/phy2.13150
+    url: https://doi.org/10.14814/phy2.13150
+    study_type: Controlled human supine-to-seated physiology study
+    population: 18 healthy adults
+    sample_size: 18
+    measured_variables:
+    - middle cerebral artery blood velocity
+    - end-tidal carbon dioxide
+    - cerebral perfusion pressure
+    - cardiac output
+    relevant_findings: Reports concurrent postural reductions in cerebral velocity, pressure, and end-tidal
+      CO2 but weak individual-level prediction from those candidate drivers, supporting multivariable structural
+      uncertainty rather than a single-cause cerebral model.
+    limitations: Doppler velocity is not volumetric flow; the seated protocol and small cohort do not validate
+      a dynamic CO2 equation or patient-specific response.
+    diseases:
+    - shared
+  - id: REF-SKOOG-2016
+    title: 'Reduced venous compliance: an important determinant for orthostatic intolerance in women with
+      vasovagal syncope'
+    authors:
+    - Johan Skoog
+    - Marcus Lindenberger
+    - Mikael Ekman
+    - Bengt Holmberg
+    - Helene Zachrisson
+    - Toste Länne
+    year: 2016
+    journal: American Journal of Physiology-Regulatory, Integrative and Comparative Physiology
+    volume: '310'
+    issue: '3'
+    pages: R253-R261
+    doi: 10.1152/ajpregu.00362.2015
+    url: https://doi.org/10.1152/ajpregu.00362.2015
+    study_type: Controlled human venous-occlusion plethysmography study
+    measured_variables:
+    - calf venous pressure-volume relation
+    - venous compliance
+    - lower-limb blood pooling
+    - orthostatic tolerance
+    relevant_findings: Provides measured pressure-volume evidence that dependent venous mechanical properties
+      matter for orthostatic responses and motivates comparison of nonlinear constitutive structures.
+    limitations: Women with vasovagal syncope are not POTS or hEDS cohorts; calf measurements cannot be
+      transferred directly to the model splanchnic and lower-limb compartments or to hEDS.
+    diseases:
+    - shared
+  - id: REF-MORRIS-1991
+    title: Factorial Sampling Plans for Preliminary Computational Experiments
+    authors:
+    - Max D. Morris
+    year: 1991
+    journal: Technometrics
+    volume: '33'
+    issue: '2'
+    pages: 161-174
+    doi: 10.1080/00401706.1991.10484804
+    url: https://doi.org/10.1080/00401706.1991.10484804
+    study_type: Methodological sensitivity-analysis paper
+    measured_variables:
+    - elementary effects
+    - computational model inputs and outputs
+    relevant_findings: Defines randomized one-factor-at-a-time trajectory designs and elementary-effect
+      summaries used for global screening.
+    limitations: Morris screening identifies influential inputs under a design; it does not estimate physiological
+      parameter values or population uncertainty.
+    diseases:
+    - shared
+  - id: REF-SALTELLI-2010
+    title: Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity
+      index
+    authors:
+    - Andrea Saltelli
+    - Paola Annoni
+    - Ivano Azzini
+    - Francesca Campolongo
+    - Marco Ratto
+    - Stefano Tarantola
+    year: 2010
+    journal: Computer Physics Communications
+    volume: '181'
+    issue: '2'
+    pages: 259-270
+    doi: 10.1016/j.cpc.2009.09.018
+    url: https://doi.org/10.1016/j.cpc.2009.09.018
+    study_type: Methodological variance-based sensitivity-analysis paper
+    measured_variables:
+    - variance-based sensitivity indices
+    - model output variance
+    relevant_findings: Provides variance-based designs and estimators used to compute first-order sensitivity
+      indices with declared input weighting.
+    limitations: Indices describe variance under chosen input weights and can be unstable at finite sample
+      sizes; they are not clinical importance rankings.
+    diseases:
+    - shared
+  - id: REF-JANSEN-1999
+    title: Analysis of variance designs for model output
+    authors:
+    - Michiel J. W. Jansen
+    year: 1999
+    journal: Computer Physics Communications
+    volume: '117'
+    issue: 1-2
+    pages: 35-43
+    doi: 10.1016/S0010-4655(98)00154-4
+    url: https://doi.org/10.1016/S0010-4655(98)00154-4
+    study_type: Methodological variance-based sensitivity-analysis paper
+    measured_variables:
+    - total sensitivity indices
+    - model output variance
+    relevant_findings: Supplies the total-order estimator used with the Stage 1.4 Saltelli design.
+    limitations: Finite-sample and negative first-order estimates require convergence assessment and uncertainty
+      intervals rather than deterministic interpretation alone.
+    diseases:
+    - shared
+  - id: REF-MARINO-2008
+    title: A methodology for performing global uncertainty and sensitivity analysis in systems biology
+    authors:
+    - Simeone Marino
+    - Ian B. Hogue
+    - Christian J. Ray
+    - Denise E. Kirschner
+    year: 2008
+    journal: Journal of Theoretical Biology
+    volume: '254'
+    issue: '1'
+    pages: 178-196
+    doi: 10.1016/j.jtbi.2008.04.011
+    url: https://doi.org/10.1016/j.jtbi.2008.04.011
+    study_type: Methodological systems-biology uncertainty and sensitivity paper
+    measured_variables:
+    - Latin hypercube samples
+    - partial rank correlation
+    - global sensitivity
+    relevant_findings: Supports Latin hypercube sampling and partial rank correlation for exploring input-output
+      relationships across a declared parameter space.
+    limitations: PRCC presupposes an appropriate monotonic relationship for interpretation and does not
+      prove causality, identifiability, or clinical significance.
+    diseases:
+    - shared
+  - id: REF-MCKAY-1979
+    title: Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output
+      from a Computer Code
+    authors:
+    - M. D. McKay
+    - R. J. Beckman
+    - W. J. Conover
+    year: 1979
+    journal: Technometrics
+    volume: '21'
+    issue: '2'
+    pages: 239-245
+    doi: 10.1080/00401706.1979.10489755
+    url: https://doi.org/10.1080/00401706.1979.10489755
+    study_type: Methodological computer-experiment sampling paper
+    measured_variables:
+    - stratified input samples
+    - computer-code output
+    relevant_findings: Introduces the Latin hypercube sampling approach used for stratified deterministic
+      scenario exploration.
+    limitations: Stratification improves design coverage but does not make samples patients or specify epidemiological
+      probabilities.
+    diseases:
+    - shared
+  - id: REF-GUTENKUNST-2007
+    title: Universally Sloppy Parameter Sensitivities in Systems Biology Models
+    authors:
+    - Ryan N. Gutenkunst
+    - Joshua J. Waterfall
+    - Fergal P. Casey
+    - Kevin S. Brown
+    - Christopher R. Myers
+    - James P. Sethna
+    year: 2007
+    journal: PLoS Computational Biology
+    volume: '3'
+    issue: '10'
+    pages: e189
+    doi: 10.1371/journal.pcbi.0030189
+    url: https://doi.org/10.1371/journal.pcbi.0030189
+    study_type: Methodological identifiability and systems-biology modeling paper
+    measured_variables:
+    - parameter sensitivity spectra
+    - sloppy eigen-directions
+    relevant_findings: Shows that model behavior can constrain combinations of parameters much more strongly
+      than individual parameters, motivating sensitivity-information spectra.
+    limitations: A finite-difference spectrum for three noise-free outputs is not practical identifiability
+      under experimental error.
+    diseases:
+    - shared
+  - id: REF-RAUE-2009
+    title: Structural and practical identifiability analysis of partially observed dynamical models by exploiting
+      the profile likelihood
+    authors:
+    - A. Raue
+    - C. Kreutz
+    - T. Maiwald
+    - J. Bachmann
+    - M. Schilling
+    - U. Klingmüller
+    - J. Timmer
+    year: 2009
+    journal: Bioinformatics
+    volume: '25'
+    issue: '15'
+    pages: 1923-1929
+    doi: 10.1093/bioinformatics/btp358
+    url: https://doi.org/10.1093/bioinformatics/btp358
+    study_type: Methodological identifiability-analysis paper
+    measured_variables:
+    - profile likelihood
+    - structural identifiability
+    - practical identifiability
+    relevant_findings: Supports profiling one parameter while reoptimizing nuisance parameters to expose
+      non-identifiability in partially observed dynamic models.
+    limitations: Likelihood thresholds and practical-identifiability claims require a measurement-error
+      model and appropriate experimental observations; neither is available for the Stage 1.4 calibration-overlapping
+      outputs.
+    diseases:
+    - shared

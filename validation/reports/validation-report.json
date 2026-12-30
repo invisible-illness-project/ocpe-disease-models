@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "model_version": "0.5.0",
+  "repository_commit": "4a8e6b5d3192aa750d2c25fdde41639baffa2966",
+  "ocpe_commit": "3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d",
+  "python_version": "3.12.12",
+  "clinical_status": "Research software and scenario validation only; no clinical validity or diagnostic accuracy is established.",
+  "required_tests_policy": "A missing layer, empty pytest selection, failed audit, or warning in strict traceability is a failure, not a skip. Strict expected failures remain scientific failures even when pytest exits successfully.",
+  "overall_status": "PASS",
+  "layers": [
+    {
+      "layer": "software",
+      "marker": "software or regression",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "software or regression"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "132 passed, 1 skipped, 251 deselected in 195.24s (0:03:15)",
+      "log": "validation/reports/software.log"
+    },
+    {
+      "layer": "mathematical",
+      "marker": "mathematical",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "mathematical"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "66 passed, 318 deselected in 12.58s",
+      "log": "validation/reports/mathematical.log"
+    },
+    {
+      "layer": "physiological",
+      "marker": "physiological",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "physiological"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "104 passed, 280 deselected in 14.22s",
+      "log": "validation/reports/physiological.log"
+    },
+    {
+      "layer": "disease_phenotype",
+      "marker": "phenotype",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "phenotype"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "35 passed, 349 deselected in 184.86s (0:03:04)",
+      "log": "validation/reports/disease_phenotype.log"
+    },
+    {
+      "layer": "empirical",
+      "marker": "empirical",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "empirical"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "10 passed, 374 deselected in 107.59s (0:01:47)",
+      "log": "validation/reports/empirical.log"
+    },
+    {
+      "layer": "sensitivity_uncertainty",
+      "marker": "sensitivity_uncertainty",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "sensitivity_uncertainty"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "22 passed, 362 deselected in 145.61s (0:02:25)",
+      "log": "validation/reports/sensitivity_uncertainty.log"
+    },
+    {
+      "layer": "scientific_traceability",
+      "marker": "scientific_traceability",
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-m",
+        "scientific_traceability"
+      ],
+      "exit_code": 0,
+      "execution_status": "PASS",
+      "status": "PASS",
+      "contains_strict_expected_failures": false,
+      "status_reason": null,
+      "pytest_summary": "40 passed, 344 deselected in 5.01s",
+      "log": "validation/reports/scientific_traceability.log",
+      "audit": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "total_findings": 0,
+        "status": "pass"
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+schema_version: "1.0"
+registry_scope: Curated persistent demonstration runs; ephemeral unit-test solver calls are not separate simulation records. Every persisted run includes its own configuration SHA, protocol, parameters, solver settings, dependency versions, and OCPE commit.
+protocols:
+  - {id: resting-baseline, config: simulations/baseline/resting-baseline.yaml}
+  - {id: head-up-tilt, config: simulations/orthostatic/head-up-tilt.yaml}
+  - {id: tilt-recovery, config: simulations/orthostatic/tilt-recovery.yaml}
+  - {id: passive-tilt-30, config: simulations/orthostatic/passive-tilt-30.yaml}
+  - {id: passive-tilt-45, config: simulations/orthostatic/passive-tilt-45.yaml}
+  - {id: passive-tilt-60, config: simulations/orthostatic/passive-tilt-60.yaml}
+  - {id: passive-tilt-70, config: simulations/orthostatic/passive-tilt-70.yaml}
+  - {id: active-standing, config: simulations/orthostatic/active-standing.yaml}
+  - {id: inactive-standing, config: simulations/orthostatic/inactive-standing.yaml}
+  - {id: light-rhythmic-activity, config: simulations/orthostatic/light-rhythmic-activity.yaml}
+  - {id: walking, config: simulations/orthostatic/walking.yaml}
+  - {id: sustained-contraction, config: simulations/orthostatic/sustained-contraction.yaml}
+  - {id: single-exertion-recovery, config: simulations/recovery/single-exertion-recovery.yaml}
+  - {id: repeated-exertion-recovery, config: simulations/exertion/repeated-exertion-recovery.yaml}
+  - {id: pressure-reduction, config: simulations/cerebral/pressure-reduction.yaml}
+  - {id: co2-reduction, config: simulations/cerebral/co2-reduction.yaml}
+  - {id: combined-pressure-co2-reduction, config: simulations/cerebral/combined-pressure-co2-reduction.yaml}
+  - {id: co2-recovery-persistent-pressure-reduction, config: simulations/cerebral/co2-recovery-persistent-pressure-reduction.yaml}
+  - {id: pressure-recovery-persistent-hypocapnia, config: simulations/cerebral/pressure-recovery-persistent-hypocapnia.yaml}
+simulations:
+  - id: SIM-HEALTHY-BASELINE
+    name: Healthy resting baseline
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/baseline/resting-baseline.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-AUT-BAROREFLEX, MEC-CBF-AUTOREG]
+    validation: [VAL-PHYS-BASELINE, VAL-MATH-CONSERVATION, VAL-MATH-CONVERGENCE]
+    outputs: [examples/healthy_baseline/output/trace.npz, examples/healthy_baseline/output/result.json, examples/healthy_baseline/output/observations.json, examples/healthy_baseline/output/figure.png]
+    scientific_status: Research demonstration; not clinically validated.
+  - id: SIM-POTS-ORTHOSTATIC
+    name: POTS orthostatic phenotype comparison
+    config: phenotypes/pots/*.yaml + simulations/orthostatic/head-up-tilt.yaml; persisted neuropathic, hyperadrenergic, and hypovolemic configurations
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-AUT-BAROREFLEX, MEC-VASC-POOLING, MEC-VASC-CONSTRICTION, MEC-AUT-HYPERADRENERGIC, MEC-VOL-HYPOVOLEMIA]
+    validation: [VAL-POTS-NEUROPATHIC, VAL-POTS-HYPER, VAL-POTS-HYPO, VAL-EMPIRICAL-ANCHORS]
+    outputs: [examples/pots_orthostatic_response/output/, examples/pots_orthostatic_response/output/figure.png]
+    scientific_status: Calibrated subgroup scenarios; passing an HR threshold is not diagnostic validation.
+  - id: SIM-EDS-VASCULAR
+    name: Exploratory hEDS vascular mechanics
+    config: phenotypes/eds/eds-heds-vascular.yaml + simulations/orthostatic/head-up-tilt.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-VASC-POOLING, MEC-VASC-COMPLIANCE]
+    validation: [VAL-EDS-DIRECTION, VAL-SENSITIVITY]
+    outputs: [examples/eds_vascular_mechanics/output/, examples/eds_vascular_mechanics/output/figure.png]
+    scientific_status: Hypothesis-constrained hEDS-only scenario; venous-compliance magnitude is assumed, not measured.
+  - id: SIM-ME-REPEATED-EXERTION
+    name: ME/CFS delayed PEM after repeated exertion
+    config: phenotypes/mecfs/mecfs-pem.yaml + simulations/exertion/repeated-exertion-recovery.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-RCV-PEM, MEC-MET-CAPACITY, MEC-MET-EXTRACTION]
+    validation: [VAL-ME-PEM, VAL-ME-CPET]
+    outputs: [examples/mecfs_post_exertional_recovery/output/, examples/mecfs_post_exertional_recovery/output/figure.png]
+    scientific_status: Explicitly phenomenological PEM dynamics; not a cellular causal model or synthetic cohort.
+  - id: SIM-LC-AUTONOMIC
+    name: Long COVID autonomic subgroup
+    config: phenotypes/long_covid/long-covid-autonomic.yaml + simulations/orthostatic/head-up-tilt.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-AUT-BAROREFLEX, MEC-AUT-HYPERADRENERGIC, MEC-VASC-POOLING]
+    validation: [VAL-LC-AUTONOMIC]
+    outputs: [examples/long_covid_autonomic_phenotype/output/, examples/long_covid_autonomic_phenotype/output/figure.png]
+    scientific_status: One autonomic subgroup only; not a uniform Long COVID model.
+  - id: SIM-CROSS-DISEASE
+    name: Cross-disease orthostatic comparison
+    config: healthy, POTS neuropathic, exploratory hEDS vascular, ME/CFS PEM, and Long COVID autonomic YAML configurations + simulations/orthostatic/head-up-tilt.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-AUT-BAROREFLEX, MEC-VASC-POOLING, MEC-VASC-CONSTRICTION, MEC-VASC-COMPLIANCE, MEC-CBF-AUTOREG]
+    validation: [VAL-PHYS-TILT, VAL-POTS-NEUROPATHIC, VAL-EDS-DIRECTION, VAL-LC-AUTONOMIC]
+    outputs: [examples/cross_disease_comparison/output/, examples/cross_disease_comparison/output/figure.png]
+    scientific_status: Scenario comparison across non-equivalent evidence levels; not a comparative effectiveness or disease-severity ranking.
+  - id: SIM-SENSITIVITY
+    name: Deterministic local sensitivity scenarios
+    config: Healthy-reference, POTS-neuropathic and hEDS-vascular YAML configurations + orthostatic, cerebral-CO2, rhythmic-activity and sustained-contraction protocols + declared one-at-a-time perturbations in src/ocpe_disease_models/validation/sensitivity.py
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-VASC-POOLING, MEC-VASC-CONSTRICTION, MEC-VOL-HYPOVOLEMIA, MEC-VASC-COMPLIANCE]
+    validation: [VAL-SENSITIVITY]
+    outputs: [validation/sensitivity/local_sensitivity.json, validation/sensitivity/local_sensitivity.csv, validation/sensitivity/figure.png]
+    scientific_status: Stage 1.3 deterministic scenarios with 96 local rows, including every changed healthy parameter, dependent-venous-elastance and residual-systemic-height perturbations, and configuration hashes; not synthetic patients or probability distributions.
+  - id: SIM-UNCERTAINTY-GRID
+    name: Deterministic assumption-uncertainty grids
+    config: hEDS-vascular, ME/CFS-PEM and healthy-reference YAML configurations + declared two-parameter grids in src/ocpe_disease_models/validation/sensitivity.py
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-VASC-COMPLIANCE, MEC-VASC-POOLING, MEC-RCV-PEM, MEC-MET-CAPACITY]
+    validation: [VAL-UNCERTAINTY]
+    outputs: [validation/sensitivity/uncertainty_grid.json, validation/sensitivity/uncertainty_grid.csv, validation/sensitivity/sensitivity-report.md]
+    scientific_status: Scenario ranges without assigned probabilities; not population uncertainty quantification or clinical validation.
+  - id: SIM-ORTHO-GRADED-TILT
+    name: Graded passive head-up tilt angle series
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/passive-tilt-30.yaml + simulations/orthostatic/passive-tilt-45.yaml + simulations/orthostatic/passive-tilt-60.yaml + simulations/orthostatic/passive-tilt-70.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-ORTHO-HYDROSTATIC, MEC-VASC-POOLING, MEC-AUT-BAROREFLEX, MEC-CV-VOLUME]
+    validation: [VAL-PHYS-TILT-ANGLE, VAL-PHYS-GRADED-TILT]
+    outputs: [validation/stage1-3/scientific-comparison-matrix.json, validation/stage1-3/scientific-comparison-matrix.md]
+    scientific_status: Stage 1.3 research scenario comparison; all eight preserved REF-ZAIDI-2000 healthy cardiac-output/stroke-volume comparisons are within band. Four 60-degree rows are direct experimental-angle comparisons; four 70-degree rows are extrapolated model-specific criteria. Calibration overlap and the absence of independent external validation remain explicit.
+  - id: SIM-ORTHO-ACTIVE-STANDING
+    name: Active versus passive standing geometry comparison
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/active-standing.yaml + simulations/orthostatic/tilt-recovery.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-ORTHO-HYDROSTATIC, MEC-MUSCLE-PUMP, MEC-SUSTAINED-CONTRACTION, MEC-AUT-BAROREFLEX]
+    validation: [VAL-PHYS-TILT-ANGLE, VAL-PHYS-TILT, VAL-PHYS-RECOVERY]
+    outputs: [validation/stage1-3/scientific-comparison-matrix.json, validation/stage1-3/scientific-comparison-matrix.md]
+    scientific_status: Research scenario comparison; not clinical validation.
+  - id: SIM-CBF-CO2
+    name: Cerebral pressure/CO2 isolation and recovery protocols
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/cerebral/pressure-reduction.yaml + simulations/cerebral/co2-reduction.yaml + simulations/cerebral/combined-pressure-co2-reduction.yaml + simulations/cerebral/co2-recovery-persistent-pressure-reduction.yaml + simulations/cerebral/pressure-recovery-persistent-hypocapnia.yaml
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CBF-CO2, MEC-CBF-AUTOREG, MEC-CV-VOLUME]
+    validation: [VAL-PHYS-CBF-CO2]
+    outputs: [validation/stage1-3/scientific-comparison-matrix.json, validation/stage1-3/scientific-comparison-matrix.md]
+    scientific_status: Research scenario comparison of the bounded end-tidal-CO2 factor (isolated 30 mmHg hypocapnia factor 0.7047; pressure/CO2 dissociation preserved); not clinical validation.
+  - id: SIM-STAGE1-3-MECHANISMS
+    name: Stage 1.3 baseline reproduction and isolated-mechanism comparison
+    config: Fresh detached-worktree execution at Stage 1.1 f85360d and Stage 1.2 e48110e; current healthy and phenotype configurations + declared parameter substitutions in scripts/run_stage1_3_validation.py
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0
+    mechanisms: [MEC-CV-VOLUME, MEC-ORTHO-HYDROSTATIC, MEC-VASC-POOLING, MEC-VASC-CONSTRICTION, MEC-AUT-BAROREFLEX, MEC-CBF-AUTOREG]
+    validation: [VAL-MATH-CONSERVATION, VAL-PHYS-GRADED-TILT, VAL-SENSITIVITY, VAL-REGRESSION]
+    outputs: [validation/stage1-3/baseline-reproduction.json, validation/stage1-3/scientific-comparison-matrix.json, validation/stage1-3/scientific-comparison-matrix.md]
+    scientific_status: Exhaustive numerical comparison of 957 historical numeric fields plus ten fresh isolated/combined mechanism experiments. Deterministic model scenarios only; neither reproduction nor within-band calibrated comparisons establish independent experimental or clinical validation.
+  - id: SIM-STAGE14-VENOUS
+    name: Stage 1.4 matched-supine dependent venous structural comparison
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/passive-tilt-60.yaml + simulations/orthostatic/passive-tilt-70.yaml
+      + scripts/run_stage1_4_validation.py
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.5.0-stage1.4
+    mechanisms:
+    - MEC-VASC-CONSTITUTIVE
+    - MEC-CV-VOLUME
+    - MEC-VASC-POOLING
+    validation:
+    - VAL-STAGE14-STRUCTURES
+    outputs:
+    - validation/stage1-4/venous-structural-comparison-passive-tilt-60.json
+    - validation/stage1-4/venous-structural-comparison-passive-tilt-70.json
+    - validation/stage1-4/scientific-comparison-matrix.md
+    - validation/stage1-4/run.log
+    scientific_status: Five laws passed initial-equilibrium, finite-output, and conservation gates at both angles.
+      Outputs differ markedly; selected_law is null because independent dependent pressure-volume observations and
+      a prospective calibration/evaluation split are unavailable. Calibration-era HR/CO/SV bands were not used for
+      selection.
+  - id: SIM-STAGE14-GLOBAL-PILOT-N16
+    name: Stage 1.4 global sensitivity pilot N=16
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/head-up-tilt.yaml + scripts/run_stage1_4_validation.py
+      --base-size 16
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0 preserved-default result metadata; Stage 1.4 analysis package 0.5.0
+    mechanisms:
+    - MEC-AUT-BAROREFLEX
+    - MEC-VASC-POOLING
+    - MEC-VASC-CONSTITUTIVE
+    validation:
+    - VAL-GLOBAL-SENSITIVITY
+    outputs:
+    - validation/stage1-4/global-sensitivity-pilot-n16.json
+    - validation/stage1-4/scientific-comparison-matrix-pilot-n16.md
+    - validation/stage1-4/run-pilot-n16.log
+    scientific_status: 'Preserved underdetermined pilot: maximum total-order N/2 versus N difference 0.25464 and bootstrap
+      half-width 0.414781; NOT_CONVERGED. Declared uniform scenario weights, not patients or population probabilities.'
+  - id: SIM-STAGE14-GLOBAL-N64
+    name: Stage 1.4 global sensitivity and identifiability N=64
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/head-up-tilt.yaml + scripts/run_stage1_4_validation.py
+      --base-size 64
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0 preserved-default result metadata; Stage 1.4 analysis package 0.5.0
+    mechanisms:
+    - MEC-AUT-BAROREFLEX
+    - MEC-VASC-POOLING
+    - MEC-VASC-CONSTITUTIVE
+    validation:
+    - VAL-GLOBAL-SENSITIVITY
+    outputs:
+    - validation/stage1-4/global-sensitivity.json
+    - validation/stage1-4/scientific-comparison-matrix.md
+    - validation/stage1-4/run.log
+    scientific_status: 'Maximum total-order N/2 versus N difference 0.0425165 meets 0.10, but maximum bootstrap half-width
+      0.213633 exceeds 0.15: NOT_CONVERGED. Three aggregated outputs leave two numerical zero sloppiness eigenvalues
+      for five parameters. Deterministic scenario envelopes, not synthetic patients, posterior uncertainty, or independent
+      validation.'

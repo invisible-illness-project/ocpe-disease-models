@@ -1,0 +1,836 @@
+schema_version: '1.0'
+mechanisms:
+- id: MEC-CV-VOLUME
+  name: Conservative five-compartment hemodynamics
+  description: Arterial, central-venous, splanchnic-venous, lower-limb-venous and residual other-systemic
+    venous stressed volumes exchange through cardiac output, regional arterial flows and regional venous
+    returns; the five volume derivatives telescope exactly. The Stage 1.1 residual bed realizes a 25/25/50
+    splanchnic/lower-limb/other baseline flow partition at unchanged total conductance.
+  diseases:
+  - shared
+  claims:
+  - CLM-CV-HEMODYNAMICS
+  - CLM-CV-VENOUS-RETURN
+  - CLM-CV-STRESSED-VOLUME
+  - CLM-ORTHO-LOWER-LIMB
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs
+  parameters:
+  - PAR-ARTERIAL-COMPLIANCE
+  - PAR-CENTRAL-VENOUS-COMPLIANCE
+  - PAR-SPLANCHNIC-VENOUS-COMPLIANCE
+  - PAR-LOWER-LIMB-VENOUS-COMPLIANCE
+  - PAR-OTHER-SYSTEMIC-VENOUS-COMPLIANCE
+  - PAR-SPLANCHNIC-ARTERIAL-RESISTANCE
+  - PAR-LOWER-LIMB-ARTERIAL-RESISTANCE
+  - PAR-OTHER-SYSTEMIC-ARTERIAL-RESISTANCE
+  - PAR-SPLANCHNIC-VENOUS-RESISTANCE
+  - PAR-LOWER-LIMB-VENOUS-RESISTANCE
+  - PAR-OTHER-SYSTEMIC-VENOUS-RESISTANCE
+  - PAR-ARTERIAL-VOLUME-INITIAL
+  - PAR-CENTRAL-VENOUS-VOLUME-INITIAL
+  - PAR-SPLANCHNIC-VENOUS-PRESSURE-INITIAL
+  - PAR-LOWER-LIMB-VENOUS-PRESSURE-INITIAL
+  - PAR-OTHER-SYSTEMIC-VENOUS-PRESSURE-INITIAL
+  - PAR-BLOOD-VOLUME-FACTOR
+  - PAR-STROKE-VOLUME-MAX
+  - PAR-STROKE-VOLUME-HALF-VOLUME
+  - PAR-CONTRACTILITY-SYMPATHETIC-GAIN
+  tests:
+  - VAL-MATH-CONSERVATION
+  - VAL-MATH-CONVERGENCE
+  - VAL-PHYS-BASELINE
+  confidence: moderate
+  limitations: Beat-averaged, linear compliances, nonnegative clipped flows, no pulsatile heart, no unstressed-volume
+    state, one lumped residual other-systemic bed and no independent patient identification.
+  equations:
+  - EQ-CV-001
+  - EQ-CV-002
+  - EQ-CV-003
+  - EQ-CV-004
+  - EQ-CV-005
+- id: MEC-AUT-BAROREFLEX
+  name: Dual-sensor weighted baroreflex with distinct autonomic effector states
+  description: Separate aortic-arch and carotid-sinus pressure sensors, each hydrostatically corrected at its
+    own height by the shared sine-angle geometry, feed an integrated weighted pressure-error sigmoid target
+    (weights validated to sum to 1); the target drives separate first-order cardiac-sympathetic,
+    vascular-sympathetic and vagal states with distinct lags; the vagal target is the complement of the
+    baroreflex target. Brain-level pressure is not a baroreflex sensor.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-POTS-BAROREFLEX
+  - CLM-CV-HEMODYNAMICS
+  - CLM-POTS-CRITERIA
+  - CLM-LC-HETEROGENEITY
+  - CLM-AUT-VAGAL-FAST
+  - CLM-AUT-SYMPATHETIC-PATHWAYS
+  - CLM-AUT-DELAYS
+  - CLM-AUT-DUAL-SENSOR
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs
+  parameters:
+  - PAR-AORTIC-BAROREFLEX-PRESSURE-SETPOINT
+  - PAR-CAROTID-BAROREFLEX-PRESSURE-SETPOINT
+  - PAR-AORTIC-BAROREFLEX-PRESSURE-SCALE
+  - PAR-CAROTID-BAROREFLEX-PRESSURE-SCALE
+  - PAR-AORTIC-BAROREFLEX-WEIGHT
+  - PAR-CAROTID-BAROREFLEX-WEIGHT
+  - PAR-AORTIC-BARORECEPTOR-HEIGHT
+  - PAR-CAROTID-BARORECEPTOR-HEIGHT
+  - PAR-CARDIAC-SYMPATHETIC-TIME-CONSTANT
+  - PAR-VASCULAR-SYMPATHETIC-TIME-CONSTANT
+  - PAR-VAGAL-TIME-CONSTANT
+  - PAR-HEART-RATE-REST
+  - PAR-HEART-RATE-CARDIAC-SYMPATHETIC-GAIN
+  - PAR-HEART-RATE-VAGAL-GAIN
+  - PAR-EXERCISE-HEART-RATE-GAIN
+  tests:
+  - VAL-PHYS-TILT
+  - VAL-PHYS-TILT-ANGLE
+  - VAL-POTS-NEUROPATHIC
+  - VAL-LC-AUTONOMIC
+  - VAL-MATH-CONVERGENCE
+  confidence: moderate
+  limitations: First-order lags approximate distributed neural and neuroeffector dynamics; no MSNA state,
+    afferent-lesion distinction, pure delays or 0.1 Hz resonance representation; the 0.25/0.75 integration
+    weights are computational assumptions, not measurements of relative afferent contributions.
+  equations:
+  - EQ-AUT-001
+  - EQ-AUT-002
+  - EQ-AUT-003
+- id: MEC-VASC-POOLING
+  name: Regional orthostatic venous-return opposition and pooling
+  description: Upright posture adds hydrostatic sine-angle pressure opposition (lumped regional heights
+    times sin(tilt angle)) to splanchnic, lower-limb and residual other-systemic venous return and
+    redistributes conserved stressed volume across the five compartments.
+  diseases:
+  - POTS
+  - hEDS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-POTS-POOLING
+  - CLM-CV-HEMODYNAMICS
+  - CLM-ORTHO-SPLANCHNIC
+  - CLM-ORTHO-LOWER-LIMB
+  - CLM-ORTHO-TILT-LBNP
+  - CLM-ORTHO-GRADED-TILT
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-SPLANCHNIC-HYDROSTATIC-HEIGHT
+  - PAR-LOWER-LIMB-HYDROSTATIC-HEIGHT
+  - PAR-OTHER-SYSTEMIC-HYDROSTATIC-HEIGHT
+  - PAR-SPLANCHNIC-VENOUS-RESISTANCE
+  - PAR-LOWER-LIMB-VENOUS-RESISTANCE
+  - PAR-OTHER-SYSTEMIC-VENOUS-RESISTANCE
+  - PAR-SPLANCHNIC-VENOUS-COMPLIANCE
+  - PAR-LOWER-LIMB-VENOUS-COMPLIANCE
+  - PAR-OTHER-SYSTEMIC-VENOUS-COMPLIANCE
+  tests:
+  - VAL-PHYS-TILT
+  - VAL-PHYS-TILT-ANGLE
+  - VAL-PHYS-GRADED-TILT
+  - VAL-POTS-NEUROPATHIC
+  - VAL-EDS-DIRECTION
+  confidence: moderate for direction, low for magnitude
+  limitations: Lumped regional heights times sin(tilt angle) are not measured hydrostatic columns or regional
+    pooling fluxes; lower body negative pressure and tilt are not interchangeable stressors.
+  equations:
+  - EQ-ORT-001
+  - EQ-ORT-002
+  - EQ-CV-003
+- id: MEC-ORTHO-HYDROSTATIC
+  name: Hydrostatic sine-angle posture geometry
+  description: A single resolved tilt angle in [0, 90] degrees (legacy normalized upright input migrates as
+    theta = arcsin(u)) drives all hydrostatic corrections as 0.7356 mmHg/cm times lumped height times
+    sin(angle); during a transition only the angle is linearly interpolated while all other inputs stay
+    piecewise constant. The geometry is shared by the regional venous returns, the aortic and carotid
+    baroreceptor pressures, and the brain-level arterial pressure.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-ORTHO-HYDROSTATIC
+  - CLM-ORTHO-GRADED-TILT
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient
+  parameters:
+  - PAR-SPLANCHNIC-HYDROSTATIC-HEIGHT
+  - PAR-LOWER-LIMB-HYDROSTATIC-HEIGHT
+  - PAR-OTHER-SYSTEMIC-HYDROSTATIC-HEIGHT
+  - PAR-AORTIC-BARORECEPTOR-HEIGHT
+  - PAR-CAROTID-BARORECEPTOR-HEIGHT
+  - PAR-BRAIN-HYDROSTATIC-HEIGHT
+  tests:
+  - VAL-PHYS-TILT-ANGLE
+  - VAL-PHYS-GRADED-TILT
+  confidence: moderate for the sine-angle structure, low for the lumped heights
+  limitations: Lumped heights are regional geometry, not measured hydrostatic columns; angles beyond [0, 90]
+    degrees and inverted postures are out of scope; no venous-valve or column-collapse dynamics.
+  equations:
+  - EQ-ORT-002
+- id: MEC-VASC-CONSTRICTION
+  name: Vascular-sympathetic regional resistance modulation
+  description: The vascular-sympathetic state modulates splanchnic, lower-limb and residual other-systemic
+    arterial resistances separately; neuropathic POTS reduces both regional gains.
+  diseases:
+  - POTS
+  claims:
+  - CLM-POTS-POOLING
+  - CLM-POTS-PHENOTYPES
+  - CLM-AUT-SYMPATHETIC-PATHWAYS
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-SPLANCHNIC-RESISTANCE-SYMPATHETIC-GAIN
+  - PAR-LOWER-LIMB-RESISTANCE-SYMPATHETIC-GAIN
+  - PAR-OTHER-SYSTEMIC-RESISTANCE-SYMPATHETIC-GAIN
+  - PAR-SPLANCHNIC-ARTERIAL-RESISTANCE
+  - PAR-LOWER-LIMB-ARTERIAL-RESISTANCE
+  - PAR-OTHER-SYSTEMIC-ARTERIAL-RESISTANCE
+  - PAR-EXERCISE-RESISTANCE-REDUCTION
+  tests:
+  - VAL-POTS-NEUROPATHIC
+  - VAL-SENSITIVITY
+  confidence: moderate for direction, low for calibrated gain
+  limitations: Lumps regional denervation within each vascular bed; exercise vasodilation applies only
+    to the lower-limb arterial path.
+  equations:
+  - EQ-VASC-001
+  - EQ-CV-002
+- id: MEC-AUT-HYPERADRENERGIC
+  name: Hyperadrenergic chronotropic gain
+  description: Increased chronotropic response to the cardiac-sympathetic and vagal states represents
+    a hyperadrenergic POTS subgroup.
+  diseases:
+  - POTS
+  - Long COVID
+  claims:
+  - CLM-POTS-HYPERADRENERGIC
+  - CLM-POTS-PHENOTYPES
+  - CLM-LC-AUTONOMIC
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: phenotypes/pots/pots-hyperadrenergic.yaml
+  parameters:
+  - PAR-HEART-RATE-CARDIAC-SYMPATHETIC-GAIN
+  - PAR-HEART-RATE-VAGAL-GAIN
+  - PAR-AORTIC-BAROREFLEX-PRESSURE-SCALE
+  - PAR-CAROTID-BAROREFLEX-PRESSURE-SCALE
+  tests:
+  - VAL-POTS-HYPER
+  confidence: moderate for direction, low for gain
+  limitations: No catecholamine concentration, reuptake, or primary-versus-secondary hyperadrenergic distinction.
+  equations:
+  - EQ-AUT-001
+  - EQ-AUT-003
+- id: MEC-VOL-HYPOVOLEMIA
+  name: Reduced initial stressed blood volume
+  description: A blood-volume factor scales all five initial stressed compartments while preserving subsequent
+    conservation and the supine operating point.
+  diseases:
+  - POTS
+  claims:
+  - CLM-POTS-HYPOVOLEMIA
+  - CLM-CV-VOLUME-REGULATION
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: phenotypes/pots/pots-hypovolemic.yaml
+  parameters:
+  - PAR-BLOOD-VOLUME-FACTOR
+  tests:
+  - VAL-POTS-HYPO
+  - VAL-SENSITIVITY
+  confidence: moderate for mechanism, low for 0.92 value
+  limitations: Plasma volume is not equivalent to stressed whole-blood volume; RAAS and renal volume recovery
+    are absent.
+  equations:
+  - EQ-CV-001
+  - EQ-CV-003
+- id: MEC-VASC-COMPLIANCE
+  name: hEDS lower-limb venous-compliance hypothesis
+  description: Increased lower-limb venous compliance tests whether vascular mechanics can amplify orthostatic
+    pooling and compensation; migrated from the former peripheral compartment at constant supine pressure.
+  diseases:
+  - hEDS
+  claims:
+  - CLM-EDS-VASCULAR
+  - CLM-EDS-OI
+  classification: hypothesis_constrained_phenomenology
+  maturity: M2
+  status: implemented
+  exploratory: true
+  implementation: phenotypes/eds/eds-heds-vascular.yaml
+  parameters:
+  - PAR-LOWER-LIMB-VENOUS-COMPLIANCE
+  tests:
+  - VAL-EDS-DIRECTION
+  - VAL-SENSITIVITY
+  confidence: low
+  limitations: Assumed hEDS-specific value; arterial measurements cannot be treated as venous measurements
+    or generalized to other EDS subtypes; the constant-pressure migration intentionally changes initial
+    stressed volume.
+  equations:
+  - EQ-CV-001
+  - EQ-ORT-001
+- id: MEC-MUSCLE-PUMP
+  name: Rhythmic skeletal-muscle pump
+  description: Rhythmic muscle activity transfers lower-limb venous stressed volume to the central venous
+    compartment at a rate proportional to contraction frequency, pumped volume, effectiveness and available
+    venous volume; it moves blood but never creates it.
+  diseases:
+  - shared
+  claims:
+  - CLM-MUSCLE-PUMP
+  - CLM-MUSCLE-PUMP-LIMITS
+  classification: mechanistic_approximation
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-MUSCLE-PUMP-STROKE-VOLUME
+  - PAR-MUSCLE-PUMP-FREQUENCY
+  - PAR-MUSCLE-PUMP-EFFECTIVENESS
+  - PAR-MUSCLE-PUMP-HALF-VOLUME
+  tests:
+  - VAL-MATH-CONSERVATION
+  - VAL-SENSITIVITY
+  confidence: moderate for mechanism, low for magnitude
+  limitations: Pump magnitude is a computational assumption; rhythmic activity is an explicit protocol
+    input distinct from metabolic exertion and does not drive exercise vasodilation.
+  equations:
+  - EQ-MP-001
+- id: MEC-SUSTAINED-CONTRACTION
+  name: Sustained-contraction venous impediment
+  description: Sustained muscle contraction increases lower-limb venous resistance, opposing passive venous
+    outflow during static efforts.
+  diseases:
+  - shared
+  claims:
+  - CLM-MUSCLE-SUSTAINED
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-SUSTAINED-CONTRACTION-RESISTANCE-GAIN
+  - PAR-LOWER-LIMB-VENOUS-RESISTANCE
+  tests:
+  - VAL-MATH-CONSERVATION
+  - VAL-SENSITIVITY
+  confidence: moderate for direction, low for calibrated gain
+  limitations: Direction is established; the resistance-gain magnitude is an assumed value without a direct
+    human measurement.
+  equations:
+  - EQ-MP-002
+- id: MEC-CBF-AUTOREG
+  name: Cerebral perfusion-pressure proxy with bounded dynamic autoregulation
+  description: Brain-level cerebral perfusion pressure (arterial pressure minus the hydrostatic sine-angle
+    brain-height correction and a fixed 5 mmHg effective cerebral outflow pressure that is neither thoracic
+    central venous pressure nor a resolved intracranial pressure) drives a bounded autoregulation curve and
+    a dynamic normalized cerebral-flow index with asymmetric decline and recovery.
+  diseases:
+  - shared
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-ME-CBF
+  - CLM-CBF-CPP
+  - CLM-CBF-OUTFLOW
+  - CLM-CBF-AUTOREG-DYNAMIC
+  classification: phenomenological
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs
+  parameters:
+  - PAR-BRAIN-HYDROSTATIC-HEIGHT
+  - PAR-CEREBRAL-OUTFLOW-PRESSURE
+  - PAR-CEREBRAL-REFERENCE-PERFUSION-PRESSURE
+  - PAR-CEREBRAL-AUTOREGULATION-RESIDUAL-SLOPE
+  - PAR-CEREBRAL-ORTHOSTATIC-IMPAIRMENT
+  - PAR-CEREBRAL-DECLINE-TIME-CONSTANT
+  - PAR-CEREBRAL-RECOVERY-TIME-CONSTANT
+  tests:
+  - VAL-ME-CBF
+  - VAL-PHYS-RECOVERY
+  - VAL-PHYS-CBF-CO2
+  confidence: low-moderate
+  limitations: Normalized index; no intracranial-pressure state, no posture-dependent venous-outflow pathway,
+    no vascular territories and no direct Doppler observation model; the fixed effective outflow pressure is
+    a reduced-order approximation of the posture- and CVP-dependent cerebral venous outflow pathway.
+  equations:
+  - EQ-CBF-001
+  - EQ-CBF-002
+  - EQ-CBF-003
+- id: MEC-MET-CAPACITY
+  name: Dynamic exertional capacity
+  description: Baseline metabolic capacity is reduced by PEM and normalizes functional capacity and exertional
+    load.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-ME-CPET
+  - CLM-LC-CPET
+  - CLM-ME-METABOLISM
+  - CLM-LC-MUSCLE
+  - CLM-LC-HETEROGENEITY
+  classification: phenomenological
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-BASELINE-METABOLIC-CAPACITY
+  - PAR-PEM-CAPACITY-PENALTY
+  tests:
+  - VAL-ME-CPET
+  - VAL-LC-EXTRACTION
+  confidence: moderate for repeated-exertion phenomenon, low for cellular interpretation
+  limitations: Normalized construct is not a direct VO2 measurement and cannot distinguish central from
+    peripheral causes.
+  equations:
+  - EQ-MET-001
+- id: MEC-MET-EXTRACTION
+  name: Peripheral oxygen-extraction fraction
+  description: An explicit extraction fraction contributes to functional capacity independently of cardiac
+    output; the reference extraction parameterizes the normalization.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-LC-EXTRACTION
+  - CLM-ME-PRELOAD
+  classification: empirically_anchored_phenomenology
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-OXYGEN-EXTRACTION-FRACTION
+  - PAR-PEM-EXTRACTION-PENALTY
+  - PAR-FUNCTIONAL-CAPACITY-REFERENCE-EXTRACTION
+  tests:
+  - VAL-LC-EXTRACTION
+  confidence: low-moderate
+  limitations: Does not resolve shunt, mitochondrial flux, ventilation or microvascular mechanisms.
+  equations:
+  - EQ-MET-002
+- id: MEC-RCV-PEM
+  name: Delayed exertional stress and PEM recovery
+  description: Exertional load drives delayed stress and an asymmetric PEM state that reduces subsequent
+    capacity.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-ME-PEM-KINETICS
+  - CLM-LC-PEM
+  - CLM-ME-CPET
+  classification: phenomenological_dynamic_model
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs
+  parameters:
+  - PAR-EXERTIONAL-LOAD-TIME-CONSTANT
+  - PAR-DELAYED-STRESS-TIME-CONSTANT
+  - PAR-PEM-ONSET-TIME-CONSTANT
+  - PAR-PEM-RECOVERY-TIME-CONSTANT
+  - PAR-PEM-TRIGGER-THRESHOLD
+  - PAR-PEM-RESPONSE-GAIN
+  tests:
+  - VAL-ME-PEM
+  - VAL-ME-CPET
+  confidence: moderate for temporal constraints, exploratory for equation form
+  limitations: Not a cellular or inflammatory causal model; symptom heterogeneity and severe disease are
+    underrepresented.
+  equations:
+  - EQ-RCV-001
+  - EQ-RCV-002
+  - EQ-RCV-003
+  - EQ-RCV-004
+- id: MEC-CBF-CO2
+  name: Bounded end-tidal-CO2 cerebral vasomotor factor
+  description: 'Stage 1 declared this pathway a deliberate omission (the former CO2-omission mechanism
+    entry, removed from the registry): CO2 materially regulates cerebral blood flow but the model then had
+    no CO2 input. Stage 1.1 implements it as an explicit per-segment end-tidal-CO2 input acting on the
+    cerebral-flow target through a bounded exponential reactivity factor (0.035/mmHg, clipped to +/-15 mmHg
+    about the 40 mmHg reference). Deliberate consequences: no posture-inferred hypocapnia (tilt never changes
+    ETCO2), and the declared end-tidal value is consumed directly with no ETCO2-to-PaCO2 correction.'
+  diseases:
+  - shared
+  - POTS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-CBF-CO2
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M3
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs
+  parameters:
+  - PAR-END-TIDAL-CO2-REFERENCE
+  - PAR-CEREBRAL-CO2-REACTIVITY
+  - PAR-CEREBRAL-CO2-EXTRAPOLATION-LIMIT
+  tests:
+  - VAL-PHYS-CBF-CO2
+  - VAL-SENSITIVITY
+  confidence: moderate for direction, low for patient-level magnitude
+  limitations: End-tidal CO2 is an approximate, biased surrogate of arterial PCO2 (including under orthostasis);
+    no CO2 state, ventilation dynamics, or hypocapnic hyperpnea feedback is modeled; the clip is a modeling
+    guard, not physiology.
+  equations:
+  - EQ-CBF-003
+- id: MEC-VOL-REGULATION
+  name: Renal and endocrine blood-volume regulation
+  description: Longer-horizon renal, endocrine and fluid-shift volume regulation is established physiology
+    but the model fixes total stressed volume for short orthostatic protocols.
+  diseases:
+  - shared
+  - POTS
+  claims:
+  - CLM-CV-VOLUME-REGULATION
+  classification: mechanistic_hypothesis
+  maturity: M1
+  status: proposed
+  implementation: literature/pots/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: moderate for direction, low for model specification
+  limitations: The fixed stressed-volume sum must not be interpreted as a volume-regulation simulation.
+- id: MEC-CONNECTIVE
+  name: Connective-tissue to vascular-mechanics link
+  description: Connective-tissue abnormalities may indirectly influence vascular properties and wearable-observable
+    hemodynamics.
+  diseases:
+  - hEDS
+  claims:
+  - CLM-EDS-OI
+  - CLM-EDS-VASCULAR
+  classification: hypothesis
+  maturity: M1
+  status: proposed
+  exploratory: true
+  implementation: literature/eds/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low
+  limitations: No direct wearable signal or causal tissue-to-compliance equation is asserted.
+- id: MEC-RAAS
+  name: Renin-angiotensin-aldosterone volume regulation
+  description: RAAS dysregulation is documented in a POTS cohort but dynamic renal volume regulation is
+    not yet implemented.
+  diseases:
+  - POTS
+  claims:
+  - CLM-POTS-HYPOVOLEMIA
+  classification: mechanistic_hypothesis
+  maturity: M1
+  status: proposed
+  implementation: literature/pots/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: moderate for observation, low for model specification
+  limitations: Static blood-volume factor must not be interpreted as RAAS simulation.
+- id: MEC-MICROVASC
+  name: Endothelial and microvascular dysfunction
+  description: Endothelial, coagulation and microcirculatory hypotheses may affect oxygen delivery.
+  diseases:
+  - Long COVID
+  - ME/CFS
+  claims:
+  - CLM-LC-ENDOTHELIAL
+  classification: exploratory
+  maturity: M0
+  status: hypothesis
+  exploratory: true
+  implementation: literature/long_covid/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low for specific causal dynamics
+  limitations: No microclot resistance, shunt flow or endothelial biomarker equation is defensible from
+    current registry evidence.
+- id: MEC-INFL-SIGNAL
+  name: Inflammatory and neuroimmune signaling
+  description: Immune signaling may interact with autonomic and recovery states but is not implemented
+    as a causal dynamic module.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-LC-ENDOTHELIAL
+  - CLM-ME-METABOLISM
+  classification: exploratory
+  maturity: M0
+  status: hypothesis
+  exploratory: true
+  implementation: literature/cross_disease/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low for specific dynamics
+  limitations: Avoids converting biomarker associations into inflammatory causes of symptoms.
+- id: MEC-SLEEP-CIRCADIAN
+  name: Sleep and circadian regulation
+  description: Sleep and circadian modulation are reserved for a future evidence-constrained oscillator/recovery
+    extension.
+  diseases:
+  - POTS
+  - hEDS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-CROSS-SLEEP
+  classification: exploratory
+  maturity: M0
+  status: hypothesis
+  exploratory: true
+  implementation: literature/cross_disease/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low for current computational specification
+  limitations: No invented circadian parameters or sleep-derived disease multipliers.
+- id: MEC-GI-DYSMOTILITY
+  name: Gastrointestinal dysmotility and physiological load
+  description: GI dysmotility and postprandial pooling remain a review topic, not an implemented hEDS
+    mechanism.
+  diseases:
+  - hEDS
+  claims:
+  - CLM-EDS-OI
+  classification: exploratory
+  maturity: M0
+  status: hypothesis
+  exploratory: true
+  implementation: literature/eds/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low
+  limitations: Current references do not identify a defensible dynamic GI equation or parameter.
+- id: MEC-PAIN-AUT
+  name: Pain-autonomic coupling
+  description: Musculoskeletal loading and pain may modulate autonomic state but require dedicated evidence
+    before implementation.
+  diseases:
+  - hEDS
+  claims:
+  - CLM-EDS-OI
+  classification: exploratory
+  maturity: M0
+  status: hypothesis
+  exploratory: true
+  implementation: literature/eds/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: low
+  limitations: No direct joint-instability-to-wearable mapping is asserted.
+- id: MEC-RESP-LC
+  name: Long COVID respiratory and ventilatory limitation
+  description: Ventilatory inefficiency and respiratory phenotypes are documented as a distinct future
+    module.
+  diseases:
+  - Long COVID
+  claims:
+  - CLM-LC-CPET
+  - CLM-LC-EXTRACTION
+  classification: exploratory
+  maturity: M1
+  status: proposed
+  exploratory: true
+  implementation: literature/long_covid/mechanism-map.md
+  parameters: []
+  tests: []
+  confidence: moderate for observation, low for current equation specification
+  limitations: Oxygen-extraction phenotypes must not be treated as respiratory simulations.
+- id: MEC-VASC-CONSTITUTIVE
+  name: Competing dependent venous pressure-volume constitutive laws
+  description: Optional linear, one-sided quadratic, one-sided piecewise, one-sided exponential, and domain-bounded
+    one-sided arctan pressure-volume relations for splanchnic and lower-limb venous compartments; all preserve the
+    legacy five-volume balances.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  claims:
+  - CLM-VASC-NONLINEAR-PV
+  - CLM-EDS-VASCULAR
+  classification: competing_mechanistic_constitutive_hypotheses
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::dependent_venous_pressure; src/ocpe_disease_models/models/shared/architecture.py::Stage14Architecture
+  parameters:
+  - PAR-DEPENDENT-VENOUS-STIFFENING
+  - PAR-VENOUS-PIECEWISE-ELASTANCE-RATIO
+  - PAR-VENOUS-EXPONENTIAL-VOLUME-SCALE
+  - PAR-VENOUS-MAX-EXCESS-VOLUME
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for selection; high for implemented mathematical properties
+  limitations: No independent dependent pressure-volume observations or prospective law selection; piecewise has
+    an intentional elastance jump and arctan has a finite excess-volume domain.
+  equations:
+  - EQ-CV-001
+  - EQ-VASC-002
+  - EQ-VASC-003
+  - EQ-VASC-004
+  - EQ-VASC-005
+- id: MEC-AUT-CARDIOPULMONARY
+  name: Opt-in central-venous-pressure cardiopulmonary feedback
+  description: A normalized sigmoidal low-pressure target driven by central venous pressure evolves independently
+    and adds to the vascular-sympathetic target without altering the arterial baroreflex state.
+  diseases:
+  - shared
+  - POTS
+  claims:
+  - CLM-AUT-CARDIOPULMONARY
+  classification: mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-CARDIOPULMONARY-PRESSURE-SETPOINT
+  - PAR-CARDIOPULMONARY-PRESSURE-SCALE
+  - PAR-CARDIOPULMONARY-VASCULAR-GAIN
+  - PAR-CARDIOPULMONARY-TIME-CONSTANT
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: moderate for pathway motivation; low for equation and parameters
+  limitations: No measured afferent firing, MSNA output, cardiopulmonary anatomy, or regional venous capacitance
+    control; no independent physiological validation.
+  equations:
+  - EQ-AUT-004
+- id: MEC-AUT-CATECHOLAMINE-DYNAMIC
+  name: Opt-in normalized non-baroreflex catecholamine pathway
+  description: A bounded normalized state driven by exertion and upright posture independently modulates heart rate,
+    contractility, and systemic arterial resistances while leaving the arterial baroreflex target unchanged.
+  diseases:
+  - POTS
+  - Long COVID
+  claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-CATECHOLAMINE-TIME-CONSTANT
+  - PAR-CATECHOLAMINE-EXERTION-GAIN
+  - PAR-CATECHOLAMINE-POSTURAL-GAIN
+  - PAR-CATECHOLAMINE-HEART-RATE-GAIN
+  - PAR-CATECHOLAMINE-CONTRACTILITY-GAIN
+  - PAR-CATECHOLAMINE-RESISTANCE-GAIN
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low
+  limitations: Not a catecholamine concentration, release/uptake model, or universal hyperadrenergic-POTS mechanism;
+    no disease-specific validation or neuroeffector identification.
+  equations:
+  - EQ-AUT-005
+- id: MEC-CBF-DYNAMIC-OUTFLOW
+  name: Opt-in dynamic effective cerebral outflow pressure
+  description: Effective cerebral downstream pressure is the maximum of a declared intracranial-pressure operating
+    point and central venous pressure plus an offset.
+  diseases:
+  - shared
+  claims:
+  - CLM-CBF-DYNAMIC-OUTFLOW
+  - CLM-CBF-OUTFLOW
+  classification: mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-INTRACRANIAL-PRESSURE-OPERATING-POINT
+  - PAR-CEREBRAL-VENOUS-PRESSURE-OFFSET
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for quantitative structure
+  limitations: Does not model ICP dynamics, CSF, venous collapse, or posture-specific outflow pathways; cerebral-flow
+    index remains normalized.
+  equations:
+  - EQ-CBF-004
+- id: MEC-RESP-CO2-DYNAMIC
+  name: Opt-in dynamic CO2 store and alveolar ventilation
+  description: Two added states represent an arterial-CO2 proxy and alveolar ventilation; production, ventilation-dependent
+    elimination, exertion scaling, declared ventilation scaling, and a one-sided chemoreflex determine their dynamics
+    and couple CO2 to the legacy bounded cerebral factor.
+  diseases:
+  - shared
+  - POTS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-RESP-DYNAMIC-CO2
+  - CLM-CBF-CO2
+  classification: reduced_order_mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs; RespiratoryProtocolSegment
+  parameters:
+  - PAR-CO2-CAPACITANCE
+  - PAR-CO2-PRODUCTION-REST
+  - PAR-CO2-PRODUCTION-EXERTION-GAIN
+  - PAR-ALVEOLAR-VENTILATION-REST
+  - PAR-VENTILATION-EXERTION-GAIN
+  - PAR-VENTILATION-TIME-CONSTANT
+  - PAR-VENTILATION-CHEMOREFLEX-GAIN
+  - PAR-VENTILATION-CO2-SETPOINT
+  - PAR-RESPIRATORY-GAS-PRESSURE
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: moderate for balance structure; low for parameters and arterial interpretation
+  limitations: Single well-mixed CO2 store; no pulmonary circulation, V/Q mismatch, respiratory mechanics, oxygen
+    state, or validated PaCO2/end-tidal conversion.
+  equations:
+  - EQ-RESP-001
+  - EQ-RESP-002
+  - EQ-CBF-003
+- id: MEC-MET-SUPPLY-DEMAND
+  name: Opt-in Fick-inspired supply-demand exertional-load gate
+  description: A normalized cardiac-output/extraction delivery index is compared with exertion-scaled demand; positive
+    deficit replaces direct exertion as the load target while delayed stress and PEM remain unchanged phenomenological
+    cascades.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-MET-SUPPLY-DEMAND
+  - CLM-ME-PRELOAD
+  - CLM-LC-EXTRACTION
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-METABOLIC-DEMAND-EXERTION-GAIN
+  - PAR-OXYGEN-DELIVERY-FLOOR
+  - PAR-OXYGEN-EXTRACTION-FRACTION
+  - PAR-BASELINE-METABOLIC-CAPACITY
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for PEM mechanism; moderate for separation of delivery and extraction
+  limitations: Not a molecular, mitochondrial, immune, or inflammatory model; no oxygen-utilization state, absolute
+    VO2, independent symptom validation, or evidence of universal PEM causality.
+  equations:
+  - EQ-MET-003
+  - EQ-RCV-001
+  - EQ-RCV-002
+  - EQ-RCV-003

@@ -1,0 +1,284 @@
+# Quantities (variables, derived metrics, latent constructs) of the
+# disease-models package. Units use UCUM codes registered in
+# specification/core/units.yaml of the pinned OCPE specification.
+ocpe: "0.1"
+package: disease-models
+title: Disease-model quantities
+description: >
+  Physiological quantities exchanged by the disease models: directly or
+  indirectly measurable cardiovascular variables, a derived cerebral flow
+  index, lumped compartment volumes (model abstractions), and latent
+  constructs for metabolic capacity, PEM severity and sympathetic activation.
+entities:
+  # ------------------------------------------------------------------ variables
+  - id: ocpe:disease-models/heart-rate
+    kind: variable
+    label: Heart rate
+    definition: Number of cardiac contractions per unit time.
+    dimension: event_rate
+    canonical_unit: "/min"
+    accepted_units: ["/s"]
+    value_type: continuous
+    observability: directly_measurable
+    system: ocpe:disease-models/cardiovascular-system
+    aliases:
+      - value: HR
+        type: abbreviation
+      - value: bpm
+        type: legacy-id
+        unit: "/min"
+    reference_ranges:
+      - range_type: reference_interval
+        min: 50
+        max: 100
+        unit: "/min"
+        context:
+          population: healthy adults
+          posture: supine
+          activity: rest
+          scope_note: Indicative resting supine interval, not a diagnostic threshold.
+    since: "0.1.0"
+  - id: ocpe:disease-models/mean-arterial-pressure
+    kind: variable
+    label: Mean arterial pressure
+    definition: Time-averaged arterial blood pressure over one cardiac cycle.
+    dimension: pressure
+    canonical_unit: mm[Hg]
+    accepted_units: [kPa]
+    value_type: continuous
+    observability: directly_measurable
+    system: ocpe:disease-models/cardiovascular-system
+    aliases:
+      - value: MAP
+        type: abbreviation
+    reference_ranges:
+      - range_type: reference_interval
+        min: 70
+        max: 100
+        unit: mm[Hg]
+        context:
+          population: healthy adults
+          posture: supine
+          activity: rest
+          scope_note: Indicative resting supine interval, not a diagnostic threshold.
+    since: "0.1.0"
+  - id: ocpe:disease-models/stroke-volume
+    kind: variable
+    label: Stroke volume
+    definition: Volume of blood ejected from the left ventricle per heartbeat.
+    dimension: volume
+    canonical_unit: mL
+    accepted_units: [L]
+    value_type: continuous
+    observability: indirectly_measurable
+    system: ocpe:disease-models/cardiovascular-system
+    aliases:
+      - value: SV
+        type: abbreviation
+    reference_ranges:
+      - range_type: reference_interval
+        min: 55
+        max: 100
+        unit: mL
+        context:
+          population: healthy adults
+          posture: supine
+          activity: rest
+          scope_note: Indicative resting supine interval, not a diagnostic threshold.
+    since: "0.1.0"
+  - id: ocpe:disease-models/cardiac-output
+    kind: variable
+    label: Cardiac output
+    definition: Volume of blood ejected by the heart per unit time (heart rate x stroke volume).
+    dimension: volume_flow
+    canonical_unit: L/min
+    accepted_units: ["mL/s"]
+    value_type: continuous
+    observability: indirectly_measurable
+    system: ocpe:disease-models/cardiovascular-system
+    aliases:
+      - value: CO
+        type: abbreviation
+    reference_ranges:
+      - range_type: reference_interval
+        min: 4.0
+        max: 8.0
+        unit: L/min
+        context:
+          population: healthy adults
+          posture: supine
+          activity: rest
+          scope_note: Indicative resting supine interval, not a diagnostic threshold.
+    since: "0.1.0"
+  - id: ocpe:disease-models/arterial-blood-volume
+    kind: variable
+    label: Arterial blood volume (lumped compartment)
+    definition: >
+      Blood volume of the lumped arterial compartment in lumped-parameter
+      cardiovascular models; an abstraction without a directly measurable
+      anatomical counterpart.
+    dimension: volume
+    canonical_unit: mL
+    value_type: continuous
+    observability: model_compartment
+    system: ocpe:disease-models/cardiovascular-system
+    since: "0.1.0"
+  - id: ocpe:disease-models/central-venous-blood-volume
+    kind: variable
+    label: Central venous blood volume (lumped compartment)
+    definition: >
+      Blood volume of the lumped central venous compartment in
+      lumped-parameter cardiovascular models.
+    dimension: volume
+    canonical_unit: mL
+    value_type: continuous
+    observability: model_compartment
+    system: ocpe:disease-models/cardiovascular-system
+    since: "0.1.0"
+  - id: ocpe:disease-models/peripheral-venous-blood-volume
+    kind: variable
+    label: Peripheral venous blood volume (legacy aggregated compartment)
+    definition: >
+      Legacy aggregated peripheral venous compartment retained for semantic
+      compatibility. The 0.2.0 executable uses separate splanchnic and
+      lower-limb stressed-volume compartments instead.
+    dimension: volume
+    canonical_unit: mL
+    value_type: continuous
+    observability: model_compartment
+    system: ocpe:disease-models/cardiovascular-system
+    since: "0.1.0"
+  - id: ocpe:disease-models/splanchnic-venous-blood-volume
+    kind: variable
+    label: Splanchnic venous stressed blood volume
+    definition: >
+      Stressed blood volume in the model's splanchnic venous compartment;
+      a reduced-order computational compartment, not a direct regional
+      measurement of total blood volume.
+    dimension: volume
+    canonical_unit: mL
+    value_type: continuous
+    observability: model_compartment
+    system: ocpe:disease-models/cardiovascular-system
+    since: "0.2.0"
+  - id: ocpe:disease-models/lower-limb-venous-blood-volume
+    kind: variable
+    label: Lower-limb venous stressed blood volume
+    definition: >
+      Stressed blood volume in the model's lower-limb venous compartment;
+      a reduced-order computational compartment, not a direct regional
+      measurement of total blood volume.
+    dimension: volume
+    canonical_unit: mL
+    value_type: continuous
+    observability: model_compartment
+    system: ocpe:disease-models/cardiovascular-system
+    since: "0.2.0"
+  # ------------------------------------------------------------ derived metric
+  - id: ocpe:disease-models/cerebral-perfusion-pressure
+    kind: derived_metric
+    label: Cerebral perfusion pressure
+    definition: >
+      Reduced-order brain-level perfusion-pressure proxy: brain-level arterial
+      pressure after the orthostatic heart-to-brain hydrostatic correction
+      (lumped brain height times sin(tilt angle)), minus a fixed effective
+      cerebral outflow pressure, floored at zero. Intracranial pressure is not
+      separately modeled.
+    dimension: pressure
+    canonical_unit: mm[Hg]
+    derived_from:
+      - ocpe:disease-models/mean-arterial-pressure
+    computation:
+      method: >
+        CPP = max(0, MAP - 0.7356 * h_brain * sin(theta) - P_out), with the
+        lumped brain height h_brain and the fixed effective outflow pressure
+        P_out declared model parameters, not angle-specific patient
+        measurements; the tilt angle theta is an explicit protocol input.
+      formula: "CPP = \\max(0, MAP - 0.7356\\,h_{brain}\\sin\\theta - P_{out})"
+      input_requirements: Simultaneous mean arterial pressure, tilt angle, brain hydrostatic height, and fixed cerebral outflow pressure parameters.
+    aliases:
+      - value: CPP
+        type: abbreviation
+    since: "0.2.0"
+  - id: ocpe:disease-models/cerebral-flow-index
+    kind: derived_metric
+    label: Cerebral flow index
+    definition: >
+      Normalized dynamic cerebral-flow proxy governed by cerebral perfusion
+      pressure, a bounded residual-autoregulation curve, optional exploratory
+      orthostatic impairment, and asymmetric decline/recovery lags. CFI = 1
+      denotes the healthy reference perfusion-pressure point; it is not a direct
+      volumetric CBF or Doppler measurement.
+    dimension: dimensionless
+    canonical_unit: "1"
+    derived_from:
+      - ocpe:disease-models/cerebral-perfusion-pressure
+    computation:
+      method: >
+        With r = CPP / CPP_ref, the pressure target is
+        r / (s_ar + (1 - s_ar) * r). The dynamic CFI state approaches the
+        target CFI_pressure * exp(k_co2 * clip(ETCO2 - ETCO2_ref, -D_co2, D_co2))
+        * max(0, 1 - beta * sin(theta)), using separate decline and recovery
+        time constants; the per-segment end-tidal-CO2 input enters as a bounded
+        exponential factor and no PaCO2 state is represented.
+      formula: "CFI_{pressure} = \\frac{r}{s_{ar} + (1-s_{ar})r},\\quad r = \\frac{CPP}{CPP_{ref}}"
+      input_requirements: Cerebral perfusion pressure, reference CPP, residual autoregulation slope, upright input, exploratory impairment multiplier, and dynamic state.
+    aliases:
+      - value: CFI
+        type: abbreviation
+    since: "0.1.0"
+  # --------------------------------------------------------- latent constructs
+  - id: ocpe:disease-models/metabolic-capacity
+    kind: latent_construct
+    label: Metabolic capacity
+    definition: >
+      Theoretical ceiling on sustainable aerobic energy production relative to
+      a healthy reference (1 = full capacity). Not observable even in
+      principle; values are model- or indicator-conditional estimates.
+    dimension: dimensionless
+    canonical_unit: "1"
+    scale:
+      scale_type: normalized
+      min: 0.0
+      max: 1.0
+      interpretation: 1 is healthy reference capacity; values below 1 indicate reduced capacity.
+    aliases:
+      - value: MC
+        type: abbreviation
+    since: "0.1.0"
+  - id: ocpe:disease-models/pem-severity
+    kind: latent_construct
+    label: Post-exertional malaise severity
+    definition: >
+      Normalized theoretical severity of post-exertional malaise (PEM), where
+      0 = none and 1 = the maximum of this computational scale. Simulated
+      values are model-conditional estimates, not self-reported clinical scores.
+    dimension: dimensionless
+    canonical_unit: "1"
+    scale:
+      scale_type: normalized
+      min: 0.0
+      max: 1.0
+      interpretation: 0 is no PEM; 1 is the computational scale maximum.
+    aliases:
+      - value: PEM severity
+        type: synonym
+    since: "0.1.0"
+  - id: ocpe:disease-models/sympathetic-activation
+    kind: latent_construct
+    label: Sympathetic activation
+    definition: >
+      Theoretical normalized level of sympathetic nervous system activation
+      (0 = none, 1 = maximal). Not observable even in principle; values are
+      model-conditional estimates.
+    dimension: dimensionless
+    canonical_unit: "1"
+    scale:
+      scale_type: normalized
+      min: 0.0
+      max: 1.0
+      interpretation: 0 is no sympathetic activation; 1 is maximal activation.
+    aliases:
+      - value: SNA
+        type: abbreviation
+    since: "0.1.0"

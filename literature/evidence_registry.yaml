@@ -1,0 +1,1547 @@
+schema_version: '1.0'
+evidence_grades:
+  E0: Unsupported or contradicted assertion; not eligible for implementation.
+  E1: Hypothesis, narrative mechanistic proposal, preprint, or indirect evidence.
+  E2: Small, selected, or unreplicated human observational/physiological evidence.
+  E3: Replicated human physiology or convergent controlled observational evidence with limitations.
+  E4: Systematic review, meta-analysis, large controlled cohort, or formal consensus evidence.
+  E5: Convergent high-quality evidence with independent prospective replication of the specific claim.
+evidence_claims:
+- id: CLM-CV-HEMODYNAMICS
+  statement: Pressure-volume relations, resistance-driven flows, conservative compartment balances and first-order feedback
+    are defensible reduced-order cardiovascular representations.
+  description: Pressure-volume relations, resistance-driven flows, conservative compartment balances and first-order feedback
+    are defensible reduced-order cardiovascular representations.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Conservative lumped hemodynamics and pressure-feedback control
+  references:
+  - REF-GEDDES-2022
+  - REF-HELDT-2002
+  - REF-OLUFSEN-2005
+  - REF-VANHEUSDEN-2006
+  evidence_type: computational physiology supported by clinical observations
+  measured_variables:
+  - pressure
+  - volume
+  - flow
+  - heart rate
+  reported_effect: Closed-loop compartment models reproduce orthostatic HR/BP dynamics and mechanistic POTS configurations.
+  parameter_implications: Supports equation structure, not the numerical values in this reduced four-compartment adaptation.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Structural support does not validate this simpler model or its calibrated operating point.
+  modeling_implications: Implement volume conservation and feedback explicitly; benchmark outputs independently.
+  implementation_links:
+  - MEC-CV-VOLUME
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-MATH-CONSERVATION
+  - VAL-PHYS-TILT
+  confidence_detail: moderate
+- id: CLM-POTS-CRITERIA
+  statement: POTS is characterized by a sustained excessive orthostatic HR rise without orthostatic hypotension; adult criterion
+    ≥30 bpm and adolescent criterion ≥40 bpm.
+  description: POTS is characterized by a sustained excessive orthostatic HR rise without orthostatic hypotension; adult criterion
+    ≥30 bpm and adolescent criterion ≥40 bpm.
+  diseases:
+  - POTS
+  mechanism: Sustained orthostatic tachycardia
+  references:
+  - REF-SHELDON-2015
+  - REF-GEDDES-2022
+  evidence_type: consensus and clinical physiology
+  measured_variables:
+  - supine HR
+  - upright HR
+  - blood pressure
+  reported_effect: Thresholds define scenario-level comparisons, not proof of clinical validity.
+  parameter_implications: No direct parameter value; supplies an empirical acceptance metric.
+  evidence_grade: E4
+  confidence: high
+  limitations: Age, measurement protocol and confounders matter; simulation is not diagnosis.
+  modeling_implications: Report HR rise and MAP separately and never infer disease from a trace.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-POTS-NEUROPATHIC
+  - VAL-POTS-HYPER
+  - VAL-POTS-HYPO
+  confidence_detail: high for diagnostic definition
+- id: CLM-POTS-PHENOTYPES
+  statement: POTS is heterogeneous and subtype mechanisms can coexist rather than forming disjoint diagnoses.
+  description: POTS is heterogeneous and subtype mechanisms can coexist rather than forming disjoint diagnoses.
+  diseases:
+  - POTS
+  mechanism: Overlapping neuropathic, hypovolemic and hyperadrenergic mechanisms
+  references:
+  - REF-LOW-2009
+  - REF-GEDDES-2022
+  - REF-FU-2018
+  - REF-THIEBEN-2007
+  - REF-FU-2010
+  evidence_type: clinical reviews and computational physiology
+  reported_effect: Different mechanism perturbations can produce similar orthostatic tachycardia.
+  parameter_implications: Use coherent mechanism configurations and mixed phenotypes rather than output multipliers.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Subtype prevalence and boundaries vary across cohorts.
+  modeling_implications: Compose mechanisms and disclose joint calibration assumptions.
+  implementation_links:
+  - MEC-VASC-CONSTRICTION
+  - MEC-VOL-HYPOVOLEMIA
+  - MEC-AUT-HYPERADRENERGIC
+  validation_links:
+  - VAL-POTS-NEUROPATHIC
+  - VAL-POTS-HYPER
+  - VAL-POTS-HYPO
+  confidence_detail: moderate-high
+- id: CLM-POTS-POOLING
+  statement: Regional vascular dysfunction and inadequate vasoconstriction can reduce venous return and stroke volume during
+    orthostasis.
+  description: Regional vascular dysfunction and inadequate vasoconstriction can reduce venous return and stroke volume during
+    orthostasis.
+  diseases:
+  - POTS
+  mechanism: Peripheral venous pooling and impaired venous return
+  references:
+  - REF-STEWART-2003
+  - REF-LOW-2009
+  - REF-FU-2018
+  - REF-JACOB-2000
+  - REF-GIBBONS-2013
+  evidence_type: clinical vascular physiology
+  measured_variables:
+  - regional blood flow
+  - vascular resistance
+  - venous return
+  - stroke volume
+  reported_effect: Excess pooling and impaired vasoconstriction are observed in POTS subgroups.
+  parameter_implications: Supports direction of gravity-offset and resistance-modulation changes, not a universal magnitude.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Regional observations cannot identify whole-body lumped parameters.
+  modeling_implications: Orthostatic input reduces effective venous-return driving pressure; compensation affects HR and resistance.
+  implementation_links:
+  - MEC-VASC-POOLING
+  - MEC-VASC-CONSTRICTION
+  validation_links:
+  - VAL-PHYS-TILT
+  - VAL-POTS-NEUROPATHIC
+  confidence_detail: moderate-high
+- id: CLM-POTS-HYPOVOLEMIA
+  statement: A POTS cohort showed approximately 13% plasma-volume deficit with inappropriately low renin/aldosterone responses.
+  description: A POTS cohort showed approximately 13% plasma-volume deficit with inappropriately low renin/aldosterone responses.
+  diseases:
+  - POTS
+  mechanism: Reduced effective circulating volume and RAAS dysregulation
+  references:
+  - REF-RAJ-2005
+  - REF-FU-2010
+  evidence_type: controlled clinical physiology
+  study_population: POTS and healthy controls
+  sample_size: 29
+  measured_variables:
+  - plasma volume
+  - red-cell volume
+  - renin
+  - aldosterone
+  reported_effect: Raj et al. studied 15 POTS and 14 controls; plasma volume 2348±438 versus 2823±480 mL and deficit 334±187
+    mL. Fu et al. found baseline blood volume 60 mL/kg [54,64] versus 71 mL/kg [65,78] in 27 POTS and 16 controls.
+  parameter_implications: Anchors an uncertainty range for volume sensitivity; 0.92 stressed-volume factor is an assumption,
+    not the measured plasma deficit.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Small cohort and compartment mismatch; RAAS dynamics are not implemented.
+  modeling_implications: Scale initial stressed volumes conservatively and label the value as calibrated/assumed.
+  implementation_links:
+  - MEC-VOL-HYPOVOLEMIA
+  - MEC-RAAS
+  validation_links:
+  - VAL-POTS-HYPO
+  - VAL-SENSITIVITY
+  confidence_detail: moderate
+- id: CLM-POTS-HYPERADRENERGIC
+  statement: Increased sympathetic/chronotropic response characterizes a subset of POTS and can be represented by altered
+    feedback gain.
+  description: Increased sympathetic/chronotropic response characterizes a subset of POTS and can be represented by altered
+    feedback gain.
+  diseases:
+  - POTS
+  mechanism: Hyperadrenergic chronotropic response
+  references:
+  - REF-LOW-2009
+  - REF-GEDDES-2022
+  - REF-MUENTER-2005
+  - REF-THIEBEN-2007
+  evidence_type: clinical and computational physiology
+  measured_variables:
+  - catecholamines
+  - sympathetic activity
+  - HR
+  - BP
+  reported_effect: Increased baroreflex sensitivity can reproduce persistent tachycardia in models.
+  parameter_implications: Supports direction of increased HR gain; numerical gain is calibrated.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Not all elevated catecholamines are primary hyperadrenergic POTS; no catecholamine state is modeled.
+  modeling_implications: Vary chronotropic gain while retaining conservative hemodynamics.
+  implementation_links:
+  - MEC-AUT-HYPERADRENERGIC
+  validation_links:
+  - VAL-POTS-HYPER
+  confidence_detail: moderate
+- id: CLM-POTS-BAROREFLEX
+  statement: Baroreflex-mediated sympathetic and chronotropic control is relevant to POTS, but abnormalities are not uniform
+    across all patients.
+  description: Baroreflex-mediated sympathetic and chronotropic control is relevant to POTS, but abnormalities are not uniform
+    across all patients.
+  diseases:
+  - POTS
+  mechanism: Altered baroreflex control
+  references:
+  - REF-MUENTER-2005
+  - REF-GEDDES-2022
+  - REF-CELLETTI-2017
+  - REF-FU-2010
+  evidence_type: clinical autonomic testing and computational modeling
+  measured_variables:
+  - MSNA
+  - HR
+  - BP
+  - low-frequency oscillations
+  reported_effect: Feedback modulation changes orthostatic dynamics and oscillatory behavior.
+  parameter_implications: Supports sigmoidal target and lag structure; no single sensitivity is assumed.
+  evidence_grade: E3
+  confidence: medium
+  limitations: This implementation does not reproduce 0.1 Hz oscillations or distinguish afferent from efferent lesions. Fu
+    et al. found similar baroreflex function between their POTS and control groups, while Celletti et al. found higher—not
+    lower—resting spectral BRS in JHS/EDS-HT, so a universal gain reduction is unsupported.
+  modeling_implications: Use a bounded sigmoidal pressure target and separate effector gains.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-PHYS-TILT
+  - VAL-MATH-CONVERGENCE
+  confidence_detail: moderate
+- id: CLM-EDS-OI
+  statement: Clinical studies support an association between hEDS/hypermobility-spectrum disorders and orthostatic intolerance
+    or POTS.
+  description: Clinical studies support an association between hEDS/hypermobility-spectrum disorders and orthostatic intolerance
+    or POTS.
+  diseases:
+  - EDS
+  - hEDS
+  mechanism: hEDS-associated orthostatic intolerance
+  references:
+  - REF-ROWE-1999
+  - REF-CELLETTI-2017
+  - REF-GAZIT-2003
+  - REF-DEWANDELE-2014
+  - REF-ROMA-2018
+  - REF-MILLER-POTS-2020
+  evidence_type: clinical observational studies
+  measured_variables:
+  - orthostatic symptoms
+  - HR/BP responses
+  - hypermobility features
+  reported_effect: Co-occurrence is observed in selected cohorts; approximately 31% of one 91-patient POTS clinic cohort met
+    hEDS criteria, which is not a general-population estimate.
+  parameter_implications: Supports a distinct hEDS-associated orthostatic scenario, not a causal parameter value.
+  evidence_grade: E2
+  confidence: low
+  limitations: Selection, changing diagnostic criteria and comorbidity confounding; not all EDS subtypes are equivalent.
+  modeling_implications: Label hEDS configurations exploratory and subtype-specific.
+  implementation_links:
+  - MEC-VASC-COMPLIANCE
+  - MEC-CONNECTIVE
+  validation_links:
+  - VAL-EDS-DIRECTION
+  confidence_detail: low-moderate
+- id: CLM-EDS-VASCULAR
+  statement: Human vascular-mechanics observations motivate investigation of altered vascular properties, but arterial elasticity
+    is not a direct measure of venous compliance.
+  description: Human vascular-mechanics observations motivate investigation of altered vascular properties, but arterial elasticity
+    is not a direct measure of venous compliance.
+  diseases:
+  - EDS
+  - hEDS
+  mechanism: Vascular mechanical abnormalities
+  references:
+  - REF-MILLER-2020
+  - REF-ROWE-1999
+  - REF-CHENG-2017
+  - REF-ROMA-2018
+  evidence_type: clinical vascular mechanics and observational association
+  measured_variables:
+  - arterial stiffness
+  - orthostatic vital signs
+  reported_effect: Vascular properties differ in some EDS groups; direct hEDS venous-compliance estimates are unavailable
+    here.
+  parameter_implications: Peripheral compliance 140 mL/mmHg is an assumed sensitivity value, not measured.
+  evidence_grade: E1
+  confidence: low
+  limitations: Arterial-to-venous extrapolation and heterogeneous subtypes.
+  modeling_implications: Retain an explicit exploratory designation and perform sensitivity analysis.
+  implementation_links:
+  - MEC-VASC-COMPLIANCE
+  validation_links:
+  - VAL-EDS-DIRECTION
+  - VAL-SENSITIVITY
+  confidence_detail: low for causal venous mechanism
+- id: CLM-ME-PEM-KINETICS
+  statement: PEM can begin hours after exertion, peak later and persist for days; it is not equivalent to immediate fatigue.
+  description: PEM can begin hours after exertion, peak later and persist for days; it is not equivalent to immediate fatigue.
+  diseases:
+  - ME/CFS
+  mechanism: Delayed post-exertional malaise and prolonged recovery
+  references:
+  - REF-IOM-2015
+  - REF-STUSSMAN-2020
+  evidence_type: consensus and qualitative patient characterization
+  study_population: ME/CFS patients
+  sample_size: 43
+  measured_variables:
+  - PEM onset
+  - peak
+  - duration
+  - symptoms
+  reported_effect: Daily-activity PEM commonly onset 12–48 h, peak near 48 h and duration 2–7 days; post-CPET onset within
+    24 h and peak within 72 h for most respondents.
+  parameter_implications: Constrains delay/onset/recovery time constants and scenario acceptance windows.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Recall and selection bias; does not specify a biological causal equation.
+  modeling_implications: Use explicitly phenomenological delayed-stress and asymmetric recovery states.
+  implementation_links:
+  - MEC-RCV-PEM
+  validation_links:
+  - VAL-ME-PEM
+  confidence_detail: moderate-high for temporal phenomenology
+- id: CLM-ME-CPET
+  statement: Repeated CPET studies report day-2 reductions in VO2/work in ME/CFS, with heterogeneous effect sizes and some
+    conflicting replications.
+  description: Repeated CPET studies report day-2 reductions in VO2/work in ME/CFS, with heterogeneous effect sizes and some
+    conflicting replications.
+  diseases:
+  - ME/CFS
+  mechanism: Reduced subsequent exertional capacity
+  references:
+  - REF-KELLER-2014
+  - REF-SNELL-2013
+  - REF-KELLER-2024
+  evidence_type: repeated-CPET case series and case-control studies
+  measured_variables:
+  - VO2peak
+  - VO2 at threshold
+  - workload
+  - heart rate
+  reported_effect: Reported VO2peak decrements include 13.8% and 5.3%; workload decrements can be larger.
+  parameter_implications: Supports capacity-state direction and a broad 0–15% VO2-like comparison band, not a fixed patient
+    effect.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Spectrum bias, effort/protocol differences and heterogeneous replications.
+  modeling_implications: PEM reduces subsequent functional capacity; report uncertainty rather than overfitting one study.
+  implementation_links:
+  - MEC-MET-CAPACITY
+  - MEC-RCV-PEM
+  validation_links:
+  - VAL-ME-CPET
+  confidence_detail: moderate
+- id: CLM-ME-PRELOAD
+  statement: Selected invasive-CPET cohorts show inadequate preload and, in some participants, impaired systemic oxygen extraction.
+  description: Selected invasive-CPET cohorts show inadequate preload and, in some participants, impaired systemic oxygen
+    extraction.
+  diseases:
+  - ME/CFS
+  mechanism: Preload failure and impaired oxygen extraction
+  references:
+  - REF-JOSEPH-2021
+  evidence_type: retrospective invasive clinical physiology
+  sample_size: 196
+  measured_variables:
+  - right-atrial pressure
+  - VO2
+  - cardiac output
+  - oxygen extraction
+  reported_effect: Exercise RAP 1.9±2 versus 8.3±1.5 mmHg; selected high-flow subgroup extraction 0.74 versus 0.86–0.88.
+  parameter_implications: Anchors an exploratory extraction value and preload-related sensitivity, not general prevalence.
+  evidence_grade: E2
+  confidence: low
+  limitations: Preselected cohort and limited replication.
+  modeling_implications: Keep preload and extraction mechanisms separable.
+  implementation_links:
+  - MEC-MET-EXTRACTION
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-ME-CPET
+  - VAL-SENSITIVITY
+  confidence_detail: low-moderate
+- id: CLM-ME-CBF
+  statement: ME/CFS cohorts show reduced tilt cerebral blood flow even without hypotension/tachycardia and delayed post-tilt
+    recovery.
+  description: ME/CFS cohorts show reduced tilt cerebral blood flow even without hypotension/tachycardia and delayed post-tilt
+    recovery.
+  diseases:
+  - ME/CFS
+  mechanism: Orthostatic cerebral hypoperfusion and delayed recovery
+  references:
+  - REF-VANCAMPEN-2020
+  - REF-VANCAMPEN-2021
+  evidence_type: controlled and observational Doppler tilt studies
+  sample_size: 473
+  measured_variables:
+  - extracranial cerebral blood flow
+  - HR
+  - BP
+  - cardiac index
+  reported_effect: Mean end-tilt CBF reduction 26% versus 7% in controls; recovery can remain incomplete.
+  parameter_implications: Supports an additional cerebral-flow state and slow recovery; 0.23 impairment is calibrated to a
+    group mean.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Single-center Doppler methodology and lack of recovery-phase controls.
+  modeling_implications: Do not infer CBF solely from MAP; include a phenomenological impairment and recovery lag.
+  implementation_links:
+  - MEC-CBF-AUTOREG
+  validation_links:
+  - VAL-ME-CBF
+  - VAL-PHYS-RECOVERY
+  confidence_detail: moderate for selected cohorts
+- id: CLM-ME-METABOLISM
+  statement: Metabolomic and deep-phenotyping findings motivate stress-dependent metabolic models but do not support a universal
+    resting mitochondrial defect.
+  description: Metabolomic and deep-phenotyping findings motivate stress-dependent metabolic models but do not support a universal
+    resting mitochondrial defect.
+  diseases:
+  - ME/CFS
+  mechanism: Dynamic metabolic dysregulation
+  references:
+  - REF-NAVIAUX-2016
+  - REF-WALITT-2024
+  - REF-WIRTH-2020
+  evidence_type: metabolomics, deep phenotyping and hypothesis review
+  measured_variables:
+  - plasma metabolites
+  - VO2
+  - autonomic and immune measures
+  reported_effect: Resting metabolic signatures differ across studies; small deep-phenotyping found no resting mitochondrial
+    defect.
+  parameter_implications: No direct mitochondrial parameter; retain dynamic capacity as phenomenology.
+  evidence_grade: E1
+  confidence: low
+  limitations: Heterogeneous assays, small cohorts and conflicting resting findings.
+  modeling_implications: Avoid claiming cellular causality from the capacity state.
+  implementation_links:
+  - MEC-MET-CAPACITY
+  validation_links:
+  - VAL-ME-CPET
+  confidence_detail: low for specific causal mechanism
+- id: CLM-LC-HETEROGENEITY
+  statement: Long COVID comprises multiple symptom/physiological subgroups, including PEM and autonomic/exertional presentations.
+  description: Long COVID comprises multiple symptom/physiological subgroups, including PEM and autonomic/exertional presentations.
+  diseases:
+  - Long COVID
+  mechanism: Symptom and physiological heterogeneity
+  references:
+  - REF-THAWEETHAI-2023
+  - REF-DAVIS-2023
+  - REF-DURSTENFELD-2022
+  evidence_type: large cohort, meta-analysis and narrative review
+  sample_size: 9764
+  measured_variables:
+  - symptoms
+  - exercise capacity
+  - CPET patterns
+  reported_effect: Symptom clusters and heterogeneous CPET patterns are observed.
+  parameter_implications: Requires separate autonomic and exertional configurations.
+  evidence_grade: E4
+  confidence: high
+  limitations: Symptom clusters are not direct physiological endotypes.
+  modeling_implications: Never use a single uniform Long COVID parameter set.
+  implementation_links:
+  - MEC-RCV-PEM
+  - MEC-MET-EXTRACTION
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-LC-AUTONOMIC
+  - VAL-LC-EXTRACTION
+  confidence_detail: high for heterogeneity, lower for mechanisms
+- id: CLM-LC-AUTONOMIC
+  statement: Autonomic and chronotropic abnormalities are reported in Long COVID subgroups, overlapping with POTS and ME/CFS.
+  description: Autonomic and chronotropic abnormalities are reported in Long COVID subgroups, overlapping with POTS and ME/CFS.
+  diseases:
+  - Long COVID
+  mechanism: Autonomic and orthostatic dysfunction
+  references:
+  - REF-DAVIS-2023
+  - REF-DURSTENFELD-2022
+  evidence_type: narrative review and systematic review/meta-analysis
+  measured_variables:
+  - HR
+  - HRV
+  - CPET chronotropic response
+  - orthostatic symptoms
+  reported_effect: Chronotropic and autonomic patterns occur in some patients.
+  parameter_implications: Supports a POTS-overlap scenario but not a universal gain.
+  evidence_grade: E2
+  confidence: low
+  limitations: Heterogeneous methods and patient selection.
+  modeling_implications: Reuse shared autonomic/venous mechanisms and label subgroup assumptions.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-LC-AUTONOMIC
+  confidence_detail: low-moderate for phenotype-specific magnitude
+- id: CLM-LC-PEM
+  statement: PEM is an important Long COVID feature in a subset and motivates delayed-recovery modeling.
+  description: PEM is an important Long COVID feature in a subset and motivates delayed-recovery modeling.
+  diseases:
+  - Long COVID
+  mechanism: Post-exertional symptom exacerbation
+  references:
+  - REF-THAWEETHAI-2023
+  - REF-DAVIS-2023
+  - REF-APPELMAN-2024
+  evidence_type: cohort, review and exercise-provocation study
+  measured_variables:
+  - PEM symptoms
+  - muscle and exercise responses
+  reported_effect: PEM is highly weighted in PASC definition and occurred after provocation in a selected study.
+  parameter_implications: Supports PEM dynamics but not identical parameters to ME/CFS.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Long COVID PEM trajectories vary and can differ from ME/CFS.
+  modeling_implications: Use subgroup-specific response gain and disclose borrowed kinetic assumptions.
+  implementation_links:
+  - MEC-RCV-PEM
+  validation_links:
+  - VAL-ME-PEM
+  confidence_detail: moderate
+- id: CLM-LC-EXTRACTION
+  statement: A small invasive-CPET study found markedly reduced systemic oxygen extraction with preserved peak cardiac index.
+  description: A small invasive-CPET study found markedly reduced systemic oxygen extraction with preserved peak cardiac index.
+  diseases:
+  - Long COVID
+  mechanism: Impaired peripheral oxygen extraction
+  references:
+  - REF-SINGH-2022
+  evidence_type: invasive-CPET case-control study
+  sample_size: 20
+  measured_variables:
+  - oxygen extraction
+  - cardiac index
+  - VO2
+  - ventilation
+  reported_effect: Extraction 0.49±0.1 versus 0.78±0.1 in controls.
+  parameter_implications: Directly anchors the exertional phenotype's 0.49 fraction with a wide uncertainty interval.
+  evidence_grade: E2
+  confidence: low
+  limitations: Ten selected patients; not a population estimate and not necessarily mitochondrial in origin.
+  modeling_implications: Use as one exertional phenotype, preserve central cardiac output separately.
+  implementation_links:
+  - MEC-MET-EXTRACTION
+  validation_links:
+  - VAL-LC-EXTRACTION
+  confidence_detail: low-moderate
+- id: CLM-LC-CPET
+  statement: Meta-analysis shows lower exercise capacity in symptomatic Long COVID with several physiological patterns.
+  description: Meta-analysis shows lower exercise capacity in symptomatic Long COVID with several physiological patterns.
+  diseases:
+  - Long COVID
+  mechanism: Reduced and heterogeneous exercise capacity
+  references:
+  - REF-DURSTENFELD-2022
+  evidence_type: systematic review and meta-analysis
+  sample_size: 2160
+  measured_variables:
+  - VO2
+  - chronotropic response
+  - ventilation
+  - extraction
+  reported_effect: Exercise capacity 4.9 mL/kg/min lower than recovered asymptomatic comparators.
+  parameter_implications: Supports group-level empirical comparison but not direct mapping to normalized capacity.
+  evidence_grade: E4
+  confidence: medium
+  limitations: Study heterogeneity and lack of uniform controls.
+  modeling_implications: Report reduced functional capacity without claiming a single mechanism.
+  implementation_links:
+  - MEC-MET-CAPACITY
+  validation_links:
+  - VAL-LC-EXTRACTION
+  confidence_detail: moderate-high
+- id: CLM-LC-MUSCLE
+  statement: Selected Long COVID patients with PEM showed exertion-related muscle metabolic and histological abnormalities.
+  description: Selected Long COVID patients with PEM showed exertion-related muscle metabolic and histological abnormalities.
+  diseases:
+  - Long COVID
+  mechanism: Exertion-related skeletal-muscle abnormalities
+  references:
+  - REF-APPELMAN-2024
+  evidence_type: longitudinal case-control exercise provocation
+  sample_size: 46
+  measured_variables:
+  - VO2
+  - NIRS
+  - muscle fibers
+  - SDH activity
+  - tissue deposits
+  reported_effect: Lower extraction and post-exertion abnormalities were observed; all patients developed PEM one day post-test.
+  parameter_implications: Supports dynamic stress/capacity modeling, not a specific microclot equation.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Observational design and debated interpretation.
+  modeling_implications: Keep molecular mechanisms out of the executable PEM claim.
+  implementation_links:
+  - MEC-RCV-PEM
+  - MEC-MET-CAPACITY
+  validation_links:
+  - VAL-ME-PEM
+  confidence_detail: moderate for selected cohort
+- id: CLM-LC-ENDOTHELIAL
+  statement: Biomarker and vascular studies support endothelial involvement but do not identify a unique causal flow parameter.
+  description: Biomarker and vascular studies support endothelial involvement but do not identify a unique causal flow parameter.
+  diseases:
+  - Long COVID
+  - ME/CFS
+  mechanism: Endothelial and microvascular dysfunction
+  references:
+  - REF-HAFFKE-2022
+  - REF-PRETORIUS-2021
+  evidence_type: clinical biomarker and laboratory studies
+  measured_variables:
+  - endothelial biomarkers
+  - clotting proteins
+  - antiplasmin
+  reported_effect: Endothelial and clotting abnormalities are reported in selected groups.
+  parameter_implications: No direct resistance or microclot parameter is defensible.
+  evidence_grade: E1
+  confidence: low
+  limitations: Standardization, replication and causal interpretation remain unresolved.
+  modeling_implications: Retain M0/M1 exploratory registry entries without numerical implementation.
+  implementation_links:
+  - MEC-MICROVASC
+  - MEC-INFL-SIGNAL
+  validation_links: []
+  confidence_detail: low for causal symptom mechanism
+- id: CLM-CROSS-SLEEP
+  statement: Sleep/circadian disturbance is clinically relevant but current evidence in this registry is insufficient to parameterize
+    a shared dynamic oscillator.
+  description: Sleep/circadian disturbance is clinically relevant but current evidence in this registry is insufficient to
+    parameterize a shared dynamic oscillator.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  - POTS
+  - hEDS
+  mechanism: Sleep and circadian modulation
+  references:
+  - REF-DAVIS-2023
+  - REF-WALITT-2024
+  evidence_type: review and deep phenotyping
+  measured_variables:
+  - heart-rate dipping
+  - sleep and circadian measures
+  reported_effect: Autonomic day-night differences are reported in selected groups.
+  parameter_implications: No oscillator or sleep-pressure parameter implemented.
+  evidence_grade: E1
+  confidence: low
+  limitations: Cross-disease causal dynamics and wearable mappings remain under-specified.
+  modeling_implications: Document as M0 future work rather than inventing circadian parameters.
+  implementation_links:
+  - MEC-SLEEP-CIRCADIAN
+  validation_links: []
+  confidence_detail: low for computational specification
+- id: CLM-CV-VENOUS-RETURN
+  statement: Venous return is driven by small pressure gradients between upstream venous filling pressures
+    and central venous pressure; the mean-systemic-filling-pressure framework is an established analytical
+    basis.
+  description: Venous return is driven by small pressure gradients between regional venous filling pressures
+    and central venous pressure; resistance-opposed pressure-gradient returns are a defensible reduced-order
+    form.
+  diseases:
+  - shared
+  mechanism: Pressure-gradient venous return
+  references:
+  - REF-PERSICHINI-2022
+  - REF-MAGDER-2016
+  - REF-GUYTON-1955
+  evidence_type: physiological framework with human bedside estimates
+  measured_variables:
+  - mean systemic filling pressure
+  - central venous pressure
+  - venous return
+  reported_effect: Human bedside estimates support the importance of small filling-pressure gradients;
+    the classical framework originates from animal right-heart-bypass experiments.
+  parameter_implications: Supports the pressure-gradient structure of the regional venous-return equations,
+    not the numerical resistance values.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Bedside filling-pressure estimates remain model-dependent; classical quantitative values
+    are animal-derived.
+  modeling_implications: Implement venous return as resistance-opposed pressure-gradient flow with a nonnegative
+    ideal-valve floor.
+  implementation_links:
+  - MEC-CV-VOLUME
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-PHYS-BASELINE
+  - VAL-PHYS-TILT
+  confidence_detail: moderate for structure, low for magnitudes
+- id: CLM-CV-STRESSED-VOLUME
+  statement: Only stressed blood volume generates the elastic recoil pressure that drives flow; stressed
+    and unstressed volumes are distinct constructs.
+  description: Only stressed blood volume generates the elastic recoil pressure that drives flow; the
+    model keeps explicit stressed volumes and defers any dynamic unstressed reservoir.
+  diseases:
+  - shared
+  mechanism: Stressed versus unstressed venous volume
+  references:
+  - REF-MAGDER-2016
+  - REF-ROTHE-1983
+  - REF-GUYTON-1955
+  evidence_type: established physiological concept with limited human quantification
+  measured_variables:
+  - stressed volume
+  - unstressed volume
+  - vascular capacitance
+  reported_effect: The stressed/unstressed distinction is established, but quantitative regional human
+    distributions are uncertain and much venomotor evidence is animal-derived.
+  parameter_implications: Supports explicit stressed-volume compartments and linear compliance initialization;
+    does not justify invented regional unstressed volumes or venomotor gains.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Regional human stressed-volume fractions are inferred; venomotor reflexes are not implemented.
+  modeling_implications: Keep stressed volumes only; no dynamic unstressed-volume reservoir in this scope.
+  implementation_links:
+  - MEC-CV-VOLUME
+  - MEC-VOL-REGULATION
+  validation_links:
+  - VAL-MATH-CONSERVATION
+  confidence_detail: moderate for the concept, low for regional fractions
+- id: CLM-ORTHO-SPLANCHNIC
+  statement: The splanchnic bed is a distinct capacitance region that fills during upright tilt and participates
+    in blood pressure regulation; POTS subgroups can show exaggerated splanchnic pooling.
+  description: The splanchnic bed is a distinct capacitance region that fills during upright tilt and
+    participates in blood pressure regulation; POTS subgroups can show exaggerated splanchnic pooling.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Regional splanchnic pooling
+  references:
+  - REF-ROWELL-1972
+  - REF-TANEJA-2007
+  - REF-STEWART-2004
+  - REF-TANI-2000
+  evidence_type: controlled human physiology and clinical studies
+  measured_variables:
+  - splanchnic blood volume
+  - arterial pressure
+  - orthostatic vital signs
+  reported_effect: Splanchnic segmental volume increases on upright tilt, splanchnic vasoconstriction
+    defends pressure, and a POTS subgroup shows exaggerated splanchnic pooling.
+  parameter_implications: Supports a separate splanchnic venous compartment with its own arterial inflow,
+    venous return and hydrostatic height; does not supply absolute awake-human compliance or resistance values.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Impedance measurements are relative; subgroup findings are not universal disease values.
+  modeling_implications: Separate the splanchnic compartment from the lower-limb compartment.
+  implementation_links:
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-PHYS-TILT
+  confidence_detail: moderate-high for the regional distinction
+- id: CLM-ORTHO-LOWER-LIMB
+  statement: Upright posture redistributes roughly 500-800 mL of blood below the diaphragm over a finite
+    time course, with an approximately 20% early cardiac-output reduction in the literature synthesis.
+  description: Upright posture redistributes roughly 500-800 mL of blood below the diaphragm over a finite
+    time course; human-calibrated models support a separate lower-limb venous compartment.
+  diseases:
+  - shared
+  mechanism: Lower-limb orthostatic pooling
+  references:
+  - REF-SMITH-1994
+  - REF-HELDT-2002
+  - REF-VANHEUSDEN-2006
+  evidence_type: human synthesis and validated computational models
+  measured_variables:
+  - regional blood volume
+  - cardiac output
+  - pooling time course
+  reported_effect: The synthesis reports roughly 500-800 mL caudal redistribution and an approximately
+    20% early cardiac-output reduction; pooling develops over time rather than instantaneously.
+  parameter_implications: Supports a separate lower-limb venous compartment and conservative pooling dynamics;
+    the 500-800 mL and 20% figures are broad plausibility anchors, not fitted targets.
+  evidence_grade: E3
+  confidence: medium
+  limitations: No unique pooling time constant or regional compliance for every posture and person.
+  modeling_implications: Use conservative compartment dynamics and compare only against broad redistribution
+    bands.
+  implementation_links:
+  - MEC-CV-VOLUME
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-PHYS-TILT
+  confidence_detail: moderate for direction and order of magnitude
+- id: CLM-ORTHO-TILT-LBNP
+  statement: 'Lower body negative pressure and upright tilt are not interchangeable splanchnic stressors:
+    splanchnic volume increased during tilt but decreased during LBNP in controlled comparison.'
+  description: 'Lower body negative pressure and upright tilt are not interchangeable splanchnic stressors:
+    splanchnic volume increased during tilt but decreased during LBNP in controlled comparison.'
+  diseases:
+  - shared
+  - POTS
+  mechanism: Stressor-specific regional volume responses
+  references:
+  - REF-TANEJA-2007
+  evidence_type: small controlled human study
+  measured_variables:
+  - segmental splanchnic blood volume
+  - hemodynamics
+  reported_effect: Opposite splanchnic volume directions under tilt versus LBNP in the same laboratory
+    paradigm.
+  parameter_implications: Validation protocols must not treat LBNP and standing/tilt as interchangeable.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Small impedance-based cohort; mechanistically important but not a parameter source.
+  modeling_implications: Restrict orthostatic validation comparisons to the declared posture inputs.
+  implementation_links:
+  - MEC-VASC-POOLING
+  validation_links: []
+  confidence_detail: moderate for the qualitative distinction
+- id: CLM-ORTHO-HYDROSTATIC
+  statement: Hydrostatic pressure corrections scale with the vertical heart-to-site height and the sine of
+    the tilt angle; the heart-to-brain hydrostatic gradient is roughly 25-30 cm.
+  description: Hydrostatic pressure corrections scale with the vertical heart-to-site height and the sine
+    of the tilt angle; the heart-to-brain hydrostatic gradient is roughly 25-30 cm, so distinct sites
+    (heart, carotid sinus, brain) experience different corrections under tilt.
+  diseases:
+  - shared
+  mechanism: Hydrostatic sine-angle posture geometry
+  references:
+  - REF-HARMS-2021
+  - REF-ZAIDI-2000
+  - REF-VANHEUSDEN-2006
+  evidence_type: controlled human physiology and gravitational modeling
+  measured_variables:
+  - heart-to-brain hydrostatic gradient
+  - tilt angle
+  - beat-to-beat blood pressure
+  reported_effect: Active standing and graded tilt produce angle-dependent hydrostatic corrections; the
+    heart-to-brain gradient is reported at roughly 25-30 cm.
+  parameter_implications: Supports lumped per-site hydrostatic heights scaled by sin(tilt angle) in place of
+    fixed mmHg gravity offsets; the heights remain lumped geometry, not measured hydrostatic columns.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Lumped heights are not patient-specific anatomy; angles beyond supine-to-upright head-up tilt
+    are out of scope.
+  modeling_implications: Share one resolved tilt angle across the regional venous returns, the baroreceptor
+    pressures and the brain-level arterial pressure; at 0 degrees every hydrostatic term is exactly zero.
+  implementation_links:
+  - MEC-ORTHO-HYDROSTATIC
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-PHYS-TILT-ANGLE
+  confidence_detail: moderate for the sine-angle structure, low for absolute heights
+- id: CLM-ORTHO-GRADED-TILT
+  statement: Graded head-up tilt produces angle-dependent cardiovascular responses, with cardiac output and
+    stroke volume reductions growing with tilt angle up to about 60-70 degrees.
+  description: Graded head-up tilt produces angle-dependent cardiovascular responses; in the cited controlled
+    study, cardiac output fell about 17-20% and stroke volume about 28-34% at 60-70 degrees within 2-5 minutes,
+    with smaller changes at 45 degrees and no further material reduction beyond 60 degrees.
+  diseases:
+  - shared
+  mechanism: Angle-graded orthostatic cardiovascular response
+  references:
+  - REF-ZAIDI-2000
+  evidence_type: small controlled human study
+  measured_variables:
+  - cardiac output
+  - stroke volume
+  - heart rate
+  reported_effect: Cardiac output fell about 17-20% and stroke volume about 28-34% at 60-70 degrees of head-up
+    tilt; responses were angle-graded up to about 60 degrees.
+  parameter_implications: Provides group-level directional and magnitude anchors for graded-tilt scenario
+    comparisons; these are plausibility anchors, not fitted targets.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Single small controlled study; supine-to-tilt group means, not patient-level trajectories.
+  modeling_implications: Compare graded-tilt protocols against the declared group ranges without recalibrating
+    model parameters to force agreement.
+  implementation_links:
+  - MEC-ORTHO-HYDROSTATIC
+  - MEC-VASC-POOLING
+  validation_links:
+  - VAL-PHYS-GRADED-TILT
+  confidence_detail: moderate for direction, limited for exact magnitudes
+- id: CLM-MUSCLE-PUMP
+  statement: Rhythmic skeletal-muscle activity augments venous return by transferring lower-limb venous
+    volume toward the central compartment.
+  description: Rhythmic skeletal-muscle activity augments venous return by transferring lower-limb venous
+    volume toward the central compartment.
+  diseases:
+  - shared
+  mechanism: Rhythmic skeletal-muscle pump
+  references:
+  - REF-ROWELL-1986
+  - REF-ROWELL-1993
+  - REF-HELDT-2002
+  evidence_type: established human physiology and human-calibrated modeling
+  measured_variables:
+  - venous return
+  - leg blood flow
+  - cardiac output
+  reported_effect: Rhythmic contraction empties the lower-limb venous bed and raises venous return during
+    walking and similar activity.
+  parameter_implications: Supports an explicit pumped flow proportional to contraction frequency, pumped
+    volume and available venous volume; does not identify a universal pump flow or effectiveness.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Pump magnitude, frequency content and valve efficiency vary across people and activities.
+  modeling_implications: Model the pump as an explicit protocol-driven volume transfer that cannot create
+    blood.
+  implementation_links:
+  - MEC-MUSCLE-PUMP
+  validation_links:
+  - VAL-MATH-CONSERVATION
+  confidence_detail: moderate for mechanism, low for magnitude
+- id: CLM-MUSCLE-PUMP-LIMITS
+  statement: The muscle pump is not obligatory for every exercise-associated cardiac-output increase;
+    small-muscle-mass exercise cardiac output can rise without obligatory pump action.
+  description: The muscle pump is not obligatory for every exercise-associated cardiac-output increase;
+    small-muscle-mass exercise cardiac output can rise without obligatory pump action.
+  diseases:
+  - shared
+  mechanism: Limits of muscle-pump-centric exercise models
+  references:
+  - REF-GONZALEZALONSO-2008
+  evidence_type: controlled human evidence, contested and generalizability-limited
+  measured_variables:
+  - cardiac output
+  - leg blood flow
+  - thigh compression responses
+  reported_effect: Cardiac output rose during small-muscle-mass exercise paradigms without obligatory
+    muscle-pump action.
+  parameter_implications: Keep arterial vasodilation independent of the pump input; no obligatory pump
+    multiplier on cardiac output.
+  evidence_grade: E2
+  confidence: medium
+  limitations: One-legged exercise cannot be generalized to every upright activity.
+  modeling_implications: Rhythmic muscle activity, sustained contraction and metabolic exertion are independent
+    protocol inputs.
+  implementation_links:
+  - MEC-MUSCLE-PUMP
+  validation_links:
+  - VAL-SENSITIVITY
+  confidence_detail: moderate as a constraining finding
+- id: CLM-MUSCLE-SUSTAINED
+  statement: Sustained (static) muscle contraction mechanically impedes venous outflow from the working
+    muscle.
+  description: Sustained (static) muscle contraction mechanically impedes venous outflow from the working
+    muscle.
+  diseases:
+  - shared
+  mechanism: Sustained-contraction venous impediment
+  references:
+  - REF-ROWELL-1986
+  - REF-ROWELL-1993
+  evidence_type: established human exercise physiology for direction
+  measured_variables:
+  - muscle blood flow
+  - venous outflow
+  - contraction intensity
+  reported_effect: Static contractions compress intramuscular vessels and impede venous drainage during
+    the effort.
+  parameter_implications: Supports increasing lower-limb venous resistance with an explicit sustained-contraction
+    input; no precise universal resistance gain is identified.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Magnitude is uncertain and depends on contraction intensity and muscle mass.
+  modeling_implications: Represent impediment as a venous-resistance multiplier driven only by the sustained-contraction
+    input.
+  implementation_links:
+  - MEC-SUSTAINED-CONTRACTION
+  validation_links:
+  - VAL-MATH-CONSERVATION
+  confidence_detail: moderate for direction, low for the calibrated gain
+- id: CLM-AUT-VAGAL-FAST
+  statement: Vagal cardiac control acts on a substantially faster timescale than sympathetic control in
+    humans.
+  description: Vagal cardiac control acts on a substantially faster timescale than sympathetic control
+    in humans.
+  diseases:
+  - shared
+  mechanism: Fast vagal versus slow sympathetic heart-rate control
+  references:
+  - REF-COHEN-2002
+  - REF-DEBOER-1987
+  - REF-CEVESE-2001
+  evidence_type: convergent human physiology
+  measured_variables:
+  - heart rate variability
+  - baroreflex transfer functions
+  - heart period oscillations
+  reported_effect: Vagal effects on heart period operate within about one beat to a few seconds, while
+    sympathetic effects are slower.
+  parameter_implications: Supports a separate vagal state with a shorter first-order lag than the sympathetic
+    states; does not identify one constant across all people and conditions.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Population and condition variability; transfer-function surrogates rather than direct nerve
+    recordings.
+  modeling_implications: Assign the vagal pathway the shortest autonomic time constant.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-MATH-CONVERGENCE
+  - VAL-PHYS-TILT
+  confidence_detail: moderate-high for the ordering of timescales
+- id: CLM-AUT-SYMPATHETIC-PATHWAYS
+  statement: Cardiac sympathetic and vascular sympathetic outflows are distinguishable pathways with different
+    effectors and dynamics.
+  description: Cardiac sympathetic and vascular sympathetic outflows are distinguishable pathways with
+    different effectors and dynamics.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Distinct cardiac and vascular sympathetic effector pathways
+  references:
+  - REF-FAGIUS-1985
+  - REF-CEVESE-2001
+  - REF-HELDT-2002
+  evidence_type: human neural evidence and convergent models
+  measured_variables:
+  - muscle sympathetic nerve activity
+  - heart rate
+  - vascular resistance
+  reported_effect: Human microneurography and pharmacologic studies distinguish vascular sympathetic from
+    cardiac chronotropic control.
+  parameter_implications: Supports separate cardiac-sympathetic and vascular-sympathetic effector states
+    with distinct time constants; MSNA is not a direct measurement of cardiac or splanchnic outflow.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Regional sympathetic outflows are not interchangeable measurements.
+  modeling_implications: Prevent heart rate from proxying all autonomic activity.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  - MEC-VASC-CONSTRICTION
+  validation_links:
+  - VAL-PHYS-TILT
+  confidence_detail: moderate
+- id: CLM-AUT-DELAYS
+  statement: Baroreflex lags and pathway gains govern feedback dynamics and stability during postural
+    stress.
+  description: Baroreflex lags and pathway gains govern feedback dynamics and stability during postural
+    stress.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Baroreflex feedback delays
+  references:
+  - REF-DEBOER-1987
+  - REF-HAMMER-2005
+  - REF-OLUFSEN-2005
+  evidence_type: human identification plus computational theory
+  measured_variables:
+  - baroreflex sensitivity
+  - blood-pressure oscillations
+  - postural responses
+  reported_effect: Beat-to-beat identification and stability analysis show delayed baroreflex coupling
+    shaping orthostatic dynamics and low-frequency oscillations.
+  parameter_implications: Supports pathway-specific first-order lags; does not validate arbitrary delay/gain
+    combinations.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Open-loop identification limits parameter transfer; no pure-delay differential equations
+    are used.
+  modeling_implications: Use separate first-order lags per autonomic pathway.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-MATH-CONVERGENCE
+  confidence_detail: moderate
+- id: CLM-AUT-DUAL-SENSOR
+  statement: Aortic-arch and carotid-sinus baroreceptors sit at different hydrostatic heights, so orthostatic
+    tilt changes their sensed pressures differently, and integrated baroreflex control combines both afferents.
+  description: Aortic-arch and carotid-sinus baroreceptors sit at different hydrostatic heights, so orthostatic
+    tilt changes their sensed pressures differently; integrated baroreflex control combines both afferent
+    pathways rather than a single head-level pressure proxy.
+  diseases:
+  - shared
+  mechanism: Dual aortic/carotid baroreceptor sensing with weighted integration
+  references:
+  - REF-HARMS-2021
+  - REF-MUENTER-2005
+  - REF-DEBOER-1987
+  evidence_type: human integrative physiology and modeling
+  measured_variables:
+  - muscle sympathetic nerve activity
+  - blood pressure
+  - orthostatic responses
+  reported_effect: Orthostatic baroreflex engagement is documented in integrative and microneurographic human
+    studies; sensor-site hydrostatic separation follows from the documented heart-to-brain gradient.
+  parameter_implications: Supports separate aortic and carotid sensor pathways with their own setpoints, scales
+    and heights; the 0.25/0.75 integration weights remain computational assumptions, not measurements of
+    relative afferent contributions.
+  evidence_grade: E3
+  confidence: medium
+  limitations: The literature does not identify numerical integration weights; the weights must not be
+    interpreted as measured afferent fractions.
+  modeling_implications: Separate the two sensor sites from each other and from brain-level pressure; validate
+    that the weights sum to 1.
+  implementation_links:
+  - MEC-AUT-BAROREFLEX
+  validation_links:
+  - VAL-PHYS-TILT-ANGLE
+  confidence_detail: moderate for the structural separation, low for the weighting
+- id: CLM-CBF-CPP
+  statement: Brain-level cerebral perfusion pressure differs from brachial or systemic mean arterial pressure
+    during orthostasis because of the heart-to-brain hydrostatic gradient and downstream venous/outflow
+    pressure.
+  description: Brain-level cerebral perfusion pressure differs from brachial or systemic mean arterial
+    pressure during orthostasis because of the heart-to-brain hydrostatic gradient and downstream venous/outflow
+    pressure; the cerebral venous outflow pathway itself depends on posture and central venous pressure.
+  diseases:
+  - shared
+  mechanism: Brain-level cerebral perfusion pressure
+  references:
+  - REF-LEVINE-1994
+  - REF-WILLIE-2014
+  - REF-GISOLF-2004
+  evidence_type: strong human physiological evidence
+  measured_variables:
+  - cerebral blood-flow velocity
+  - systemic hemodynamics
+  - orthostatic tolerance
+  reported_effect: Cerebral and systemic hemodynamics diverge under graded orthostatic stress; hydrostatic
+    correction is required to interpret head-level pressure; the cerebral venous outflow pathway shifts with
+    posture and central venous pressure.
+  parameter_implications: Supports a brain-level hydrostatic correction (brain height times sin(tilt angle))
+    and a fixed effective cerebral outflow pressure replacing the Stage 1 central-venous back-pressure
+    subtraction; does not supply intracranial pressure or patient-specific cerebral perfusion pressure.
+  evidence_grade: E3
+  confidence: medium
+  limitations: TCD velocity is not volumetric cerebral blood flow.
+  modeling_implications: Compute cerebral perfusion pressure at brain level rather than equating it with
+    systemic MAP.
+  implementation_links:
+  - MEC-CBF-AUTOREG
+  validation_links:
+  - VAL-ME-CBF
+  confidence_detail: moderate-high for structure
+- id: CLM-CBF-OUTFLOW
+  statement: The human cerebral venous outflow pathway depends on posture and central venous pressure, so a
+    single fixed effective downstream pressure is a reduced-order approximation.
+  description: The human cerebral venous outflow pathway depends on posture and central venous pressure
+    (jugular versus vertebral pathways shift with posture); the model therefore uses a fixed effective
+    cerebral outflow pressure of 5 mmHg that is explicitly neither thoracic central venous pressure nor a
+    separately resolved intracranial pressure.
+  diseases:
+  - shared
+  mechanism: Fixed effective cerebral outflow pressure
+  references:
+  - REF-GISOLF-2004
+  - REF-WILLIE-2014
+  evidence_type: controlled human physiology
+  measured_variables:
+  - cerebral venous outflow pathway
+  - central venous pressure
+  - posture
+  reported_effect: Cerebral venous outflow shifts between pathways with posture and central venous pressure.
+  parameter_implications: Supports replacing the Stage 1 central-venous back-pressure subtraction with a fixed
+    effective outflow pressure; the value is a computational operating point, not a measurement.
+  evidence_grade: E3
+  confidence: medium
+  limitations: The fixed value cannot capture posture-dependent pathway switching or intracranial-pressure
+    dynamics.
+  modeling_implications: Keep the outflow pressure fixed per simulation and disclose the approximation; do
+    not reintroduce a CVP subtraction.
+  implementation_links:
+  - MEC-CBF-AUTOREG
+  validation_links:
+  - VAL-ME-CBF
+  - VAL-PHYS-RECOVERY
+  confidence_detail: moderate for posture dependence, low for a single value
+- id: CLM-CBF-AUTOREG-DYNAMIC
+  statement: Dynamic cerebral autoregulation buffers cerebral perfusion-pressure changes over a timescale
+    of seconds.
+  description: Dynamic cerebral autoregulation buffers cerebral perfusion-pressure changes over a timescale
+    of seconds.
+  diseases:
+  - shared
+  mechanism: Dynamic cerebral autoregulation
+  references:
+  - REF-AASLID-1989
+  - REF-CLAASSEN-2016
+  - REF-WILLIE-2014
+  evidence_type: human physiology and international methodological consensus
+  measured_variables:
+  - cerebral blood-flow velocity
+  - arterial pressure steps
+  reported_effect: Thigh-cuff step experiments establish dynamic autoregulation over seconds; consensus
+    methods treat autoregulation as a bounded dynamic process.
+  parameter_implications: Supports a bounded dynamic normalized pressure-flow proxy; does not validate
+    the selected curve or the index as volumetric CBF.
+  evidence_grade: E3
+  confidence: medium
+  limitations: Consensus methods are not a new physiological parameter source; the residual slope is assumed.
+  modeling_implications: Use a bounded autoregulation curve with asymmetric decline and recovery lags.
+  implementation_links:
+  - MEC-CBF-AUTOREG
+  validation_links:
+  - VAL-ME-CBF
+  - VAL-PHYS-RECOVERY
+  confidence_detail: moderate
+- id: CLM-CBF-CO2
+  statement: Carbon dioxide materially regulates cerebral blood flow; hypocapnia amplifies cerebral hypoperfusion
+    during orthostasis.
+  description: Carbon dioxide materially regulates cerebral blood flow; hypocapnia amplifies cerebral
+    hypoperfusion during orthostasis.
+  diseases:
+  - shared
+  - POTS
+  mechanism: CO2-dependent cerebral vasomotor regulation
+  references:
+  - REF-WILLIE-2014
+  - REF-LEWIS-2014
+  - REF-NOVAK-1998
+  - REF-AASLID-1989
+  - REF-IMMINK-2006
+  - REF-BATTISTI-2011
+  evidence_type: controlled human evidence
+  measured_variables:
+  - end-tidal carbon dioxide
+  - cerebral blood-flow velocity
+  - orthostatic tolerance
+  reported_effect: Hypocapnia amplifies cerebral hypoperfusion while orthostatic tolerance can be buffered
+    by oxygen extraction.
+  parameter_implications: The Stage 1.1 model implements an explicit end-tidal-CO2 input acting on the
+    cerebral-flow target through a bounded exponential factor (0.035/mmHg about the 40 mmHg reference,
+    clipped to +/-15 mmHg); magnitudes are group-level scenario anchors, not patient measurements. Stage 1
+    history is preserved in that the pathway was previously a declared omission, never hidden inside an
+    autoregulation gain.
+  evidence_grade: E3
+  confidence: medium
+  limitations: End-tidal CO2 is an approximate, biased surrogate of arterial PCO2 (including under orthostasis);
+    no CO2 state or ventilation dynamics exist; a lower cerebral-flow index must not be equated with syncope.
+  modeling_implications: Apply CO2 effects only through the declared per-segment end-tidal-CO2 input with the
+    bounded clip; never infer hypocapnia from posture.
+  implementation_links:
+  - MEC-CBF-CO2
+  validation_links:
+  - VAL-PHYS-CBF-CO2
+  confidence_detail: moderate as a constraining finding
+- id: CLM-CV-VOLUME-REGULATION
+  statement: Blood volume is regulated over longer horizons by renal, endocrine and fluid-shift processes;
+    fixed total stressed volume is a short-protocol approximation.
+  description: Blood volume is regulated over longer horizons by renal, endocrine and fluid-shift processes;
+    the model keeps total stressed volume fixed for short orthostatic protocols.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Longer-horizon blood-volume regulation
+  references:
+  - REF-MAGDER-2016
+  - REF-SMITH-1994
+  - REF-RAJ-2005
+  evidence_type: established physiological direction with multi-timescale complexity
+  measured_variables:
+  - blood volume
+  - plasma volume
+  - fluid shifts
+  reported_effect: Orthostatic fluid shifts and volume-regulatory hormones act over minutes to days, beyond
+    the modeled protocol horizons.
+  parameter_implications: Supports the blood-volume factor as an initial-condition scaling only; no renal,
+    endocrine, plasma-refill or interstitial-fluid prediction is made.
+  evidence_grade: E3
+  confidence: medium
+  limitations: No dynamic volume regulation is implemented; the factor must not be interpreted as a RAAS
+    simulation.
+  modeling_implications: Fix total stressed volume within a simulation and disclose the approximation.
+  implementation_links:
+  - MEC-VOL-REGULATION
+  - MEC-VOL-HYPOVOLEMIA
+  validation_links:
+  - VAL-SENSITIVITY
+  confidence_detail: moderate for direction, low for dynamics
+- id: CLM-VASC-NONLINEAR-PV
+  statement: Dependent venous pressure-volume behavior is mechanically important and can be nonlinear, but the available
+    evidence does not identify one constitutive law for the model compartments.
+  description: Human venous occlusion measurements and cardiovascular models support explicit pressure-volume mechanics
+    and orthostatic pooling. Linear, one-sided quadratic, piecewise, exponential, and bounded arctan laws are therefore
+    retained as competing reduced-order structures.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  mechanism: Dependent venous constitutive modeling
+  references:
+  - REF-SKOOG-2016
+  - REF-ROTHE-1983
+  - REF-MELCHIOR-1992
+  - REF-LIM-2013
+  evidence_type: human venous physiology and mathematical modeling
+  measured_variables:
+  - venous pressure
+  - venous volume
+  - calf compliance
+  - orthostatic pooling
+  reported_effect: Venous mechanical properties alter blood pooling and orthostatic responses; the literature does
+    not supply the specific compartment laws or coefficients used here.
+  parameter_implications: Compliance, stiffening, volume scale, elastance ratio, and excess-volume domain require
+    independent pressure-volume observations; none is established as an hEDS tissue constant.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Calf and syncope evidence cannot be transferred directly to POTS, hEDS, or the splanchnic compartment;
+    the arctan law is a numerical bounded candidate rather than an established physiological equation.
+  modeling_implications: Match all candidates at the supine value and slope, test conservation and domains, and
+    select none without independent dependent pressure-volume data.
+  implementation_links:
+  - MEC-VASC-CONSTITUTIVE
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: moderate for nonlinearity as a research requirement; very low for law selection
+- id: CLM-AUT-CARDIOPULMONARY
+  statement: Cardiopulmonary low-pressure feedback contributes to sympathetic vascular control during orthostatic
+    stress and is not redundant with arterial baroreflex feedback.
+  description: Controlled human experiments distinguish cardiopulmonary and sinoaortic contributions to muscle sympathetic
+    activation. A central-venous-pressure-driven state is therefore a defensible research candidate, while its exact
+    reduced-order form remains assumed.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Cardiopulmonary baroreflex
+  references:
+  - REF-JACOBSEN-1993
+  - REF-ROTHE-1983
+  evidence_type: controlled human autonomic physiology
+  measured_variables:
+  - central blood volume and pressure
+  - muscle sympathetic nerve activity
+  - orthostatic stress
+  reported_effect: Cardiopulmonary and sinoaortic reflexes make distinguishable contributions to orthostatic sympathetic
+    activation.
+  parameter_implications: Supports a separate pathway, not the implemented 5 mmHg setpoint, 1 mmHg scale, 0.20 gain,
+    or 15 s time constant.
+  evidence_grade: E3
+  confidence: high
+  limitations: Central venous pressure is an imperfect proxy for cardiopulmonary stretch; no afferent anatomy, venous
+    sympathetic capacitance response, or regional reflex specificity is resolved.
+  modeling_implications: Use an opt-in vascular feedback state and compare against the legacy model; do not label
+    it a validated hyperadrenergic-POTS mechanism.
+  implementation_links:
+  - MEC-AUT-CARDIOPULMONARY
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: high for independent feedback; low for equation calibration
+- id: CLM-AUT-CATECHOLAMINE-DYNAMIC
+  statement: Catecholamine-related cardiovascular effects can require a pathway distinct from integrated arterial
+    baroreflex error, but hyperadrenergic POTS is mechanistically heterogeneous.
+  description: Specific human catecholamine-handling defects and hyperadrenergic-POTS observations motivate independent
+    heart-rate, contractility, and resistance effects. A normalized non-baroreflex state is a phenomenological candidate,
+    not a measured plasma norepinephrine concentration.
+  diseases:
+  - POTS
+  - Long COVID
+  mechanism: Non-baroreflex catecholamine candidate pathway
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  - REF-THIEBEN-2007
+  evidence_type: human mechanistic and clinical physiological evidence
+  measured_variables:
+  - catecholamine handling
+  - orthostatic heart rate
+  - blood pressure
+  - contractile and vascular responses
+  reported_effect: Specific catecholamine abnormalities can produce orthostatic tachycardia; this does not establish
+    one mechanism across all hyperadrenergic POTS or Long COVID.
+  parameter_implications: All normalized target gains, effector gains, and the 30 s time constant are computational
+    assumptions requiring catecholamine and effector time-series for identification.
+  evidence_grade: E2
+  confidence: medium
+  limitations: The norepinephrine-transporter defect is specific and rare; the state is not a neurotransmitter concentration
+    and exertion/posture inputs do not represent all central sympathetic drives.
+  modeling_implications: Keep the pathway independent of the baroreflex target and optional; preserve alternative
+    hyperadrenergic mechanisms.
+  implementation_links:
+  - MEC-AUT-CATECHOLAMINE-DYNAMIC
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for disease-specific quantitative use
+- id: CLM-CBF-DYNAMIC-OUTFLOW
+  statement: Effective cerebral downstream pressure can depend on intracranial and venous pressures, but a max(ICP,CVP+offset)
+    law is an unvalidated reduced-order candidate.
+  description: Posture and central venous pressure alter cerebral venous outflow pathways. The maximum-pressure
+    form represents a simple Starling-resistor-like alternative to fixed outflow pressure without claiming to reproduce
+    jugular collapse or vertebral-plexus dynamics.
+  diseases:
+  - shared
+  mechanism: Dynamic effective cerebral outflow pressure
+  references:
+  - REF-GISOLF-2004
+  - REF-WILLIE-2014
+  evidence_type: controlled human cerebral venous physiology plus explicit modeling hypothesis
+  measured_variables:
+  - central venous pressure
+  - cerebral venous outflow pathway
+  - posture
+  - jugular cross-sectional area
+  reported_effect: Cerebral venous outflow pathways change with posture and central venous pressure.
+  parameter_implications: Supports testing a dynamic downstream-pressure candidate, not a universal 5 mmHg intracranial
+    pressure or zero venous offset.
+  evidence_grade: E1
+  confidence: medium
+  limitations: No dynamic intracranial-pressure or cerebrospinal-fluid state, collapsible-vessel law, venous-sinus
+    pressure, or posture-dependent pathway resistance is implemented.
+  modeling_implications: Retain fixed pressure as legacy and dynamic max pressure as a separately selectable structure;
+    keep cerebral output normalized.
+  implementation_links:
+  - MEC-CBF-DYNAMIC-OUTFLOW
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for quantitative cerebral perfusion pressure
+- id: CLM-RESP-DYNAMIC-CO2
+  statement: CO2 during postural and exertional transients is dynamically determined by production, ventilation,
+    and circulatory/gas-store processes rather than being a fixed physiological constant.
+  description: Human standing studies show coupled respiratory and circulatory contributions to end-tidal CO2 transients.
+    The implemented single CO2 store and dynamic alveolar ventilation are deliberately minimal and do not reproduce
+    full gas exchange.
+  diseases:
+  - shared
+  - POTS
+  - ME/CFS
+  - Long COVID
+  mechanism: Dynamic CO2 balance and ventilation
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-IMMINK-2006
+  - REF-GARRETT-2017
+  evidence_type: controlled human respiratory-cerebrovascular physiology and modeling
+  measured_variables:
+  - end-tidal CO2
+  - arterial CO2
+  - ventilation
+  - cardiac output
+  - cerebral blood velocity
+  reported_effect: Posture-related CO2 and cerebral-velocity changes have multiple contributing drivers, and end-tidal
+    and arterial CO2 changes need not be interchangeable.
+  parameter_implications: The single-store capacitance, resting production and ventilation, exertion gains, chemoreflex
+    gain, and time constant are operating assumptions, not fitted human measurements.
+  evidence_grade: E3
+  confidence: high
+  limitations: No breath cycle, dead space, ventilation-perfusion matching, oxygen store, blood-gas dissociation,
+    or end-tidal-to-arterial conversion; arterial_co2_proxy_mmHg is not validated PaCO2.
+  modeling_implications: Reject simultaneous declared end-tidal and dynamic CO2 drivers; preserve the legacy declared-input
+    pathway for historical runs.
+  implementation_links:
+  - MEC-RESP-CO2-DYNAMIC
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: moderate for structural motivation; low for quantitative CO2 prediction
+- id: CLM-MET-SUPPLY-DEMAND
+  statement: Exertional responses can be decomposed into oxygen delivery, extraction, and demand contributions,
+    but a supply-deficit gate is not an established causal mechanism of PEM.
+  description: Invasive and repeated exercise studies in selected ME/CFS and Long COVID groups motivate separable
+    central delivery and peripheral extraction mechanisms. The Fick-inspired normalized index links those existing
+    model quantities to exertional load without introducing a molecular diagnosis.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  mechanism: Normalized oxygen supply-demand deficit gating exertional load
+  references:
+  - REF-JOSEPH-2021
+  - REF-SINGH-2022
+  - REF-KELLER-2024
+  - REF-APPELMAN-2024
+  evidence_type: selected human invasive and repeated exercise physiology
+  measured_variables:
+  - cardiac output
+  - oxygen extraction
+  - VO2
+  - workload
+  - post-exertional response
+  reported_effect: Selected cohorts show heterogeneous preload, extraction, and repeated-exertion abnormalities;
+    no universal PEM-causing deficit is established.
+  parameter_implications: Demand gain and the delivery floor are computational assumptions; delivery and extraction
+    indices are normalized constructs rather than measured whole-body oxygen flux.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Selected cohorts, construct mismatch, absent cellular mechanism, and no independent symptom-scale
+    validation; mitochondrial, immune, and inflammatory causes are not implemented.
+  modeling_implications: Use only as an opt-in competing load driver while preserving delayed stress and PEM as
+    phenomenological states.
+  implementation_links:
+  - MEC-MET-SUPPLY-DEMAND
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for mechanism selection and symptom forecasting
+- id: CLM-UNC-GLOBAL-METHODS
+  statement: Global screening, variance decomposition, stratified sampling, and rank-based association quantify
+    different aspects of model-input influence under declared analysis weights.
+  description: Morris elementary effects, Saltelli/Jansen Sobol estimators, Latin hypercube sampling, and PRCC provide
+    complementary numerical analyses. They do not turn bounded parameter scenarios into population distributions
+    or patient simulations.
+  diseases:
+  - shared
+  mechanism: Global sensitivity and scenario uncertainty methodology
+  references:
+  - REF-MORRIS-1991
+  - REF-SALTELLI-2010
+  - REF-JANSEN-1999
+  - REF-MARINO-2008
+  - REF-MCKAY-1979
+  evidence_type: established numerical methodology
+  measured_variables:
+  - elementary effects
+  - variance-based indices
+  - rank correlations
+  - sampled model outputs
+  reported_effect: The methods screen interactions, decompose output variance, and quantify monotonic associations
+    for a declared design.
+  parameter_implications: Bounds and uniform weights are analytic choices; estimator convergence and interval width
+    must be checked before interpreting rankings.
+  evidence_grade: E3
+  confidence: high
+  limitations: Sampling weights are not physiological prevalence; PRCC requires suitable monotonicity and finite-sample
+    Sobol intervals can be wide or extend beyond theoretical index bounds.
+  modeling_implications: Report N/2 versus N differences and bootstrap intervals, preserve failed convergence, and
+    avoid patient or clinical interpretation.
+  implementation_links: []
+  validation_links:
+  - VAL-GLOBAL-SENSITIVITY
+  confidence_detail: method support high; current physiological inference low
+- id: CLM-IDENTIFIABILITY-LIMITS
+  statement: Sensitivity spectra and profile methods expose weakly constrained parameter combinations, but noise-free
+    scenario outputs do not establish practical identifiability.
+  description: Sloppy-model analysis motivates eigen-decomposition of normalized output sensitivities. Profile approaches
+    reoptimize nuisance parameters; likelihood-based inference additionally needs experimental observations and
+    a measurement-error model.
+  diseases:
+  - shared
+  mechanism: Structural and practical identifiability methodology
+  references:
+  - REF-GUTENKUNST-2007
+  - REF-RAUE-2009
+  evidence_type: established identifiability methodology
+  measured_variables:
+  - sensitivity information spectrum
+  - profile loss or likelihood
+  - partially observed dynamics
+  reported_effect: Multiple parameter combinations can produce indistinguishable aggregated outputs even when individual
+    sensitivities are nonzero.
+  parameter_implications: Three aggregated tilt outputs cannot uniquely identify five varied parameters; no patient-level
+    estimate follows.
+  evidence_grade: E3
+  confidence: high
+  limitations: The Stage 1.4 spectrum is local, deterministic, noise-free, and based on three outputs; physiological
+    profile fitting was not run because of calibration overlap and no independent error model.
+  modeling_implications: Report rank deficiency explicitly and do not assign chi-square thresholds to deterministic
+    profile loss.
+  implementation_links: []
+  validation_links:
+  - VAL-GLOBAL-SENSITIVITY
+  confidence_detail: high for underdetermination of the declared observable set

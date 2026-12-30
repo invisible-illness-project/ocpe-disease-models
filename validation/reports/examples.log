@@ -1,0 +1,234 @@
+{
+  "healthy_baseline": {
+    "example": "healthy_baseline",
+    "protocol": "resting-baseline",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 70.0,
+        "mean_arterial_pressure_final_mmHg": 100.0,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0
+      }
+    }
+  },
+  "pots_orthostatic_response": {
+    "example": "pots_orthostatic_response",
+    "protocol": "head-up-tilt",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "pots-neuropathic": {
+        "phenotype_id": "pots-neuropathic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 100.09275839826343,
+        "mean_arterial_pressure_final_mmHg": 107.31950870224061,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 100.91406398981388,
+        "orthostatic_heart_rate_rise_bpm": 30.914063989813883,
+        "orthostatic_heart_rate_sustained_rise_bpm": 30.09275839826337
+      },
+      "pots-hyperadrenergic": {
+        "phenotype_id": "pots-hyperadrenergic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 104.93024379277165,
+        "mean_arterial_pressure_final_mmHg": 109.673101972369,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 71.5,
+        "heart_rate_upright_peak_bpm": 106.31853262063044,
+        "orthostatic_heart_rate_rise_bpm": 34.818532620630435,
+        "orthostatic_heart_rate_sustained_rise_bpm": 33.4302437927722
+      },
+      "pots-hypovolemic": {
+        "phenotype_id": "pots-hypovolemic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 103.6898393228079,
+        "mean_arterial_pressure_final_mmHg": 95.61240848538291,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 104.75505579569163,
+        "orthostatic_heart_rate_rise_bpm": 34.75505579569163,
+        "orthostatic_heart_rate_sustained_rise_bpm": 33.689839322807856
+      }
+    }
+  },
+  "eds_vascular_mechanics": {
+    "example": "eds_vascular_mechanics",
+    "protocol": "head-up-tilt",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "eds-heds-vascular": {
+        "phenotype_id": "eds-heds-vascular",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 93.11757040413268,
+        "mean_arterial_pressure_final_mmHg": 107.14554366714918,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 94.05485235304278,
+        "orthostatic_heart_rate_rise_bpm": 24.054852353042776,
+        "orthostatic_heart_rate_sustained_rise_bpm": 23.117570404132692
+      }
+    }
+  },
+  "mecfs_post_exertional_recovery": {
+    "example": "mecfs_post_exertional_recovery",
+    "protocol": "repeated-exertion-recovery",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 604800.0,
+        "samples": 1009,
+        "heart_rate_final_bpm": 69.99999998559677,
+        "mean_arterial_pressure_final_mmHg": 100.00000000577988,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0
+      },
+      "mecfs-pem": {
+        "phenotype_id": "mecfs-pem",
+        "duration_s": 604800.0,
+        "samples": 1009,
+        "heart_rate_final_bpm": 70.00000065599866,
+        "mean_arterial_pressure_final_mmHg": 99.99999996401027,
+        "pem_peak": 0.17523434164037419,
+        "functional_capacity_final": 0.7980790361132394
+      }
+    }
+  },
+  "long_covid_autonomic_phenotype": {
+    "example": "long_covid_autonomic_phenotype",
+    "protocol": "head-up-tilt",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "long-covid-autonomic": {
+        "phenotype_id": "long-covid-autonomic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 102.36838927591299,
+        "mean_arterial_pressure_final_mmHg": 108.14959897636191,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.85,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 103.3459277702321,
+        "orthostatic_heart_rate_rise_bpm": 33.345927770232095,
+        "orthostatic_heart_rate_sustained_rise_bpm": 32.368389275912094
+      }
+    }
+  },
+  "cross_disease_comparison": {
+    "example": "cross_disease_comparison",
+    "protocol": "head-up-tilt",
+    "summaries": {
+      "healthy-reference": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "pots-neuropathic": {
+        "phenotype_id": "pots-neuropathic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 100.09275839826343,
+        "mean_arterial_pressure_final_mmHg": 107.31950870224061,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 100.91406398981388,
+        "orthostatic_heart_rate_rise_bpm": 30.914063989813883,
+        "orthostatic_heart_rate_sustained_rise_bpm": 30.09275839826337
+      },
+      "eds-heds-vascular": {
+        "phenotype_id": "eds-heds-vascular",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 93.11757040413268,
+        "mean_arterial_pressure_final_mmHg": 107.14554366714918,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 94.05485235304278,
+        "orthostatic_heart_rate_rise_bpm": 24.054852353042776,
+        "orthostatic_heart_rate_sustained_rise_bpm": 23.117570404132692
+      },
+      "mecfs-pem": {
+        "phenotype_id": "mecfs-pem",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 91.72633761005022,
+        "mean_arterial_pressure_final_mmHg": 105.91581849233792,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.8064102564102564,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 92.27773874404022,
+        "orthostatic_heart_rate_rise_bpm": 22.27773874404022,
+        "orthostatic_heart_rate_sustained_rise_bpm": 21.726337610050223
+      },
+      "long-covid-autonomic": {
+        "phenotype_id": "long-covid-autonomic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 102.36838927591299,
+        "mean_arterial_pressure_final_mmHg": 108.14959897636191,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.85,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 103.3459277702321,
+        "orthostatic_heart_rate_rise_bpm": 33.345927770232095,
+        "orthostatic_heart_rate_sustained_rise_bpm": 32.368389275912094
+      }
+    }
+  }
+}

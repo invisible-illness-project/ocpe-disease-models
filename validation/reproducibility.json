@@ -1,0 +1,1067 @@
+{
+  "schema_version": "1.0",
+  "execution_date": "2026-12-09",
+  "repository_commit": "4a8e6b5d3192aa750d2c25fdde41639baffa2966",
+  "ocpe_commit": "3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d",
+  "upstream_ocpe_modified": false,
+  "model_version": "0.5.0",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.36",
+    "dependencies": {
+      "numpy": "2.2.5",
+      "scipy": "1.16.2",
+      "PyYAML": "6.0.2",
+      "matplotlib": "3.10.3",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6",
+      "jsonschema": "4.25.1",
+      "ocpe": "0.1.0"
+    },
+    "python_matrix_status": "Local execution used Python 3.12.12; CI is configured for 3.11 and 3.12, but remote matrix results are not claimed"
+  },
+  "commands": [
+    "python -m ruff check .",
+    "python scripts/audit_traceability.py --root . --strict --deterministic --out-dir validation/traceability/audit",
+    "python -m ocpe validate ocpe/packages/disease-models --strict",
+    "python scripts/run_stage1_3_validation.py",
+    "python scripts/run_stage1_4_validation.py --base-size 64",
+    "python scripts/run_stage1_4_validation.py --base-size 16",
+    "python scripts/run_examples.py",
+    "python scripts/run_sensitivity.py",
+    "python -m pytest -q",
+    "python scripts/run_validation.py --no-analysis",
+    "python -m pytest -q -m scientific_traceability"
+  ],
+  "results": {
+    "full_suite": "383 passed, 1 skipped in 366.93s (0:06:06)",
+    "test_execution_status": "PASS",
+    "overall_status": "PARTIAL",
+    "seven_layer_execution_status": "PASS",
+    "seven_layer_status": "PASS",
+    "seven_layers": [
+      {
+        "layer": "software",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "132 passed, 1 skipped, 251 deselected in 195.24s (0:03:15)"
+      },
+      {
+        "layer": "mathematical",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "66 passed, 318 deselected in 12.58s"
+      },
+      {
+        "layer": "physiological",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "104 passed, 280 deselected in 14.22s"
+      },
+      {
+        "layer": "disease_phenotype",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "35 passed, 349 deselected in 184.86s (0:03:04)"
+      },
+      {
+        "layer": "empirical",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "10 passed, 374 deselected in 107.59s (0:01:47)"
+      },
+      {
+        "layer": "sensitivity_uncertainty",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "22 passed, 362 deselected in 145.61s (0:02:25)"
+      },
+      {
+        "layer": "scientific_traceability",
+        "execution_status": "PASS",
+        "status": "PASS",
+        "contains_strict_expected_failures": false,
+        "pytest_summary": "40 passed, 344 deselected in 5.01s"
+      }
+    ],
+    "validation_registry": "31 PASS, 0 FAIL, 0 PENDING",
+    "record_integrity": "PASS; post-record scientific-traceability selection: 40 passed, 344 deselected in 5.01s",
+    "source_configuration_diff_from_tested_commit": [
+      "CITATION.cff",
+      "README.md",
+      "docs/architecture.md",
+      "docs/limitations.md",
+      "docs/reproducibility.md",
+      "docs/roadmap.md",
+      "docs/stage1-4/scientific-decision-log.md",
+      "docs/stage1-4/stage-1-4-architecture-assessment.md",
+      "docs/stage1-4/stage-1-4-identifiability-and-uncertainty.md",
+      "docs/stage1-4/stage-1-4-implementation-report.md",
+      "docs/stage1-4/stage-1-4-literature-and-evidence-registry.md",
+      "docs/stage1-4/stage-1-4-mathematical-model-specification.md",
+      "docs/stage1-4/stage-1-4-model-comparison.md",
+      "docs/stage1-4/stage-1-4-readiness-assessment.md",
+      "docs/technical-handoff.md",
+      "docs/validation/validation-runbook.md",
+      "literature/bibliography.bib",
+      "literature/equation_registry.yaml",
+      "literature/evidence_registry.yaml",
+      "literature/mechanism_registry.yaml",
+      "literature/parameter_registry.yaml",
+      "literature/references.yaml",
+      "pyproject.toml",
+      "scripts/run_stage1_4_validation.py",
+      "simulations/simulation_registry.yaml",
+      "src/ocpe_disease_models/__init__.py",
+      "src/ocpe_disease_models/config.py",
+      "src/ocpe_disease_models/interfaces/ocpe_adapter/adapter.py",
+      "src/ocpe_disease_models/models/shared/architecture.py",
+      "src/ocpe_disease_models/models/shared/model.py",
+      "src/ocpe_disease_models/validation/global_sensitivity.py",
+      "src/ocpe_disease_models/validation/structural_comparison.py",
+      "tests/physiological/test_stage1_4_structures.py",
+      "tests/regression/test_regression_fixtures.py",
+      "tests/sensitivity/test_global_sensitivity.py",
+      "tests/unit/test_traceability_audit.py",
+      "validation/reports/disease_phenotype.log",
+      "validation/reports/empirical.log",
+      "validation/reports/full-suite-stage1-4.log",
+      "validation/reports/full-suite.log",
+      "validation/reports/mathematical.log",
+      "validation/reports/physiological.log",
+      "validation/reports/record-integrity.log",
+      "validation/reports/scientific_traceability.log",
+      "validation/reports/sensitivity_uncertainty.log",
+      "validation/reports/seven-layer-runner.log",
+      "validation/reports/software.log",
+      "validation/reports/validation-report.json",
+      "validation/reports/validation-report.md",
+      "validation/reproducibility.json",
+      "validation/stage1-4/global-sensitivity-pilot-n16.json",
+      "validation/stage1-4/global-sensitivity.json",
+      "validation/stage1-4/run-pilot-n16.log",
+      "validation/stage1-4/run.log",
+      "validation/stage1-4/scientific-comparison-matrix-pilot-n16.md",
+      "validation/stage1-4/scientific-comparison-matrix.md",
+      "validation/stage1-4/venous-structural-comparison-passive-tilt-60.json",
+      "validation/stage1-4/venous-structural-comparison-passive-tilt-70.json",
+      "validation/traceability/audit/traceability_report.json",
+      "validation/traceability/audit/traceability_report.md",
+      "validation/validation_registry.yaml"
+    ],
+    "strict_traceability": "0 errors, 0 warnings, 0 infos",
+    "strict_ocpe": "0 errors, 0 warnings across disease-models@0.4.0",
+    "ruff": "PASS (Ruff 0.17.6)",
+    "demonstration_scripts": 6,
+    "persisted_demonstration_runs": 16,
+    "local_sensitivity_scenarios": 96,
+    "uncertainty_grid_scenarios": 27,
+    "chronotropic_split_scenarios": 3,
+    "baseline_reproduction": {
+      "status": "REPRODUCED",
+      "path": "validation/stage1-3/baseline-reproduction.json",
+      "numeric_comparisons": "957/957 matched",
+      "nonnumeric_comparisons": "277/277 matched",
+      "maximum_absolute_numeric_difference": 7.250436221797386e-15,
+      "unavailable_audit_commits": [
+        "6034d11d4737bca5d3b6d853900a69690ab90907",
+        "2d1283f"
+      ]
+    },
+    "scientific_comparison_matrix": {
+      "status": "EXECUTED",
+      "path": "validation/stage1-3/scientific-comparison-matrix.json",
+      "base_commit": "e48110e",
+      "mechanism_experiments": 10,
+      "orthostatic_records": 16,
+      "zaidi_co_sv_comparisons": "8 WITHIN: four direct 60-degree comparisons and four extrapolated 70-degree criteria",
+      "remaining_misses": "None; direct 60-degree CO and neuropathic-POTS HR retain narrow disclosed margins",
+      "sustained_hr_criterion_failures": 0,
+      "policy": "Preserved criteria and tolerances; no synthetic cohort, patient fitting, chronotropic recalibration to hide misses, or posture-inferred hypocapnia"
+    },
+    "optional_skip": "1 skipped: tests/unit/test_ocpe_adapter.py:74 (upstream checkout unavailable); strict installed-engine disease-models OCPE validation passed separately",
+    "intended_warning_count": 0,
+    "healthy_early_co_soft_anchor": "PASS: 18.087% early reduction versus the unchanged 10-30% plausibility band",
+    "healthy_cfi_soft_anchor": "PASS: 4.961% end-tilt reduction versus the unchanged 3-11% disclosure band; calibration agreement, not independent validation",
+    "healthy_map_limitation": "102.253 mmHg end-tilt heart-level MAP from a 100 mmHg supine baseline remains a structural limitation",
+    "narrow_margin_limitations": "Direct 60-degree CO clears the lower band edge by 0.081 percentage points; neuropathic POTS clears 30 bpm by 0.093 bpm",
+    "validation_record_scope": "Final execution covers the baseline plus the complete Stage 1.4 working-tree change set. Seven-layer PASS is execution status only; scientific readiness remains PARTIAL.",
+    "demonstration_artifact_hash_check": "64/64 preserved demonstration artifact hashes matched",
+    "wheel_portability": {
+      "status": "PASS",
+      "python_package": "0.5.0",
+      "verified_outside_source_checkout": true,
+      "loaded": [
+        "healthy-reference phenotype",
+        "head-up-tilt protocol (2 segments)",
+        "disease-models@0.4.0 OCPE package"
+      ],
+      "default_smoke_result": "0.4.0 metadata with 12 states"
+    },
+    "stage1_4": {
+      "scientific_readiness": "PARTIAL",
+      "new_mechanism_maturity": "M2",
+      "venous_laws_compared": [
+        "quadratic",
+        "linear",
+        "piecewise",
+        "exponential",
+        "arctan"
+      ],
+      "selected_law": null,
+      "structural_comparison": {
+        "status": "EXECUTED; all 10 records pass mathematical gates; no scientific selection",
+        "paths": [
+          "validation/stage1-4/venous-structural-comparison-passive-tilt-60.json",
+          "validation/stage1-4/venous-structural-comparison-passive-tilt-70.json",
+          "validation/stage1-4/scientific-comparison-matrix.md"
+        ]
+      },
+      "global_sensitivity": {
+        "design": "Morris 8 trajectories seed 1401; Sobol seed 1402 with 100 design-point bootstrap resamples; LHS/PRCC 64 samples seed 1403",
+        "n16": {
+          "path": "validation/stage1-4/global-sensitivity-pilot-n16.json",
+          "max_abs_total_order_delta": 0.25463952962879954,
+          "prospective_max_allowed": 0.1,
+          "max_total_order_bootstrap_ci_half_width": 0.41478066393842206,
+          "prospective_ci_half_width_max_allowed": 0.15,
+          "all_required_estimates_finite": true,
+          "status": "NOT_CONVERGED"
+        },
+        "n64": {
+          "path": "validation/stage1-4/global-sensitivity.json",
+          "max_abs_total_order_delta": 0.04251654186530951,
+          "prospective_max_allowed": 0.1,
+          "max_total_order_bootstrap_ci_half_width": 0.21363283905429126,
+          "prospective_ci_half_width_max_allowed": 0.15,
+          "all_required_estimates_finite": true,
+          "status": "NOT_CONVERGED"
+        },
+        "estimand": "Declared uniform scenario-analysis weights, not patient populations or probabilities of clinical correctness"
+      },
+      "physiological_profile_loss": "Not executed: calibration-overlapping outputs lack an independent measurement-error model",
+      "excluded_scope_unchanged": [
+        "synthetic wearable datasets",
+        "time-series foundation models",
+        "flare prediction",
+        "patient-specific prediction or diagnosis",
+        "simulated-patient interpretation of deterministic designs"
+      ]
+    }
+  },
+  "demonstrations": [
+    {
+      "example": "healthy_baseline",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "5ac4b8f4dd98f519e348c91820ae9f2848492e1bed94dbe6e48c9ab865c75dd4",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 70.0,
+        "mean_arterial_pressure_final_mmHg": 100.0,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/healthy_baseline/output/result.json",
+          "sha256": "df4c5bae149930d919afa2f0c0e707d4925599d467097127e01d2dc688520d6a"
+        },
+        "observations.json": {
+          "path": "examples/healthy_baseline/output/observations.json",
+          "sha256": "1f4080ad5ba71f0c65ba8dd4b2acb9c1a805f890d472eed01fc375c37c53a396"
+        },
+        "trace.npz": {
+          "path": "examples/healthy_baseline/output/trace.npz",
+          "sha256": "f595f038dbf52f4c563bb40e4eb6e0a73761e891ee03192a7bdf929dfae3fd6c"
+        },
+        "figure.png": {
+          "path": "examples/healthy_baseline/output/figure.png",
+          "sha256": "8fd3e5f9f427895b97990f071bcb4260696c936d336fa65978c320f5b15e689f"
+        }
+      }
+    },
+    {
+      "example": "pots_orthostatic_response",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "0873bfe93e4974e99cfb4cd5eb74069fd45e0e88ce4df6d229c886d3f5f13768",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/pots_orthostatic_response/output/healthy-reference/result.json",
+          "sha256": "691e95025fde702b43fe7e6ee77c85ea6e62631e4a006eee3514a3109911abc0"
+        },
+        "observations.json": {
+          "path": "examples/pots_orthostatic_response/output/healthy-reference/observations.json",
+          "sha256": "f44215464c0da292e6fe309afa3f92c738e4e8d67c9f3c29436c2577fe796d41"
+        },
+        "trace.npz": {
+          "path": "examples/pots_orthostatic_response/output/healthy-reference/trace.npz",
+          "sha256": "bd88a2a7248eb1ca12679e0cf035bd48712fa117b9d6cb63baae5c39f8c17115"
+        },
+        "figure.png": {
+          "path": "examples/pots_orthostatic_response/output/figure.png",
+          "sha256": "71d537d0da1dd9eae15215f78adb3ab6630ab155ef683d985a359d38c5b40601"
+        }
+      }
+    },
+    {
+      "example": "pots_orthostatic_response",
+      "phenotype_id": "pots-hyperadrenergic",
+      "configuration_sha256": "28cee316899b469e8a8e691703dc08af8bc80a2dcc7de0250bc632e8c7c07955",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "pots-hyperadrenergic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 104.93024379277165,
+        "mean_arterial_pressure_final_mmHg": 109.673101972369,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 71.5,
+        "heart_rate_upright_peak_bpm": 106.31853262063044,
+        "orthostatic_heart_rate_rise_bpm": 34.818532620630435,
+        "orthostatic_heart_rate_sustained_rise_bpm": 33.4302437927722
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-hyperadrenergic/result.json",
+          "sha256": "a28d69d20027316532f9d7733b82ecab3a215a9bf364acffe60738cba7a1b9a2"
+        },
+        "observations.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-hyperadrenergic/observations.json",
+          "sha256": "70e9615a7986463607c9ed09c4e8b38aed9a04f47fb8d77668b2e12dfe4c16a0"
+        },
+        "trace.npz": {
+          "path": "examples/pots_orthostatic_response/output/pots-hyperadrenergic/trace.npz",
+          "sha256": "c80d202708ad7f837117f76653fbfcbb7b6e208b0c06da8be377e34f55254a3e"
+        },
+        "figure.png": {
+          "path": "examples/pots_orthostatic_response/output/figure.png",
+          "sha256": "71d537d0da1dd9eae15215f78adb3ab6630ab155ef683d985a359d38c5b40601"
+        }
+      }
+    },
+    {
+      "example": "pots_orthostatic_response",
+      "phenotype_id": "pots-hypovolemic",
+      "configuration_sha256": "38f22a88280b8d58de81d0382916926869323260f2a4b9f7aee60380f4b0a375",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "pots-hypovolemic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 103.6898393228079,
+        "mean_arterial_pressure_final_mmHg": 95.61240848538291,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 104.75505579569163,
+        "orthostatic_heart_rate_rise_bpm": 34.75505579569163,
+        "orthostatic_heart_rate_sustained_rise_bpm": 33.689839322807856
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-hypovolemic/result.json",
+          "sha256": "3ec482af3f2d74fa7c866584f11e25f4e826a010cdeaac2ab95732d4ac39a077"
+        },
+        "observations.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-hypovolemic/observations.json",
+          "sha256": "ebf410568dc8953cbd43b9c36d6d9126245b07b213ecdef91d80c59bc37cf04d"
+        },
+        "trace.npz": {
+          "path": "examples/pots_orthostatic_response/output/pots-hypovolemic/trace.npz",
+          "sha256": "74c63bbcc22a32de9231dcd7327159d14f2e41600ef8e8be26483b217e1e2315"
+        },
+        "figure.png": {
+          "path": "examples/pots_orthostatic_response/output/figure.png",
+          "sha256": "71d537d0da1dd9eae15215f78adb3ab6630ab155ef683d985a359d38c5b40601"
+        }
+      }
+    },
+    {
+      "example": "pots_orthostatic_response",
+      "phenotype_id": "pots-neuropathic",
+      "configuration_sha256": "9abcdf30a78516623df47868d0c7670d4965d0210f1477e9274e12f96b2373f5",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "pots-neuropathic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 100.09275839826343,
+        "mean_arterial_pressure_final_mmHg": 107.31950870224061,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 100.91406398981388,
+        "orthostatic_heart_rate_rise_bpm": 30.914063989813883,
+        "orthostatic_heart_rate_sustained_rise_bpm": 30.09275839826337
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-neuropathic/result.json",
+          "sha256": "29727acb2bbd16b7695f6bf8c9c5255b0503693b9ed9c27780c746c8de4634eb"
+        },
+        "observations.json": {
+          "path": "examples/pots_orthostatic_response/output/pots-neuropathic/observations.json",
+          "sha256": "cc62add4a2bab7cecc3d99f50d67cb8d61cdd0efb17f7758458677a0e4a549d4"
+        },
+        "trace.npz": {
+          "path": "examples/pots_orthostatic_response/output/pots-neuropathic/trace.npz",
+          "sha256": "975c12470db4750965843b4d7230b5569f0aba50e8277e8ef2ea2fad22d7cf31"
+        },
+        "figure.png": {
+          "path": "examples/pots_orthostatic_response/output/figure.png",
+          "sha256": "71d537d0da1dd9eae15215f78adb3ab6630ab155ef683d985a359d38c5b40601"
+        }
+      }
+    },
+    {
+      "example": "eds_vascular_mechanics",
+      "phenotype_id": "eds-heds-vascular",
+      "configuration_sha256": "61f4a2b958b2dc5c9de0c7bfc675e6141ae09cbb5811cbdd31ba8788ed137942",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "eds-heds-vascular",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 93.11757040413268,
+        "mean_arterial_pressure_final_mmHg": 107.14554366714918,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 94.05485235304278,
+        "orthostatic_heart_rate_rise_bpm": 24.054852353042776,
+        "orthostatic_heart_rate_sustained_rise_bpm": 23.117570404132692
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/eds_vascular_mechanics/output/eds-heds-vascular/result.json",
+          "sha256": "37e70d699e0d3785831d4d4c22639a8fbf8e323beb50d42b61fd25ea37dfa5ed"
+        },
+        "observations.json": {
+          "path": "examples/eds_vascular_mechanics/output/eds-heds-vascular/observations.json",
+          "sha256": "ed2e7437b23b3e6d37038799a337cbb0b8d17e2b350f7319292782f8e27ddbd6"
+        },
+        "trace.npz": {
+          "path": "examples/eds_vascular_mechanics/output/eds-heds-vascular/trace.npz",
+          "sha256": "093f0f9d4ba45e976e33e2ba5e86612137c5d2be7f1c4fac5a4ce08ab0be1708"
+        },
+        "figure.png": {
+          "path": "examples/eds_vascular_mechanics/output/figure.png",
+          "sha256": "d8fc5990e01fe0515fe10f724c59da86942926f15a6b9dbde73aa46fd2205bd9"
+        }
+      }
+    },
+    {
+      "example": "eds_vascular_mechanics",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "0873bfe93e4974e99cfb4cd5eb74069fd45e0e88ce4df6d229c886d3f5f13768",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/eds_vascular_mechanics/output/healthy-reference/result.json",
+          "sha256": "691e95025fde702b43fe7e6ee77c85ea6e62631e4a006eee3514a3109911abc0"
+        },
+        "observations.json": {
+          "path": "examples/eds_vascular_mechanics/output/healthy-reference/observations.json",
+          "sha256": "f44215464c0da292e6fe309afa3f92c738e4e8d67c9f3c29436c2577fe796d41"
+        },
+        "trace.npz": {
+          "path": "examples/eds_vascular_mechanics/output/healthy-reference/trace.npz",
+          "sha256": "bd88a2a7248eb1ca12679e0cf035bd48712fa117b9d6cb63baae5c39f8c17115"
+        },
+        "figure.png": {
+          "path": "examples/eds_vascular_mechanics/output/figure.png",
+          "sha256": "d8fc5990e01fe0515fe10f724c59da86942926f15a6b9dbde73aa46fd2205bd9"
+        }
+      }
+    },
+    {
+      "example": "mecfs_post_exertional_recovery",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "0e8ce67fee32347455e0711c6a45ecdeea765a961cdf779d9992e5f4e7e4e91a",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 600.0,
+        "max_step": 300.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 604800.0,
+        "samples": 1009,
+        "heart_rate_final_bpm": 69.99999998559677,
+        "mean_arterial_pressure_final_mmHg": 100.00000000577988,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/mecfs_post_exertional_recovery/output/healthy-reference/result.json",
+          "sha256": "95d877cf31ad20966164f2533763d397f8152007e654ca117d121fcd0fa1e7c9"
+        },
+        "observations.json": {
+          "path": "examples/mecfs_post_exertional_recovery/output/healthy-reference/observations.json",
+          "sha256": "a195b5ccf2eaf108a60481b49b5a4cc8e821f755274b371131cfa7cfc4ad2862"
+        },
+        "trace.npz": {
+          "path": "examples/mecfs_post_exertional_recovery/output/healthy-reference/trace.npz",
+          "sha256": "a28f0640bfb216b8593c2b0896f9fd34556bdf4299513d5094a5512970e22647"
+        },
+        "figure.png": {
+          "path": "examples/mecfs_post_exertional_recovery/output/figure.png",
+          "sha256": "e4fa21884724a40b50dabb2dc6cb6f39b83f8be827380f85eceb7698f3b91775"
+        }
+      }
+    },
+    {
+      "example": "mecfs_post_exertional_recovery",
+      "phenotype_id": "mecfs-pem",
+      "configuration_sha256": "1d55bed1e930239867ac75d934ad7630f95af786c3fdb7b164884b04b88b3d23",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 600.0,
+        "max_step": 300.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "mecfs-pem",
+        "duration_s": 604800.0,
+        "samples": 1009,
+        "heart_rate_final_bpm": 70.00000065599866,
+        "mean_arterial_pressure_final_mmHg": 99.99999996401027,
+        "pem_peak": 0.17523434164037419,
+        "functional_capacity_final": 0.7980790361132394
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/mecfs_post_exertional_recovery/output/mecfs-pem/result.json",
+          "sha256": "fe2ba525af03f6e8cb52d31a5a6f3f5b7fadbd45db10d3a6251bba8c3f1d4317"
+        },
+        "observations.json": {
+          "path": "examples/mecfs_post_exertional_recovery/output/mecfs-pem/observations.json",
+          "sha256": "719087f45bf724e7db69f6f8326cb22e4947883ca4317e391e6639df70cbefb6"
+        },
+        "trace.npz": {
+          "path": "examples/mecfs_post_exertional_recovery/output/mecfs-pem/trace.npz",
+          "sha256": "35813b19febf42302f4726707e50ee4c679a095dadc1d5cdfd623d1306a8b525"
+        },
+        "figure.png": {
+          "path": "examples/mecfs_post_exertional_recovery/output/figure.png",
+          "sha256": "e4fa21884724a40b50dabb2dc6cb6f39b83f8be827380f85eceb7698f3b91775"
+        }
+      }
+    },
+    {
+      "example": "long_covid_autonomic_phenotype",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "0873bfe93e4974e99cfb4cd5eb74069fd45e0e88ce4df6d229c886d3f5f13768",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/long_covid_autonomic_phenotype/output/healthy-reference/result.json",
+          "sha256": "691e95025fde702b43fe7e6ee77c85ea6e62631e4a006eee3514a3109911abc0"
+        },
+        "observations.json": {
+          "path": "examples/long_covid_autonomic_phenotype/output/healthy-reference/observations.json",
+          "sha256": "f44215464c0da292e6fe309afa3f92c738e4e8d67c9f3c29436c2577fe796d41"
+        },
+        "trace.npz": {
+          "path": "examples/long_covid_autonomic_phenotype/output/healthy-reference/trace.npz",
+          "sha256": "bd88a2a7248eb1ca12679e0cf035bd48712fa117b9d6cb63baae5c39f8c17115"
+        },
+        "figure.png": {
+          "path": "examples/long_covid_autonomic_phenotype/output/figure.png",
+          "sha256": "26bedf2f9f7c6528f6196bdf274ee426c95b2991c4f33aa9b5b794eb81350506"
+        }
+      }
+    },
+    {
+      "example": "long_covid_autonomic_phenotype",
+      "phenotype_id": "long-covid-autonomic",
+      "configuration_sha256": "002e41ce62bb0c016855f5fdb61de33ff824c167e8c2867feefe8804150d8a74",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "long-covid-autonomic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 102.36838927591299,
+        "mean_arterial_pressure_final_mmHg": 108.14959897636191,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.85,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 103.3459277702321,
+        "orthostatic_heart_rate_rise_bpm": 33.345927770232095,
+        "orthostatic_heart_rate_sustained_rise_bpm": 32.368389275912094
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/long_covid_autonomic_phenotype/output/long-covid-autonomic/result.json",
+          "sha256": "8a685e7ed34c6440af195984e45951d9b48a2b49277223f059c75c8f489c4d82"
+        },
+        "observations.json": {
+          "path": "examples/long_covid_autonomic_phenotype/output/long-covid-autonomic/observations.json",
+          "sha256": "faa0940f4020e570e278f5d7f533427bc3bb0f8b31462ff053d39c82638e95a1"
+        },
+        "trace.npz": {
+          "path": "examples/long_covid_autonomic_phenotype/output/long-covid-autonomic/trace.npz",
+          "sha256": "842fcd33c61e8f724259f3c5cd5dafaf28f53fd52145938fa827a8417230652b"
+        },
+        "figure.png": {
+          "path": "examples/long_covid_autonomic_phenotype/output/figure.png",
+          "sha256": "26bedf2f9f7c6528f6196bdf274ee426c95b2991c4f33aa9b5b794eb81350506"
+        }
+      }
+    },
+    {
+      "example": "cross_disease_comparison",
+      "phenotype_id": "eds-heds-vascular",
+      "configuration_sha256": "61f4a2b958b2dc5c9de0c7bfc675e6141ae09cbb5811cbdd31ba8788ed137942",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "eds-heds-vascular",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 93.11757040413268,
+        "mean_arterial_pressure_final_mmHg": 107.14554366714918,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 94.05485235304278,
+        "orthostatic_heart_rate_rise_bpm": 24.054852353042776,
+        "orthostatic_heart_rate_sustained_rise_bpm": 23.117570404132692
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/cross_disease_comparison/output/eds-heds-vascular/result.json",
+          "sha256": "37e70d699e0d3785831d4d4c22639a8fbf8e323beb50d42b61fd25ea37dfa5ed"
+        },
+        "observations.json": {
+          "path": "examples/cross_disease_comparison/output/eds-heds-vascular/observations.json",
+          "sha256": "ed2e7437b23b3e6d37038799a337cbb0b8d17e2b350f7319292782f8e27ddbd6"
+        },
+        "trace.npz": {
+          "path": "examples/cross_disease_comparison/output/eds-heds-vascular/trace.npz",
+          "sha256": "093f0f9d4ba45e976e33e2ba5e86612137c5d2be7f1c4fac5a4ce08ab0be1708"
+        },
+        "figure.png": {
+          "path": "examples/cross_disease_comparison/output/figure.png",
+          "sha256": "79e3deb81d88a575f8204fa9f726ba336f6f0f7fb390427552f29dc6a55d0c1e"
+        }
+      }
+    },
+    {
+      "example": "cross_disease_comparison",
+      "phenotype_id": "healthy-reference",
+      "configuration_sha256": "0873bfe93e4974e99cfb4cd5eb74069fd45e0e88ce4df6d229c886d3f5f13768",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "healthy-reference",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 83.29805944217392,
+        "mean_arterial_pressure_final_mmHg": 102.25345723520344,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 83.3408833478785,
+        "orthostatic_heart_rate_rise_bpm": 13.340883347878503,
+        "orthostatic_heart_rate_sustained_rise_bpm": 13.298059442173937
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/cross_disease_comparison/output/healthy-reference/result.json",
+          "sha256": "691e95025fde702b43fe7e6ee77c85ea6e62631e4a006eee3514a3109911abc0"
+        },
+        "observations.json": {
+          "path": "examples/cross_disease_comparison/output/healthy-reference/observations.json",
+          "sha256": "f44215464c0da292e6fe309afa3f92c738e4e8d67c9f3c29436c2577fe796d41"
+        },
+        "trace.npz": {
+          "path": "examples/cross_disease_comparison/output/healthy-reference/trace.npz",
+          "sha256": "bd88a2a7248eb1ca12679e0cf035bd48712fa117b9d6cb63baae5c39f8c17115"
+        },
+        "figure.png": {
+          "path": "examples/cross_disease_comparison/output/figure.png",
+          "sha256": "79e3deb81d88a575f8204fa9f726ba336f6f0f7fb390427552f29dc6a55d0c1e"
+        }
+      }
+    },
+    {
+      "example": "cross_disease_comparison",
+      "phenotype_id": "long-covid-autonomic",
+      "configuration_sha256": "002e41ce62bb0c016855f5fdb61de33ff824c167e8c2867feefe8804150d8a74",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "long-covid-autonomic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 102.36838927591299,
+        "mean_arterial_pressure_final_mmHg": 108.14959897636191,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.85,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 103.3459277702321,
+        "orthostatic_heart_rate_rise_bpm": 33.345927770232095,
+        "orthostatic_heart_rate_sustained_rise_bpm": 32.368389275912094
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/cross_disease_comparison/output/long-covid-autonomic/result.json",
+          "sha256": "8a685e7ed34c6440af195984e45951d9b48a2b49277223f059c75c8f489c4d82"
+        },
+        "observations.json": {
+          "path": "examples/cross_disease_comparison/output/long-covid-autonomic/observations.json",
+          "sha256": "faa0940f4020e570e278f5d7f533427bc3bb0f8b31462ff053d39c82638e95a1"
+        },
+        "trace.npz": {
+          "path": "examples/cross_disease_comparison/output/long-covid-autonomic/trace.npz",
+          "sha256": "842fcd33c61e8f724259f3c5cd5dafaf28f53fd52145938fa827a8417230652b"
+        },
+        "figure.png": {
+          "path": "examples/cross_disease_comparison/output/figure.png",
+          "sha256": "79e3deb81d88a575f8204fa9f726ba336f6f0f7fb390427552f29dc6a55d0c1e"
+        }
+      }
+    },
+    {
+      "example": "cross_disease_comparison",
+      "phenotype_id": "mecfs-pem",
+      "configuration_sha256": "19821138c240f16da07751e33f8798c73d5edf1fde0ff3733edf9921bd58508d",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "mecfs-pem",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 91.72633761005022,
+        "mean_arterial_pressure_final_mmHg": 105.91581849233792,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 0.8064102564102564,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 92.27773874404022,
+        "orthostatic_heart_rate_rise_bpm": 22.27773874404022,
+        "orthostatic_heart_rate_sustained_rise_bpm": 21.726337610050223
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/cross_disease_comparison/output/mecfs-pem/result.json",
+          "sha256": "95753a5dd88eb34d9a6fdd0071b1eb93dbbf52f08f231d79943bb959da800618"
+        },
+        "observations.json": {
+          "path": "examples/cross_disease_comparison/output/mecfs-pem/observations.json",
+          "sha256": "cc92bb879b804d48a78118dd491f4e4a64d29c067a39dd150ef72a075549f0a2"
+        },
+        "trace.npz": {
+          "path": "examples/cross_disease_comparison/output/mecfs-pem/trace.npz",
+          "sha256": "e74ac8d37114e69092f66682807ba687e255ac7eb2a913f6c0f525ab389f1f6a"
+        },
+        "figure.png": {
+          "path": "examples/cross_disease_comparison/output/figure.png",
+          "sha256": "79e3deb81d88a575f8204fa9f726ba336f6f0f7fb390427552f29dc6a55d0c1e"
+        }
+      }
+    },
+    {
+      "example": "cross_disease_comparison",
+      "phenotype_id": "pots-neuropathic",
+      "configuration_sha256": "9abcdf30a78516623df47868d0c7670d4965d0210f1477e9274e12f96b2373f5",
+      "solver": {
+        "method": "DOP853",
+        "sample_interval": 2.0,
+        "max_step": 2.0,
+        "rtol": 1e-07,
+        "atol": 1e-08,
+        "seed": 0
+      },
+      "summary": {
+        "phenotype_id": "pots-neuropathic",
+        "duration_s": 600.0,
+        "samples": 301,
+        "heart_rate_final_bpm": 100.09275839826343,
+        "mean_arterial_pressure_final_mmHg": 107.31950870224061,
+        "pem_peak": 0.0,
+        "functional_capacity_final": 1.0,
+        "heart_rate_baseline_bpm": 70.0,
+        "heart_rate_upright_peak_bpm": 100.91406398981388,
+        "orthostatic_heart_rate_rise_bpm": 30.914063989813883,
+        "orthostatic_heart_rate_sustained_rise_bpm": 30.09275839826337
+      },
+      "artifacts": {
+        "result.json": {
+          "path": "examples/cross_disease_comparison/output/pots-neuropathic/result.json",
+          "sha256": "29727acb2bbd16b7695f6bf8c9c5255b0503693b9ed9c27780c746c8de4634eb"
+        },
+        "observations.json": {
+          "path": "examples/cross_disease_comparison/output/pots-neuropathic/observations.json",
+          "sha256": "cc62add4a2bab7cecc3d99f50d67cb8d61cdd0efb17f7758458677a0e4a549d4"
+        },
+        "trace.npz": {
+          "path": "examples/cross_disease_comparison/output/pots-neuropathic/trace.npz",
+          "sha256": "975c12470db4750965843b4d7230b5569f0aba50e8277e8ef2ea2fad22d7cf31"
+        },
+        "figure.png": {
+          "path": "examples/cross_disease_comparison/output/figure.png",
+          "sha256": "79e3deb81d88a575f8204fa9f726ba336f6f0f7fb390427552f29dc6a55d0c1e"
+        }
+      }
+    }
+  ],
+  "artifact_hashes": {
+    "README.md": "e73ffdc4110183d049cd01ac8bf5802bba186414dc90554c1ce734323815c27a",
+    "docs/architecture.md": "713254f0ce54de8c3753accc72f450bb77677cd8f6510059a508a0b1553f63df",
+    "docs/limitations.md": "886dbaf8278901cfc66520ae4627f4252f8befa6905c25b8b400160cfd6ee04b",
+    "docs/methodology.md": "bd34316da816a7586a77f09c77a4521734387e0c8e3d8e771c0327c6cd2dcf1f",
+    "docs/reproducibility.md": "3a0d2f168b3650c1b378e9246d7fb9b36cca2af6ba8025bfa5bc7c2ef8b02146",
+    "docs/roadmap.md": "56364815b9f2bbe3411a270fc53a89353ec4e0e0b079ac62f43fd2da3bbc1d5e",
+    "docs/stage1-1/architecture-design-record.md": "6e9e5db03a33374f7579afa867a1065f18d9745af9c5fd15beb35548dc12b240",
+    "docs/stage1-1/readiness-assessment.md": "6a1c579419bfd2fd0f14e0fab5cc3a2dfcbaba04a3cc83aea9864fc60a85d5d0",
+    "docs/stage1-1/scientific-decision-log.md": "e2b7f179e8838e5aac6ead176ca7829cdbebd3d782702443d8c36a69e1d51205",
+    "docs/stage1-1/validation-matrix.md": "7cfb77fd78536837739bb1870d03b73e2a7c5d39eff51647c52d6175b5f3b34b",
+    "docs/stage1-2/readiness-assessment.md": "a279fae824d998e473d330e22163f129d10ef0201c4db6dee068c97443bb02c9",
+    "docs/stage1-2/scientific-decision-log.md": "20a8941852e9fb344f066fc89c0a914dd343daa0f2cacee2ae2515ae208eee22",
+    "docs/stage1-3/baseline-reproduction.md": "6405320deab1520069caa23481c76246fb0137e010fc7e000769a6ada4866209",
+    "docs/stage1-3/corrected-causal-dependency-graph.md": "50022d971b200ed2f0431341e6c2196f4eff9ee9250f34e4ea350e7381cbea27",
+    "docs/stage1-3/evidence-to-parameter-traceability.md": "939e2148d9f6deab8f8faad0421fd544c531efe8351742cb41c427a3c8b6d325",
+    "docs/stage1-3/implementation-and-validation.md": "309a123c8eee0a6b1a5d2deee1f12fb633ce2f8b348ae802c38c75de3b5962b3",
+    "docs/stage1-3/parameter-and-dependency-inventory.md": "43eb2d117ffba8c62832ce9b7580e192be2dab992be2501e636f376a66325ae8",
+    "docs/stage1-3/readiness-assessment.md": "7a9002fd8b8ab83184d828f2e17bfbda50df9fe1421bc83f14cdf79f88074399",
+    "docs/stage1-3/scientific-decision-log.md": "7772eb87a6dcc8f3167385e9686c38f8c97d2b6ba19bb2d35a52e97b25b27a7b",
+    "docs/stage1-3/sensitivity-and-identifiability.md": "c94b2c1e3cd4d5729781effacd0d27fc7db00e4eac00e8b04afb724a63413ce1",
+    "docs/stage1-4/scientific-decision-log.md": "1a21bb9096af2b789630c6e95d9966653c263e727366a7288c128ffc036d84fe",
+    "docs/stage1-4/stage-1-4-architecture-assessment.md": "0107719148a96baae16b106ae81403add9f1a1b0a29eff13447f19f893765ab8",
+    "docs/stage1-4/stage-1-4-identifiability-and-uncertainty.md": "fd1b4250ae93027e0de1f197a302f097b23be4bc9314c620897f8ec9e2b685b3",
+    "docs/stage1-4/stage-1-4-implementation-report.md": "14524cd5d4b62d9fea1bee0421c347049ca11e932e8e8714b2c2a421b8bb3337",
+    "docs/stage1-4/stage-1-4-literature-and-evidence-registry.md": "6effa393467ee7c9996b7907d8f77a3214521b2354be8212b8d822a7de38b048",
+    "docs/stage1-4/stage-1-4-mathematical-model-specification.md": "375e277d4851c8e60b5c74ba428417fe0b1b1626833ab5e2ca390bef8337e3b6",
+    "docs/stage1-4/stage-1-4-model-comparison.md": "2f0d55c38157c1af1191caab9205fdb441bc8534e5821796af87836027ca9ada",
+    "docs/stage1-4/stage-1-4-readiness-assessment.md": "626a60ec2629131030e950abfc2f82af9b531d4b26335f3e8ef24ccb4c99ed7e",
+    "docs/stage1/final-validation-report.md": "836d677792b370c78bbfefaadfc6002bea17d22207e93ce3698c73c147f516e6",
+    "docs/stage1/parameter-provenance-and-uncertainty.md": "81bd1e3ae88ae0f1f9e9e5da7e19914d36c65c736be2d31dae704213c0a6c523",
+    "docs/technical-handoff.md": "bbcc28bd5a2bc32ed346c4425909ead16cf2fbe97be9d90e832b65e99cc9327e",
+    "docs/validation/validation-migration-plan.md": "d97dcc0d11631a76ccd6dc0680a8b091946cd5373af74323e71c066efcd9413d",
+    "docs/validation/validation-runbook.md": "8fbcc38d4129ad346bf244a229e94edb4b8f0df456de7737bf99c6694fcd5248",
+    "scripts/run_stage1_4_validation.py": "0507342c335edf94bc2b3de302a414adf5d78a16e30f3c1d8a0d488fd3f241f8",
+    "simulations/simulation_registry.yaml": "bcadb9977275bdd3865a737ab888bbfbe65329ec9c271315aa28d800a73e439e",
+    "src/ocpe_disease_models/models/shared/architecture.py": "a9611e0ae623386eb3203577961da552d45e92269e9ed8c7063d55d45c945f82",
+    "src/ocpe_disease_models/models/shared/model.py": "2639ace6b6979b89c1fda9e6f529509f43aa411caf95fd2bcb784e7db03c0064",
+    "src/ocpe_disease_models/validation/global_sensitivity.py": "5180d7e9dfbf7dcb79ad77045d13736fa6b656dbaa53194185d9309579e510a4",
+    "src/ocpe_disease_models/validation/structural_comparison.py": "609adb2b6f344ce1d6fc3f96de9974ced262f6ae106e6efcd06692d7637ce30f",
+    "validation/baseline/stage0/regression_fixtures.json": "f3a6a8e3e36f994fd302a54575c35db793ac85f8754b95cf4d69a748fe5b5491",
+    "validation/baseline/stage0/validation-report.original.json": "252fb1da115bb7592416fe9c66cb23e634b03785c12607437e3aed2dcdfc0809",
+    "validation/fixtures/regression_fixtures.json": "f978f3cbcbd2cfd25c476840ec0e1dc9c36496972c14027e2d5c940021ded8fb",
+    "validation/fixtures/sensitivity_ranges.json": "18e818bb9469e40c957cc5f379f4aca2fd93b6c7d8390d19316bdf181a19a6bd",
+    "validation/reports/disease_phenotype.log": "d996fbae2d7daf81d384d7e368de5f6a8e681e1b28e1e23634fccacc2c5b1d71",
+    "validation/reports/empirical.log": "46304d68cbb9a496c2c31a3d76e254539460e063395fb171fd168dbda37bb7c4",
+    "validation/reports/examples.log": "1b9c91f41fe968d2ff7fbb04b6f68f2d820e2779f71ff2cec58fd5d5ea2b52ff",
+    "validation/reports/full-suite-stage1-4.log": "362342ab2158f55a29a05b680ada1db7254ea76efa6451afc1c66b13d3dbe9cf",
+    "validation/reports/full-suite.log": "362342ab2158f55a29a05b680ada1db7254ea76efa6451afc1c66b13d3dbe9cf",
+    "validation/reports/mathematical.log": "25e95dd12e3d759de58f5b7e3315007131ca5dd53495c2112a17d2c82cadcb73",
+    "validation/reports/physiological.log": "f17522427e97b47896a260ffde2e0854210124e5a033d6da9fa1b4ac305a38f8",
+    "validation/reports/record-integrity.log": "30913fe1aad813402e56627ae76c4953050aa696075745ba640b22f4aff4b147",
+    "validation/reports/scientific_traceability.log": "30913fe1aad813402e56627ae76c4953050aa696075745ba640b22f4aff4b147",
+    "validation/reports/sensitivity-analysis.log": "a3740dea61f71532b10b202d9599add92e8df2c9a27309fbe02bd5cba3fa565f",
+    "validation/reports/sensitivity_uncertainty.log": "265d1c83e0e12b1e892954fc29d36f18544b7225898cbefe0f5e13bf9d4cd390",
+    "validation/reports/seven-layer-runner.log": "1cf657608b2ee4dbfd43d1cc71d9f1ec3dec2ee37ff082c57bd53a5044b92453",
+    "validation/reports/software.log": "52970b86b454b69e55c7a45e8a3a7203f8d9aed9b2dc882cdd66a9b2ccbe5fea",
+    "validation/reports/static-checks.log": "28fa9c1fa45018fabdaeec1a820ace40e5e9162b626b51ba9d7db9b9cd8e068f",
+    "validation/reports/validation-report.json": "c2a92e82c0c7df83a44ba1a2c3122458b7f3f127264e18549fe194c97bdc7f47",
+    "validation/reports/validation-report.md": "b696eb52e7dcb488c6fc2d813c63b1a848aee01f42863a703c49de5aacb3c106",
+    "validation/sensitivity/chronotropic_split.csv": "03aef1f3e7a07d5d34a1a89bc67ee2eeb87acb11e7b1c47ad4e36e402d6657b3",
+    "validation/sensitivity/chronotropic_split.json": "3856b64d5a344fbab2196c083406df4233842dd832d84088160c5e7c5d363ae7",
+    "validation/sensitivity/figure.png": "351fce4a027adad4bc9119fd99ae693e9c5e7001b342483733af42bc7c60bdcd",
+    "validation/sensitivity/local_sensitivity.csv": "24fd6062d390c0211820a8da78414a52dda509d46c3533c113871263ed0df6c5",
+    "validation/sensitivity/local_sensitivity.json": "1541f76ac9a81c0ece30b6e68cf7e70a609b57ab4bd020354f80983cf8646139",
+    "validation/sensitivity/run-stage1-1.log": "ccbcee257874a08e4927cd5f1b48234db4156b083b73fca4d2c99b3cbb2639d8",
+    "validation/sensitivity/sensitivity-report.md": "7e4d0da18409c3d0d60495c32e9e937c4c317421d97ba737d026f2e7d61159c4",
+    "validation/sensitivity/uncertainty_grid.csv": "b6397da26e41489f694fb04a63ab192817313e2e7f1ea2cce9dda47cc8ba0b2e",
+    "validation/sensitivity/uncertainty_grid.json": "e7b35a11337b9852a15c991503694283e1bfe4d5d79f37797e7cecd85dbb6079",
+    "validation/stage1-1/scientific-comparison-matrix.json": "f9912bf2de02939ad5b0ae222257a9e223df141ce126f1d4ee704ed3529288d9",
+    "validation/stage1-1/scientific-comparison-matrix.md": "d959d704035ae48a72c35bc062fe9109b4673d2f1d2cf53d697db29ea4cf80ea",
+    "validation/stage1-2/scientific-comparison-matrix.json": "81692d183c346c79e062d94bf5a7c1cd4b0938ebff3c3c6fbc5fbf20276efc94",
+    "validation/stage1-2/scientific-comparison-matrix.md": "25717518b5e0546b7d3f7ca1808d41f7dcab4dea4739d1111276c118bde2731a",
+    "validation/stage1-3/baseline-reproduction.json": "d0a5ef641b9c33a5dafecab5504fcdcf2ac54dcb738a4b5da666ff6457f684e1",
+    "validation/stage1-3/scientific-comparison-matrix.json": "e4954166257e6340a17521fdbf70484a4c3dd7a0bfee19583e4dcd46393d1c39",
+    "validation/stage1-3/scientific-comparison-matrix.md": "064aba9132ad0aa598c8e9d77234532a291d590f8cb83d078068601150343ac0",
+    "validation/stage1-4/global-sensitivity-pilot-n16.json": "e2450be30289a37e9a74ad7350569ffcd2fc2623419e667a6c69d2fe5d470d5a",
+    "validation/stage1-4/global-sensitivity.json": "00666ab5210e849275325107f376d140f70bd0e2e5dea4e3d6e0669e247f8c82",
+    "validation/stage1-4/run-pilot-n16.log": "148eac6cee71ed71b6b16aa850e4e3b46a277d6160352e3e95120ad34fb4d9ce",
+    "validation/stage1-4/run.log": "b649a42271d3ee119eed99b005c10abaa81c94b61081a251be9d9b75c6863ab2",
+    "validation/stage1-4/scientific-comparison-matrix-pilot-n16.md": "148eac6cee71ed71b6b16aa850e4e3b46a277d6160352e3e95120ad34fb4d9ce",
+    "validation/stage1-4/scientific-comparison-matrix.md": "b649a42271d3ee119eed99b005c10abaa81c94b61081a251be9d9b75c6863ab2",
+    "validation/stage1-4/venous-structural-comparison-passive-tilt-60.json": "d7b843448a81772fcb489ff22a210561c951f56fe7f2054f74cde6e6903f1bbd",
+    "validation/stage1-4/venous-structural-comparison-passive-tilt-70.json": "f7e820d32b66b8e634f0dc0904c1f09c3a56360a7f15d99615e5edf556e1de83",
+    "validation/traceability/audit/traceability_report.json": "8e37f4fc35fc85a65c640afed31893f9e801d2acea23655b0ed9b39cfadce852",
+    "validation/traceability/audit/traceability_report.md": "45480937b5ca55d3568e112c99d536c117cb79957e92ec5142e0205f92e3840e",
+    "validation/validation_registry.yaml": "41e05179178b96a62392526f1b10e2cfc1f6d6631e4b8baff6bb735e6c42a8ba"
+  },
+  "reproducibility_interpretation": "This executed manifest binds the Stage 1.4 structural comparisons, non-converged global analyses, current reports, preserved Stage 1.3 demonstrations and reproduction, registries, and documentation to the target baseline plus the delivered working-tree patch, pinned OCPE commit, solver settings, and dependency environment. Artifact hashes support exact record verification; they do not establish physiological or clinical validity. All seven executable layers pass without scientific expected failures, but no venous law is selected, N=16 and N=64 remain NOT_CONVERGED, new mechanisms remain M2, and overall scientific readiness remains PARTIAL. Historical Stage 1.3 and earlier records and hashes are retained. The manifest itself is not self-hashed.",
+  "seed_interpretation": "Seed 0 is retained for legacy deterministic demonstrations. Stage 1.4 uses fixed seeds 1401 (Morris), 1402 (Sobol and bootstrap), and 1403 (LHS/PRCC). All are numerical scenario designs, not synthetic patients, stochastic cohorts, posteriors, or population variability estimates.",
+  "limitations": [
+    "Runtime phenotype/protocol and OCPE domain-package data are included in the wheel with installed-data discovery. Source checkout or OCPE_DM_ROOT remains necessary for literature/validation registries, scientific reports, tests, and strict audit commands.",
+    "Trailing numerical digits may vary across platforms and dependency builds; execution_date legitimately changes on later regeneration.",
+    "All eight CO/SV comparisons are within preserved bands, but only the four 60-degree rows are direct experimental-angle comparisons; the four 70-degree rows are extrapolated model-specific criteria. All retain calibration overlap and are not independent validation.",
+    "Direct 60-degree CO clears the lower band edge by only 0.081 percentage points; neuropathic POTS clears the 30 bpm criterion by only 0.093 bpm.",
+    "All POTS phenotypes and Long-COVID-autonomic pass unchanged scenario criteria; this is not diagnostic accuracy, patient fitting, or clinical validation.",
+    "Healthy 70-degree upright-end MAP is 102.253 mmHg from a 100 mmHg supine baseline; residual pressor over-defence remains.",
+    "The one-sided quadratic dependent-elastance form and 0.0001 coefficient are exploratory structural assumptions, not measured tissue properties; zero recovers Stage 1.2.",
+    "Common anatomy removes unsupported phenotype-specific height overrides but does not establish identical human anatomy. Neuropathic gains and hEDS compliance remain unmeasured scenario assumptions.",
+    "The healthy gain-ranking grid is intentionally asymmetric around the Stage 1.3 nominal to include the Stage 1.2 legacy endpoint; it is not a statistical uncertainty interval.",
+    "The ME/CFS PEM scenario crosses 0.05 approximately 5.7 hours after the day-1 bout ends, earlier than the 12-48-hour daily-activity onset window but within reported post-CPET onset within 24 hours.",
+    "Audit commits 6034d11d4737bca5d3b6d853900a69690ab90907 and 2d1283f are unavailable; exact available Stage 1.1/1.2 source revisions were reproduced instead.",
+    "One optional upstream-checkout adapter test is skipped; strict installed-engine OCPE package validation and declarative/executable consistency tests pass separately.",
+    "No dependent venous constitutive law is scientifically selected; structural spread is retained rather than resolved by calibration-era agreement.",
+    "Physiological Sobol N=16 and N=64 are both NOT_CONVERGED. N=64 meets the N/2 difference criterion but exceeds the prospective bootstrap half-width limit.",
+    "All 26 new numerical architecture defaults are assumed computational operating points, not measured human physiological constants. CO2, catecholamine, ICP, CFI, oxygen-delivery, and PEM mappings remain reduced or phenomenological.",
+    "No independent clinical validation, wearable sensor/error model, Stage 2 dataset, Stage 3 predictor, or verified remote CI matrix result is provided."
+  ],
+  "commit_binding_policy": "repository_commit and the validation-report commit identify the target-branch baseline. Final execution used that baseline plus every path in source_configuration_diff_from_tested_commit, delivered as the Stage 1.4 Git patch; no uncreated post-validation commit is claimed. Any later source or scientific-configuration change requires a new validation cycle.",
+  "last_validated_commit": "4a8e6b5d3192aa750d2c25fdde41639baffa2966 plus the Stage 1.4 working-tree patch",
+  "result_model_versions": {
+    "default_stage1_3_compatible": "0.4.0",
+    "opt_in_stage1_4": "0.5.0-stage1.4",
+    "ocpe_domain_package": "disease-models@0.4.0 (declarations unchanged)"
+  }
+}
