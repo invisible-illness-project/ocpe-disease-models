@@ -64,8 +64,17 @@ class OCPERegistryError(OCPEAdapterError):
 
 
 def default_package_dir() -> Path:
-    """Directory of the bundled ``ocpe/packages/disease-models`` package."""
-    return Path(__file__).resolve().parents[4] / "ocpe" / "packages" / PACKAGE_ID
+    """Locate the OCPE package in a source checkout or installed wheel data."""
+    source_package = Path(__file__).resolve().parents[4] / "ocpe" / "packages" / PACKAGE_ID
+    if (source_package / "package.yaml").is_file():
+        return source_package
+    return (
+        Path(__file__).resolve().parents[2]
+        / "data"
+        / "ocpe"
+        / "packages"
+        / PACKAGE_ID
+    )
 
 
 class DiseaseModelsOCPEAdapter:

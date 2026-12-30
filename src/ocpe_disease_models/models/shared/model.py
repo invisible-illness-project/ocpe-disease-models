@@ -26,6 +26,7 @@ import scipy
 from scipy.integrate import solve_ivp
 
 from ... import OCPE_COMMIT
+from .architecture import Stage14Architecture
 
 STATE_NAMES = (
     "arterial_volume",
@@ -61,6 +62,60 @@ _VOLUME_STATE_COUNT = 5
 HYDROSTATIC_MMHG_PER_CM = 0.7356
 
 _BAROREFLEX_WEIGHT_TOLERANCE = 1e-6
+
+
+def dependent_venous_pressure(
+    volume_ml: float,
+    supine_volume_ml: float,
+    compliance_ml_per_mmHg: float,
+    architecture: Stage14Architecture,
+    quadratic_stiffening_mmHg_per_ml2: float,
+) -> float:
+    """Evaluate a dependent-bed pressure-volume candidate in mmHg.
+
+    All one-sided forms reduce to ``V/C`` at and below the supine stressed
+    volume. Exponential and arctan forms are value- and slope-continuous there;
+    piecewise has a deliberate elastance jump, and quadratic has zero nonlinear
+    slope contribution there. No form changes
+    blood-volume conservation.
+    """
+    if volume_ml <= supine_volume_ml or architecture.venous_constitutive_law == "linear":
+        return volume_ml / compliance_ml_per_mmHg
+    excess = volume_ml - supine_volume_ml
+    supine_pressure = supine_volume_ml / compliance_ml_per_mmHg
+    law = architecture.venous_constitutive_law
+    if law == "quadratic":
+        return (
+            volume_ml / compliance_ml_per_mmHg
+            + quadratic_stiffening_mmHg_per_ml2 * excess**2
+        )
+    if law == "piecewise":
+        return (
+            supine_pressure
+            + architecture.venous_piecewise_elastance_ratio
+            * excess
+            / compliance_ml_per_mmHg
+        )
+    if law == "exponential":
+        scale = architecture.venous_exponential_volume_scale_ml
+        scaled_excess = excess / scale
+        if scaled_excess > 700.0:
+            raise FloatingPointError(
+                "Dependent venous volume exceeded the exponential constitutive numerical domain"
+            )
+        return supine_pressure + scale / compliance_ml_per_mmHg * math.expm1(
+            scaled_excess
+        )
+    if law == "arctan":
+        maximum_excess = architecture.venous_max_excess_volume_ml
+        if excess >= maximum_excess:
+            raise FloatingPointError(
+                "Dependent venous volume reached the arctan constitutive domain boundary"
+            )
+        return supine_pressure + (
+            2.0 * maximum_excess / (math.pi * compliance_ml_per_mmHg)
+        ) * math.tan(math.pi * excess / (2.0 * maximum_excess))
+    raise ValueError(f"Unsupported venous constitutive law: {law}")
 
 
 @dataclass(frozen=True)
@@ -240,6 +295,23 @@ class ProtocolSegment:
 
 
 @dataclass(frozen=True)
+class RespiratoryProtocolSegment(ProtocolSegment):
+    """Opt-in segment with declared alveolar-ventilation scaling.
+
+    This separate schema avoids changing legacy protocol hashes. A value of
+    one selects rest ventilation; other values are prescribed experimental
+    inputs, not inferred patient ventilation.
+    """
+
+    ventilation_scale: float = 1.0
+
+    def validate(self) -> None:
+        super().validate()
+        if not math.isfinite(self.ventilation_scale) or self.ventilation_scale <= 0:
+            raise ValueError("ventilation_scale must be positive and finite")
+
+
+@dataclass(frozen=True)
 class _ResolvedInputs:
     """Protocol inputs resolved at one time point."""
 
@@ -250,6 +322,7 @@ class _ResolvedInputs:
     exertion: float
     rhythmic_muscle_activity: float
     sustained_muscle_contraction: float
+    ventilation_scale: float
 
 
 @dataclass
@@ -263,6 +336,7 @@ class SimulationResult:
     phenotype_id: str
     protocol: Sequence[ProtocolSegment]
     metadata: dict[str, Any]
+    state_names: tuple[str, ...] = STATE_NAMES
 
     def metric(self, name: str, start: float, end: float, statistic: str = "mean") -> float:
         if name not in self.outputs:
@@ -324,7 +398,7 @@ class SimulationResult:
         payload = {
             "metadata": self.metadata,
             "parameters": asdict(self.parameters),
-            "state_names": STATE_NAMES,
+            "state_names": self.state_names,
             "protocol": [asdict(s) for s in self.protocol],
             "summary": self.summary(),
         }
@@ -339,10 +413,16 @@ class ComputationalPatient:
         parameters: ModelParameters | None = None,
         phenotype_id: str = "healthy-reference",
         provenance: Mapping[str, Any] | None = None,
+        architecture: Stage14Architecture | None = None,
     ) -> None:
         self.parameters = parameters or ModelParameters()
         self.phenotype_id = phenotype_id
         self.provenance = dict(provenance or {})
+        self.architecture = architecture or Stage14Architecture()
+        self.state_names = STATE_NAMES + self.architecture.state_names
+        self._extra_state_indices = {
+            name: self.state_names.index(name) for name in self.architecture.state_names
+        }
         self._validate_parameters()
 
     def _validate_parameters(self) -> None:
@@ -467,11 +547,19 @@ class ComputationalPatient:
         arterial_pressure = arterial / p.arterial_compliance
         # Supine posture and reference CO2: the hydrostatic term is zero and
         # the CO2 factor is one, so the initial index matches the steady state.
+        cerebral_outflow_pressure = p.cerebral_outflow_pressure_mmHg
+        if self.architecture.dynamic_cerebral_outflow:
+            central_venous_pressure = central / p.central_venous_compliance
+            cerebral_outflow_pressure = max(
+                self.architecture.intracranial_pressure_mmHg,
+                central_venous_pressure
+                + self.architecture.cerebral_venous_pressure_offset_mmHg,
+            )
         cerebral_perfusion_pressure = max(
-            0.0, arterial_pressure - p.cerebral_outflow_pressure_mmHg
+            0.0, arterial_pressure - cerebral_outflow_pressure
         )
         cerebral_initial = self._cerebral_pressure_target(cerebral_perfusion_pressure)
-        state = np.zeros(len(STATE_NAMES), dtype=float)
+        state = np.zeros(len(self.state_names), dtype=float)
         state[_ARTERIAL_VOLUME] = arterial
         state[_CENTRAL_VENOUS_VOLUME] = central
         state[_SPLANCHNIC_VENOUS_VOLUME] = splanchnic
@@ -481,6 +569,17 @@ class ComputationalPatient:
         state[_VASCULAR_SYMPATHETIC_STATE] = 0.5
         state[_VAGAL_STATE] = 0.5
         state[_CEREBRAL_FLOW_INDEX] = cerebral_initial
+        if self.architecture.cardiopulmonary_baroreflex:
+            state[self._extra_state_indices["cardiopulmonary_sympathetic_state"]] = 0.5
+        if self.architecture.catecholamine_pathway:
+            state[self._extra_state_indices["catecholamine_state"]] = 0.5
+        if self.architecture.dynamic_co2:
+            state[self._extra_state_indices["arterial_co2_proxy_mmHg"]] = (
+                p.end_tidal_co2_reference_mmHg
+            )
+            state[self._extra_state_indices["alveolar_ventilation_ml_s"]] = (
+                self.architecture.alveolar_ventilation_rest_ml_s
+            )
         return state
 
     @staticmethod
@@ -510,6 +609,7 @@ class ComputationalPatient:
                     exertion=segment.exertion,
                     rhythmic_muscle_activity=segment.rhythmic_muscle_activity,
                     sustained_muscle_contraction=segment.sustained_muscle_contraction,
+                    ventilation_scale=getattr(segment, "ventilation_scale", 1.0),
                 )
             previous_angle_deg = segment.resolved_tilt_angle_deg()
         raise ValueError(f"Time {t} is outside the protocol")
@@ -532,6 +632,12 @@ class ComputationalPatient:
         cardiac_sym = y[_CARDIAC_SYMPATHETIC_STATE]
         vascular_sym = y[_VASCULAR_SYMPATHETIC_STATE]
         vagal = y[_VAGAL_STATE]
+        catecholamine = (
+            y[self._extra_state_indices["catecholamine_state"]]
+            if self.architecture.catecholamine_pathway
+            else 0.5
+        )
+        catecholamine_deviation = catecholamine - 0.5
         pem = min(1.0, y[_PEM_SEVERITY])
         inputs = self._inputs(t, protocol, p.end_tidal_co2_reference_mmHg)
         sin_tilt = inputs.upright
@@ -548,29 +654,51 @@ class ComputationalPatient:
             * p.blood_volume_factor
         )
         stiffening = p.dependent_venous_stiffening_mmHg_per_mL2
-        ps = vs / p.splanchnic_venous_compliance + stiffening * max(
-            0.0, vs - splanchnic_supine_volume
-        ) ** 2
-        pl = vl / p.lower_limb_venous_compliance + stiffening * max(
-            0.0, vl - lower_limb_supine_volume
-        ) ** 2
+        ps = dependent_venous_pressure(
+            vs,
+            splanchnic_supine_volume,
+            p.splanchnic_venous_compliance,
+            self.architecture,
+            stiffening,
+        )
+        pl = dependent_venous_pressure(
+            vl,
+            lower_limb_supine_volume,
+            p.lower_limb_venous_compliance,
+            self.architecture,
+            stiffening,
+        )
         po = vo / p.other_systemic_venous_compliance
         capacity = max(0.05, p.baseline_metabolic_capacity * (1.0 - p.pem_capacity_penalty * pem))
-        splanchnic_arterial_resistance = p.splanchnic_arterial_resistance * (
-            1.0 + p.splanchnic_resistance_sympathetic_gain * (vascular_sym - 0.5)
+        catecholamine_resistance_factor = max(
+            0.2,
+            1.0 + self.architecture.catecholamine_resistance_gain * catecholamine_deviation,
+        )
+        splanchnic_arterial_resistance = (
+            p.splanchnic_arterial_resistance
+            * (1.0 + p.splanchnic_resistance_sympathetic_gain * (vascular_sym - 0.5))
+            * catecholamine_resistance_factor
         )
         lower_limb_arterial_resistance = (
             p.lower_limb_arterial_resistance
             * (1.0 + p.lower_limb_resistance_sympathetic_gain * (vascular_sym - 0.5))
             * (1.0 - p.exercise_resistance_reduction * inputs.exertion)
+            * catecholamine_resistance_factor
         )
-        other_systemic_arterial_resistance = p.other_systemic_arterial_resistance * (
-            1.0 + p.other_systemic_resistance_sympathetic_gain * (vascular_sym - 0.5)
+        other_systemic_arterial_resistance = (
+            p.other_systemic_arterial_resistance
+            * (1.0 + p.other_systemic_resistance_sympathetic_gain * (vascular_sym - 0.5))
+            * catecholamine_resistance_factor
         )
         lower_limb_venous_resistance = p.lower_limb_venous_resistance * (
             1.0 + p.sustained_contraction_resistance_gain * inputs.sustained_muscle_contraction
         )
-        contractility = max(0.2, 1.0 + p.contractility_sympathetic_gain * (cardiac_sym - 0.5))
+        contractility = max(
+            0.2,
+            1.0
+            + p.contractility_sympathetic_gain * (cardiac_sym - 0.5)
+            + self.architecture.catecholamine_contractility_gain * catecholamine_deviation,
+        )
         stroke_volume = (
             p.stroke_volume_max * contractility * vc / (vc + p.stroke_volume_half_volume)
         )
@@ -578,6 +706,7 @@ class ComputationalPatient:
             p.heart_rate_rest
             + p.heart_rate_cardiac_sympathetic_gain * (cardiac_sym - 0.5)
             + p.heart_rate_vagal_gain * (0.5 - vagal)
+            + self.architecture.catecholamine_heart_rate_gain_bpm * catecholamine_deviation
             + p.exercise_heart_rate_gain * inputs.exertion * capacity,
             30.0,
             220.0,
@@ -645,21 +774,56 @@ class ComputationalPatient:
         baroreflex_target = 1.0 / (
             1.0 + math.exp(-float(np.clip(integrated_baroreflex_input, -40.0, 40.0)))
         )
+        cardiopulmonary_target = 0.5
+        cardiopulmonary_state = 0.5
+        vascular_sympathetic_target = baroreflex_target
+        if self.architecture.cardiopulmonary_baroreflex:
+            cardiopulmonary_input = (
+                self.architecture.cardiopulmonary_pressure_setpoint_mmHg - pc
+            ) / self.architecture.cardiopulmonary_pressure_scale_mmHg
+            cardiopulmonary_target = 1.0 / (
+                1.0 + math.exp(-float(np.clip(cardiopulmonary_input, -40.0, 40.0)))
+            )
+            cardiopulmonary_state = y[
+                self._extra_state_indices["cardiopulmonary_sympathetic_state"]
+            ]
+            vascular_sympathetic_target = float(
+                np.clip(
+                    baroreflex_target
+                    + self.architecture.cardiopulmonary_vascular_gain
+                    * (cardiopulmonary_state - 0.5),
+                    0.0,
+                    1.0,
+                )
+            )
         brain_arterial_pressure = max(
             0.0, pa - self._hydrostatic_pressure(p.brain_hydrostatic_height_cm, sin_tilt)
         )
-        # Fixed effective downstream pressure approximation: explicitly NOT
-        # thoracic central venous pressure or a separately resolved ICP.
+        # Fixed effective downstream pressure is the legacy approximation. The
+        # opt-in candidate uses a Starling-resistor-like max(ICP, venous) form;
+        # its constant ICP remains an assumption, not a resolved CSF state.
         cerebral_outflow_pressure = p.cerebral_outflow_pressure_mmHg
+        if self.architecture.dynamic_cerebral_outflow:
+            cerebral_outflow_pressure = max(
+                self.architecture.intracranial_pressure_mmHg,
+                pc + self.architecture.cerebral_venous_pressure_offset_mmHg,
+            )
         cerebral_perfusion_pressure = max(
             0.0, brain_arterial_pressure - cerebral_outflow_pressure
         )
         cerebral_pressure_target = self._cerebral_pressure_target(
             cerebral_perfusion_pressure
         )
+        co2_driver = inputs.end_tidal_co2_mmHg
+        alveolar_ventilation = self.architecture.alveolar_ventilation_rest_ml_s
+        if self.architecture.dynamic_co2:
+            co2_driver = y[self._extra_state_indices["arterial_co2_proxy_mmHg"]]
+            alveolar_ventilation = y[
+                self._extra_state_indices["alveolar_ventilation_ml_s"]
+            ]
         co2_deviation = float(
             np.clip(
-                inputs.end_tidal_co2_mmHg - p.end_tidal_co2_reference_mmHg,
+                co2_driver - p.end_tidal_co2_reference_mmHg,
                 -p.cerebral_co2_extrapolation_limit_mmHg,
                 p.cerebral_co2_extrapolation_limit_mmHg,
             )
@@ -682,21 +846,50 @@ class ComputationalPatient:
             + 1.0 / lower_limb_arterial_resistance
             + 1.0 / other_systemic_arterial_resistance
         )
+        reference_central_volume = p.central_venous_volume_initial * p.blood_volume_factor
+        reference_stroke_volume = (
+            p.stroke_volume_max
+            * reference_central_volume
+            / (reference_central_volume + p.stroke_volume_half_volume)
+        )
+        reference_cardiac_output = p.heart_rate_rest / 60.0 * reference_stroke_volume
+        oxygen_delivery_index = max(
+            self.architecture.oxygen_delivery_floor,
+            cardiac_output
+            / reference_cardiac_output
+            * extraction
+            / p.oxygen_extraction_fraction,
+        )
+        metabolic_demand = 1.0 + (
+            self.architecture.metabolic_demand_exertion_gain * inputs.exertion
+        )
+        metabolic_supply_deficit = max(0.0, metabolic_demand - oxygen_delivery_index)
         return {
             "arterial_pressure": pa,
             "central_venous_pressure": pc,
             "splanchnic_venous_pressure": ps,
             "lower_limb_venous_pressure": pl,
             "other_systemic_venous_pressure": po,
+            "splanchnic_dependent_lumen_pressure": ps
+            + self._hydrostatic_pressure(p.splanchnic_hydrostatic_height_cm, sin_tilt),
+            "lower_limb_dependent_lumen_pressure": pl
+            + self._hydrostatic_pressure(p.lower_limb_hydrostatic_height_cm, sin_tilt),
             "heart_level_mean_arterial_pressure": pa,
             "aortic_baroreceptor_pressure": aortic_baroreceptor_pressure,
             "carotid_sinus_pressure": carotid_sinus_pressure,
             "brain_arterial_pressure": brain_arterial_pressure,
             "integrated_baroreflex_input": integrated_baroreflex_input,
             "baroreflex_target": baroreflex_target,
+            "vascular_sympathetic_target": vascular_sympathetic_target,
+            "cardiopulmonary_target": cardiopulmonary_target,
+            "cardiopulmonary_sympathetic_state": cardiopulmonary_state,
+            "catecholamine_state": catecholamine,
             "cerebral_outflow_pressure": cerebral_outflow_pressure,
             "cerebral_perfusion_pressure": cerebral_perfusion_pressure,
             "end_tidal_co2_mmHg": inputs.end_tidal_co2_mmHg,
+            "arterial_co2_proxy_mmHg": co2_driver,
+            "alveolar_ventilation_ml_s": alveolar_ventilation,
+            "cerebral_co2_driver_mmHg": co2_driver,
             "cerebral_co2_factor": cerebral_co2_factor,
             "cerebral_impairment_factor": cerebral_impairment_factor,
             "tilt_angle_deg": inputs.tilt_angle_deg,
@@ -726,6 +919,9 @@ class ComputationalPatient:
             "cerebral_flow_target": cerebral_target,
             "metabolic_capacity": capacity,
             "oxygen_extraction": float(extraction),
+            "oxygen_delivery_index": oxygen_delivery_index,
+            "metabolic_demand": metabolic_demand,
+            "metabolic_supply_deficit": metabolic_supply_deficit,
             "functional_capacity": capacity
             * extraction
             / p.functional_capacity_reference_extraction,
@@ -748,7 +944,7 @@ class ComputationalPatient:
             baroreflex_target - cardiac_sym
         ) / p.cardiac_sympathetic_time_constant
         d_vascular_sympathetic = (
-            baroreflex_target - vascular_sym
+            d["vascular_sympathetic_target"] - vascular_sym
         ) / p.vascular_sympathetic_time_constant
         d_vagal = (1.0 - baroreflex_target - vagal) / p.vagal_time_constant
 
@@ -759,8 +955,12 @@ class ComputationalPatient:
         d_lower_limb = d["lower_limb_arterial_flow"] - d["lower_limb_venous_return"]
         d_other = d["other_systemic_arterial_flow"] - d["other_systemic_venous_return"]
 
-        # Phenomenological PEM cascade with asymmetric onset/recovery.
+        # The legacy cascade is phenomenological. The opt-in alternative gates
+        # load by a Fick-inspired delivery/demand deficit; the delayed symptom
+        # mapping remains phenomenological and is not a molecular PEM claim.
         load_target = inputs.exertion / d["metabolic_capacity"]
+        if self.architecture.supply_demand_pem:
+            load_target = d["metabolic_supply_deficit"] / d["metabolic_capacity"]
         d_load = (load_target - load) / p.exertional_load_time_constant
         d_delayed = (load - delayed) / p.delayed_stress_time_constant
         pem_target = p.pem_response_gain * max(
@@ -776,7 +976,7 @@ class ComputationalPatient:
             else p.cerebral_recovery_time_constant
         )
         d_cerebral = (d["cerebral_flow_target"] - cerebral) / tau_cerebral
-        derivative = np.zeros(len(STATE_NAMES), dtype=float)
+        derivative = np.zeros(len(self.state_names), dtype=float)
         derivative[_ARTERIAL_VOLUME] = d_arterial
         derivative[_CENTRAL_VENOUS_VOLUME] = d_central
         derivative[_SPLANCHNIC_VENOUS_VOLUME] = d_splanchnic
@@ -789,6 +989,50 @@ class ComputationalPatient:
         derivative[_DELAYED_STRESS] = d_delayed
         derivative[_PEM_SEVERITY] = d_pem
         derivative[_CEREBRAL_FLOW_INDEX] = d_cerebral
+        if self.architecture.cardiopulmonary_baroreflex:
+            index = self._extra_state_indices["cardiopulmonary_sympathetic_state"]
+            derivative[index] = (
+                d["cardiopulmonary_target"] - y[index]
+            ) / self.architecture.cardiopulmonary_time_constant_s
+        if self.architecture.catecholamine_pathway:
+            index = self._extra_state_indices["catecholamine_state"]
+            catecholamine_target = float(
+                np.clip(
+                    0.5
+                    + self.architecture.catecholamine_exertion_gain * inputs.exertion
+                    + self.architecture.catecholamine_postural_gain * inputs.upright,
+                    0.0,
+                    1.0,
+                )
+            )
+            derivative[index] = (
+                catecholamine_target - y[index]
+            ) / self.architecture.catecholamine_time_constant_s
+        if self.architecture.dynamic_co2:
+            co2_index = self._extra_state_indices["arterial_co2_proxy_mmHg"]
+            ventilation_index = self._extra_state_indices["alveolar_ventilation_ml_s"]
+            co2 = y[co2_index]
+            ventilation_target = (
+                self.architecture.alveolar_ventilation_rest_ml_s
+                * inputs.ventilation_scale
+                * (1.0 + self.architecture.ventilation_exertion_gain * inputs.exertion)
+                + self.architecture.ventilation_chemoreflex_gain_ml_s_per_mmHg
+                * max(0.0, co2 - self.architecture.ventilation_setpoint_mmHg)
+            )
+            co2_production = self.architecture.co2_production_rest_ml_s * (
+                1.0 + self.architecture.co2_production_exertion_gain * inputs.exertion
+            )
+            co2_elimination = (
+                y[ventilation_index]
+                * co2
+                / self.architecture.respiratory_gas_pressure_mmHg
+            )
+            derivative[co2_index] = (
+                co2_production - co2_elimination
+            ) / self.architecture.co2_capacitance_ml_per_mmHg
+            derivative[ventilation_index] = (
+                ventilation_target - y[ventilation_index]
+            ) / self.architecture.ventilation_time_constant_s
         return derivative
 
     def _cerebral_flow_index_upper_bound(self) -> float:
@@ -813,6 +1057,17 @@ class ComputationalPatient:
             raise ValueError("At least one protocol segment is required")
         for segment in protocol:
             segment.validate()
+        if self.architecture.dynamic_co2 and any(
+            segment.end_tidal_co2_mmHg is not None for segment in protocol
+        ):
+            raise ValueError(
+                "Declared end-tidal CO2 and dynamic_co2 are alternative drivers; "
+                "use RespiratoryProtocolSegment.ventilation_scale instead"
+            )
+        if not self.architecture.dynamic_co2 and any(
+            getattr(segment, "ventilation_scale", 1.0) != 1.0 for segment in protocol
+        ):
+            raise ValueError("ventilation_scale requires the dynamic_co2 architecture")
         if any(b.start != a.end for a, b in zip(protocol, protocol[1:], strict=False)):
             raise ValueError("Protocol segments must be ordered, contiguous, and non-overlapping")
         if protocol[0].start != 0:
@@ -849,6 +1104,16 @@ class ComputationalPatient:
         autonomic = solution.y[_CARDIAC_SYMPATHETIC_STATE : _VAGAL_STATE + 1]
         if np.min(autonomic) < -1e-8 or np.max(autonomic) > 1.0 + 1e-8:
             raise RuntimeError("Simulation produced an autonomic state outside [0, 1]")
+        for name in ("cardiopulmonary_sympathetic_state", "catecholamine_state"):
+            if name in self._extra_state_indices:
+                values = solution.y[self._extra_state_indices[name]]
+                if np.min(values) < -1e-8 or np.max(values) > 1.0 + 1e-8:
+                    raise RuntimeError(f"Simulation produced {name} outside [0, 1]")
+        for name in ("arterial_co2_proxy_mmHg", "alveolar_ventilation_ml_s"):
+            if name in self._extra_state_indices:
+                values = solution.y[self._extra_state_indices[name]]
+                if np.min(values) <= 0:
+                    raise RuntimeError(f"Simulation produced non-positive {name}")
         cerebral_upper_bound = self._cerebral_flow_index_upper_bound()
         cerebral = solution.y[_CEREBRAL_FLOW_INDEX]
         if np.min(cerebral) < -1e-8 or np.max(cerebral) > cerebral_upper_bound + 1e-8:
@@ -902,6 +1167,39 @@ class ComputationalPatient:
             "cerebral_pressure_target",
             "cerebral_flow_target",
         ]
+        if not self.architecture.is_legacy:
+            output_names.extend(
+                (
+                    "splanchnic_dependent_lumen_pressure",
+                    "lower_limb_dependent_lumen_pressure",
+                )
+            )
+        if self.architecture.cardiopulmonary_baroreflex:
+            output_names.extend(
+                (
+                    "vascular_sympathetic_target",
+                    "cardiopulmonary_target",
+                    "cardiopulmonary_sympathetic_state",
+                )
+            )
+        if self.architecture.catecholamine_pathway:
+            output_names.append("catecholamine_state")
+        if self.architecture.dynamic_co2:
+            output_names.extend(
+                (
+                    "arterial_co2_proxy_mmHg",
+                    "alveolar_ventilation_ml_s",
+                    "cerebral_co2_driver_mmHg",
+                )
+            )
+        if self.architecture.supply_demand_pem:
+            output_names.extend(
+                (
+                    "oxygen_delivery_index",
+                    "metabolic_demand",
+                    "metabolic_supply_deficit",
+                )
+            )
         outputs = {name: np.array([d[name] for d in derived]) for name in output_names}
         outputs["cerebral_flow_index"] = solution.y[_CEREBRAL_FLOW_INDEX].copy()
         outputs["pem_severity"] = solution.y[_PEM_SEVERITY].copy()
@@ -919,15 +1217,18 @@ class ComputationalPatient:
         outputs["lower_limb_venous_volume"] = solution.y[_LOWER_LIMB_VENOUS_VOLUME].copy()
         outputs["other_systemic_venous_volume"] = solution.y[_OTHER_SYSTEMIC_VENOUS_VOLUME].copy()
         protocol_payload = [asdict(s) for s in protocol]
+        configuration: dict[str, Any] = {
+            "parameters": asdict(self.parameters),
+            "protocol": protocol_payload,
+        }
+        if not self.architecture.is_legacy:
+            configuration["stage1_4_architecture"] = asdict(self.architecture)
         config_hash = hashlib.sha256(
-            json.dumps(
-                {"parameters": asdict(self.parameters), "protocol": protocol_payload},
-                sort_keys=True,
-            ).encode()
+            json.dumps(configuration, sort_keys=True).encode()
         ).hexdigest()
         metadata = {
             "model": "ocpe:disease-models/shared-physiology",
-            "model_version": "0.4.0",
+            "model_version": "0.4.0" if self.architecture.is_legacy else "0.5.0-stage1.4",
             "phenotype_id": self.phenotype_id,
             "provenance": self.provenance,
             "configuration_sha256": config_hash,
@@ -946,6 +1247,12 @@ class ComputationalPatient:
             },
             "scientific_status": "research demonstration; not clinically validated",
         }
+        if not self.architecture.is_legacy:
+            metadata["stage1_4_architecture"] = asdict(self.architecture)
+            metadata["scientific_status"] = (
+                "exploratory structural hypothesis; not independently validated; "
+                "not clinically validated"
+            )
         return SimulationResult(
             time=solution.t,
             states=solution.y,
@@ -954,4 +1261,5 @@ class ComputationalPatient:
             phenotype_id=self.phenotype_id,
             protocol=protocol,
             metadata=metadata,
+            state_names=self.state_names,
         )

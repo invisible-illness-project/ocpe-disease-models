@@ -6,7 +6,8 @@ Literature-grounded, executable research models of POTS, hEDS-associated orthost
 
 ## What is implemented
 
-- A beat-averaged, volume-conserving cardiovascular and autonomic model (Stage 1.3, model 0.4.0, twelve states) with five conserved stressed-volume compartments, differentiated vagal/cardiac-sympathetic/vascular-sympathetic effector states, explicit rhythmic and sustained muscle inputs, preload-dependent stroke volume, separate aortic/carotid/brain pressures, explicit tilt-angle and declared ETCO2 inputs, and normalized cerebral-flow index. Stage 1.3 redistributes peripheral compliances, adds one-sided dependent-venous quadratic elastance, and replaces unsupported phenotype-specific hydrostatic heights with common effective anatomy. The new constitutive form is an exploratory assumption, not a measured tissue property.
+- A beat-averaged, volume-conserving cardiovascular and autonomic model. The default remains Stage 1.3 (model 0.4.0, twelve states) with five conserved stressed-volume compartments, differentiated vagal/cardiac-sympathetic/vascular-sympathetic effector states, explicit rhythmic and sustained muscle inputs, preload-dependent stroke volume, separate aortic/carotid/brain pressures, explicit tilt-angle and declared ETCO2 inputs, and normalized cerebral-flow index. Stage 1.3 redistributes peripheral compliances, adds one-sided dependent-venous quadratic elastance, and replaces unsupported phenotype-specific hydrostatic heights with common effective anatomy. The new constitutive form is an exploratory assumption, not a measured tissue property.
+- Stage 1.4 (package 0.5.0) adds opt-in competing venous constitutive laws and exploratory cardiopulmonary, catecholamine, dynamic cerebral-outflow, CO₂/ventilation, and oxygen supply–demand PEM structures. Enabling all dynamic options yields sixteen states; no new pathway is enabled by default or promoted as validated disease physiology. All five venous laws remain scientifically unselected, and physiological Sobol analyses at N=16 and N=64 remain NOT_CONVERGED.
 - POTS neuropathic, hyperadrenergic, hypovolemic, and explicitly mixed configurations.
 - An exploratory hEDS lower-limb venous-compliance scenario (migrated from the original aggregated peripheral-compliance scenario); it does not generalize to other EDS subtypes or treat arterial elasticity as venous compliance.
 - A phenomenological ME/CFS exertion → delayed stress → PEM → reduced subsequent capacity cascade with asymmetric recovery.
@@ -23,7 +24,7 @@ Python 3.11 or later is required. Installation fetches OCPE at exact commit `3f0
 python -m pip install -e '.[dev]'
 ```
 
-For an offline source setup, install the pinned upstream `implementations/python` package first, then install this repository without replacing that pin. Configuration discovery expects a source checkout or `OCPE_DM_ROOT` pointing to one. The OCPE adapter resolves its package relative to the source tree and does not use `OCPE_DM_ROOT`; wheel-only callers must pass `package_dir` explicitly. See `docs/reproducibility.md`.
+For an offline source setup, install the pinned upstream `implementations/python` package first, then install this repository without replacing that pin. Source checkouts are discovered directly; installed wheels also include phenotype, protocol/simulation, and OCPE domain-package data. `OCPE_DM_ROOT` or an explicit adapter `package_dir` remains available for external/custom data roots. Literature and validation registries remain repository-level audit data. See `docs/reproducibility.md`.
 
 ## Run the demonstrations
 
@@ -51,12 +52,13 @@ python scripts/audit_traceability.py --root . --strict --deterministic \
 ocpe validate ocpe/packages/disease-models --strict
 python scripts/run_sensitivity.py
 python scripts/run_stage1_3_validation.py
+python scripts/run_stage1_4_validation.py
 python scripts/run_validation.py --no-analysis
 ```
 
 The Stage 1.1 matrix writer is a historical reproduction command, not part of the current default validation sequence; it must not overwrite Stage 1.2 or Stage 1.3 evidence.
 
-The seven layers—software, mathematical, physiological, disease phenotype, empirical, sensitivity/uncertainty, and scientific traceability—are reported separately. Empty test selections, missing references, failed scenarios, and strict-audit warnings are not converted into passes. See `docs/validation/validation-runbook.md`, `validation/reports/validation-report.md`, and `validation/stage1-3/scientific-comparison-matrix.md` for executed snapshots. Stage 1.3 distinguishes direct 60° experimental-angle comparisons from extrapolated 70° model-specific criteria; within-band results remain calibrated scenario agreements.
+The seven layers—software, mathematical, physiological, disease phenotype, empirical, sensitivity/uncertainty, and scientific traceability—are reported separately. Empty test selections, missing references, failed scenarios, and strict-audit warnings are not converted into passes. See `docs/validation/validation-runbook.md`, `validation/reports/validation-report.md`, and the Stage 1.3/1.4 scientific comparison matrices for executed snapshots. Stage 1.3 distinguishes direct 60° experimental-angle comparisons from extrapolated 70° model-specific criteria; within-band results remain calibrated scenario agreements. Stage 1.4's all-pass mathematical constitutive gates do not select a law, and its N=16/N=64 Sobol runs remain NOT_CONVERGED.
 
 ## Scientific map
 
@@ -88,11 +90,13 @@ The Stage 1 design and review record lives under `docs/stage1/`:
 
 The Stage 1.1 architecture, scientific decisions, validation matrix, and readiness assessment are preserved under `docs/stage1-1/`; its generated time-resolved scientific comparison remains under `validation/stage1-1/`.
 
-The current Stage 1.3 baseline reproduction, parameter inventory, corrected causal graph, sensitivity/identifiability analysis, traceability matrix, implementation evidence, decision log, and readiness assessment are under `docs/stage1-3/` and `validation/stage1-3/`. All four POTS configurations and Long-COVID-autonomic pass their unchanged sustained-HR scenario criteria. Narrow margins, calibration overlap, residual MAP over-defense, and the unvalidated elastance law remain disclosed. Stage 1.2 records remain preserved under their original paths.
+The Stage 1.3 baseline reproduction, parameter inventory, corrected causal graph, sensitivity/identifiability analysis, traceability matrix, implementation evidence, decision log, and readiness assessment are preserved under `docs/stage1-3/` and `validation/stage1-3/`. All four POTS configurations and Long-COVID-autonomic pass their unchanged sustained-HR scenario criteria. Narrow margins, calibration overlap, residual MAP over-defense, and the unvalidated elastance law remain disclosed. Stage 1.2 records remain preserved under their original paths.
+
+The current Stage 1.4 architecture assessment, literature registry narrative, mathematical specification, structural comparison, identifiability/uncertainty analysis, implementation report, readiness assessment, and appended scientific decision log are under `docs/stage1-4/`. Generated constitutive and global-sensitivity evidence is under `validation/stage1-4/`. Overall scientific readiness remains PARTIAL and all new mechanisms remain M2.
 
 ## Scope
 
-Stage 2 synthetic wearable dataset generation, large simulated cohorts, Stage 3 flare prediction, TSFM training, patient-facing software, and clinical recommendations are excluded. The deterministic sensitivity grids are not synthetic patients and have no assigned probabilities.
+Stage 2 synthetic wearable dataset generation, large simulated cohorts, Stage 3 flare prediction, TSFM training, patient-facing software, and clinical recommendations are excluded. Deterministic grids and fixed-seed global-sensitivity designs are not synthetic patients and have no population probabilities.
 
 ## License and citation
 

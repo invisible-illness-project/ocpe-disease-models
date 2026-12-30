@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "model_version": "0.4.0",
-  "repository_commit": "557cd6b88b52a065de7db72eea385d2409bcb9a8",
+  "model_version": "0.5.0",
+  "repository_commit": "4a8e6b5d3192aa750d2c25fdde41639baffa2966",
   "ocpe_commit": "3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d",
   "python_version": "3.12.12",
   "clinical_status": "Research software and scenario validation only; no clinical validity or diagnostic accuracy is established.",
@@ -24,7 +24,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "131 passed, 1 skipped, 223 deselected in 182.16s (0:03:02)",
+      "pytest_summary": "132 passed, 1 skipped, 251 deselected in 195.24s (0:03:15)",
       "log": "validation/reports/software.log"
     },
     {
@@ -43,7 +43,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "45 passed, 310 deselected in 11.71s",
+      "pytest_summary": "66 passed, 318 deselected in 12.58s",
       "log": "validation/reports/mathematical.log"
     },
     {
@@ -62,7 +62,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "83 passed, 272 deselected in 10.89s",
+      "pytest_summary": "104 passed, 280 deselected in 14.22s",
       "log": "validation/reports/physiological.log"
     },
     {
@@ -81,7 +81,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "35 passed, 320 deselected in 172.07s (0:02:52)",
+      "pytest_summary": "35 passed, 349 deselected in 184.86s (0:03:04)",
       "log": "validation/reports/disease_phenotype.log"
     },
     {
@@ -100,7 +100,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "10 passed, 345 deselected in 96.19s (0:01:36)",
+      "pytest_summary": "10 passed, 374 deselected in 107.59s (0:01:47)",
       "log": "validation/reports/empirical.log"
     },
     {
@@ -119,7 +119,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "15 passed, 340 deselected in 132.07s (0:02:12)",
+      "pytest_summary": "22 passed, 362 deselected in 145.61s (0:02:25)",
       "log": "validation/reports/sensitivity_uncertainty.log"
     },
     {
@@ -138,7 +138,7 @@
       "status": "PASS",
       "contains_strict_expected_failures": false,
       "status_reason": null,
-      "pytest_summary": "40 passed, 315 deselected in 3.77s",
+      "pytest_summary": "40 passed, 344 deselected in 5.01s",
       "log": "validation/reports/scientific_traceability.log",
       "audit": {
         "errors": 0,

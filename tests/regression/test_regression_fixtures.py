@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 TESTS_DIR = Path(__file__).resolve().parents[1]
@@ -21,6 +22,10 @@ for _p in (str(TESTS_DIR), str(SRC)):
         sys.path.insert(0, _p)
 
 from conftest import stressed_volume_drift  # noqa: E402
+
+from ocpe_disease_models.config import load_protocol  # noqa: E402
+from ocpe_disease_models.models.shared.architecture import Stage14Architecture  # noqa: E402
+from ocpe_disease_models.models.shared.model import ComputationalPatient  # noqa: E402
 
 pytestmark = pytest.mark.regression
 
@@ -68,6 +73,39 @@ def test_fixture_covers_all_declared_runs(fixture):
         assert "mean_arterial_pressure_final_mmHg" in metrics
         assert "pem_peak" in metrics
         assert "functional_capacity_final" in metrics
+
+
+def test_default_and_explicit_legacy_architecture_match_numerical_baseline(fixture):
+    """Stage 1.4's default constructor and explicit legacy object are identical."""
+    protocol, _ = load_protocol("head-up-tilt")
+    solver = {"sample_interval": 2.0, "max_step": 2.0, "rtol": 1e-7, "atol": 1e-8}
+    default = ComputationalPatient(phenotype_id="healthy-reference").simulate(
+        protocol, **solver
+    )
+    explicit = ComputationalPatient(
+        architecture=Stage14Architecture(), phenotype_id="healthy-reference"
+    ).simulate(protocol, **solver)
+
+    assert Stage14Architecture().is_legacy
+    assert default.state_names == explicit.state_names
+    assert default.metadata == explicit.metadata
+    np.testing.assert_array_equal(default.time, explicit.time)
+    np.testing.assert_array_equal(default.states, explicit.states)
+    assert default.outputs.keys() == explicit.outputs.keys()
+    for name in default.outputs:
+        np.testing.assert_array_equal(default.outputs[name], explicit.outputs[name])
+
+    expected = fixture["runs"]["healthy-reference__head-up-tilt"]
+    for result in (default, explicit):
+        summary = result.summary()
+        for metric in (
+            "heart_rate_final_bpm",
+            "mean_arterial_pressure_final_mmHg",
+            "orthostatic_heart_rate_sustained_rise_bpm",
+        ):
+            assert summary[metric] == pytest.approx(
+                expected[metric], abs=_tolerance(fixture, metric)
+            )
 
 
 @pytest.mark.parametrize(

@@ -165,3 +165,71 @@ simulations:
     validation: [VAL-MATH-CONSERVATION, VAL-PHYS-GRADED-TILT, VAL-SENSITIVITY, VAL-REGRESSION]
     outputs: [validation/stage1-3/baseline-reproduction.json, validation/stage1-3/scientific-comparison-matrix.json, validation/stage1-3/scientific-comparison-matrix.md]
     scientific_status: Exhaustive numerical comparison of 957 historical numeric fields plus ten fresh isolated/combined mechanism experiments. Deterministic model scenarios only; neither reproduction nor within-band calibrated comparisons establish independent experimental or clinical validation.
+  - id: SIM-STAGE14-VENOUS
+    name: Stage 1.4 matched-supine dependent venous structural comparison
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/passive-tilt-60.yaml + simulations/orthostatic/passive-tilt-70.yaml
+      + scripts/run_stage1_4_validation.py
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.5.0-stage1.4
+    mechanisms:
+    - MEC-VASC-CONSTITUTIVE
+    - MEC-CV-VOLUME
+    - MEC-VASC-POOLING
+    validation:
+    - VAL-STAGE14-STRUCTURES
+    outputs:
+    - validation/stage1-4/venous-structural-comparison-passive-tilt-60.json
+    - validation/stage1-4/venous-structural-comparison-passive-tilt-70.json
+    - validation/stage1-4/scientific-comparison-matrix.md
+    - validation/stage1-4/run.log
+    scientific_status: Five laws passed initial-equilibrium, finite-output, and conservation gates at both angles.
+      Outputs differ markedly; selected_law is null because independent dependent pressure-volume observations and
+      a prospective calibration/evaluation split are unavailable. Calibration-era HR/CO/SV bands were not used for
+      selection.
+  - id: SIM-STAGE14-GLOBAL-PILOT-N16
+    name: Stage 1.4 global sensitivity pilot N=16
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/head-up-tilt.yaml + scripts/run_stage1_4_validation.py
+      --base-size 16
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0 preserved-default result metadata; Stage 1.4 analysis package 0.5.0
+    mechanisms:
+    - MEC-AUT-BAROREFLEX
+    - MEC-VASC-POOLING
+    - MEC-VASC-CONSTITUTIVE
+    validation:
+    - VAL-GLOBAL-SENSITIVITY
+    outputs:
+    - validation/stage1-4/global-sensitivity-pilot-n16.json
+    - validation/stage1-4/scientific-comparison-matrix-pilot-n16.md
+    - validation/stage1-4/run-pilot-n16.log
+    scientific_status: 'Preserved underdetermined pilot: maximum total-order N/2 versus N difference 0.25464 and bootstrap
+      half-width 0.414781; NOT_CONVERGED. Declared uniform scenario weights, not patients or population probabilities.'
+  - id: SIM-STAGE14-GLOBAL-N64
+    name: Stage 1.4 global sensitivity and identifiability N=64
+    config: phenotypes/healthy/healthy-reference.yaml + simulations/orthostatic/head-up-tilt.yaml + scripts/run_stage1_4_validation.py
+      --base-size 64
+    model:
+      id: ocpe:disease-models/shared-physiology
+      implementation: src/ocpe_disease_models/models/shared/model.py; src/ocpe_disease_models/models/shared/architecture.py
+      ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
+    model_version: 0.4.0 preserved-default result metadata; Stage 1.4 analysis package 0.5.0
+    mechanisms:
+    - MEC-AUT-BAROREFLEX
+    - MEC-VASC-POOLING
+    - MEC-VASC-CONSTITUTIVE
+    validation:
+    - VAL-GLOBAL-SENSITIVITY
+    outputs:
+    - validation/stage1-4/global-sensitivity.json
+    - validation/stage1-4/scientific-comparison-matrix.md
+    - validation/stage1-4/run.log
+    scientific_status: 'Maximum total-order N/2 versus N difference 0.0425165 meets 0.10, but maximum bootstrap half-width
+      0.213633 exceeds 0.15: NOT_CONVERGED. Three aggregated outputs leave two numerical zero sloppiness eigenvalues
+      for five parameters. Deterministic scenario envelopes, not synthetic patients, posterior uncertainty, or independent
+      validation.'

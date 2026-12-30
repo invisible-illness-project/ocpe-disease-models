@@ -16,7 +16,7 @@ python -c 'from ocpe_disease_models import OCPE_COMMIT; print(OCPE_COMMIT)'
 git rev-parse HEAD
 ```
 
-If configuration discovery fails in a non-source execution context, set `OCPE_DM_ROOT` to the disease repository root. If OCPE domain-package discovery fails, pass `package_dir` explicitly to the adapter. Do not silence these errors.
+If configuration discovery fails in a non-source execution context, set `OCPE_DM_ROOT` to the disease repository root. If OCPE domain-package discovery fails, pass `package_dir` explicitly to the adapter. The 0.5.0 wheel includes default runtime phenotype, simulation/protocol, and OCPE domain-package data; registry audits still require the source tree. Do not silence discovery errors.
 
 ## 2. Pull-request checks
 
@@ -46,7 +46,7 @@ pytest -q -m phenotype
 pytest -q -m empirical
 ```
 
-Every command must collect tests. Pytest exit code 5 (`no tests ran`) is a validation failure. Investigate failed numerical tolerances or scenario criteria; do not weaken a criterion after seeing an inconvenient result without a documented scientific review. Stage 1.1's five POTS/Long-COVID-autonomic strict expected failures are preserved only in its historical commit and reports. Stage 1.2 removed them after direct passes; current Stage 1.3 behavior is guarded by `tests/physiological/test_stage1_3_orthostatic_fidelity.py`. All eight preserved CO/SV comparisons are within band: four 60° rows are direct experimental-angle comparisons, while four 70° rows are extrapolated model-specific criteria. Neither category is independent clinical validation.
+Every command must collect tests. Pytest exit code 5 (`no tests ran`) is a validation failure. Investigate failed numerical tolerances or scenario criteria; do not weaken a criterion after seeing an inconvenient result without a documented scientific review. Stage 1.1's five POTS/Long-COVID-autonomic strict expected failures are preserved only in its historical commit and reports. Stage 1.2 removed them after direct passes; the preserved default Stage 1.3 behavior within the current Stage 1.4 package is guarded by `tests/physiological/test_stage1_3_orthostatic_fidelity.py`. All eight preserved CO/SV comparisons are within band: four 60° rows are direct experimental-angle comparisons, while four 70° rows are extrapolated model-specific criteria. Neither category is independent clinical validation.
 
 ## 4. Demonstrations and observation exchange
 
@@ -67,7 +67,15 @@ python scripts/run_sensitivity.py
 pytest -q -m sensitivity_uncertainty
 ```
 
-Review `validation/sensitivity/sensitivity-report.md` and full JSON/CSV rows. Stage 1.3 exports 96 local scenarios, 27 deterministic grid scenarios, and three chronotropic-split scenarios, including every changed healthy parameter, dependent elastance, and paired baroreflex-weight perturbations. CO2-reactivity/clipping and CO2-reactivity × cerebral-outflow coverage remain included. No current hEDS grid case ends below 70 mmHg MAP; historical failures remain separate. The separate healthy tilt-ranking check deliberately spans gain 0.35 through the Stage 1.2 nominal 0.8 and is asymmetric around the Stage 1.3 nominal 0.45; it is not a centered statistical interval. Do not delete failed combinations or describe a grid as a patient distribution. There is no stochastic sampling; seed metadata does not substitute for probabilistic analysis.
+Review `validation/sensitivity/sensitivity-report.md` and full JSON/CSV rows. Stage 1.3 exports 96 local scenarios, 27 deterministic grid scenarios, and three chronotropic-split scenarios, including every changed healthy parameter, dependent elastance, and paired baroreflex-weight perturbations. CO2-reactivity/clipping and CO2-reactivity × cerebral-outflow coverage remain included. No current hEDS grid case ends below 70 mmHg MAP; historical failures remain separate. The separate healthy tilt-ranking check deliberately spans gain 0.35 through the Stage 1.2 nominal 0.8 and is asymmetric around the Stage 1.3 nominal 0.45; it is not a centered statistical interval. Do not delete failed combinations or describe a grid as a patient distribution. Stage 1.3 grids are deterministic and their seed metadata does not create stochastic variability.
+
+Generate the separate Stage 1.4 structural and global analyses with:
+
+```bash
+python scripts/run_stage1_4_validation.py
+```
+
+This command uses fixed-seed Morris/Sobol/LHS numerical designs under declared uniform analysis weights; these are still not simulated patients or population distributions. Inspect both `global-sensitivity-pilot-n16.json` and `global-sensitivity.json`. The pilot and N=64 physiological Sobol analyses remain `NOT_CONVERGED`: N=64 passes the 0.10 N/2 difference criterion but its 0.213633 bootstrap half-width exceeds 0.15. Do not relabel this as convergence. All five constitutive laws pass mathematical gates and `selected_law` remains null; mathematical admissibility is not scientific selection.
 
 ## 6. Full seven-layer report
 
@@ -75,7 +83,7 @@ Review `validation/sensitivity/sensitivity-report.md` and full JSON/CSV rows. St
 python scripts/run_validation.py
 ```
 
-Generate current Stage 1.3 mechanism-isolation, orthostatic, empirical-comparison, and cerebral evidence with:
+Generate preserved Stage 1.3 mechanism-isolation, orthostatic, empirical-comparison, and cerebral evidence with:
 
 ```bash
 python scripts/run_stage1_3_validation.py

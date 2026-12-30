@@ -3363,3 +3363,985 @@ parameters:
   population: No individual patient population; computational healthy reference with phenotype-specific
     scenario overrides. Cited study populations are recorded in the linked evidence and reference registries.
   value_class: calibrated_or_assumed_requires_validation
+- id: PAR-VENOUS-PIECEWISE-ELASTANCE-RATIO
+  name: venous piecewise elastance ratio
+  symbol: r
+  model_field: Stage14Architecture.venous_piecewise_elastance_ratio
+  healthy_reference_value: 2.0
+  value: 2.0
+  units: dimensionless ratio
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-VASC-NONLINEAR-PV
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-VASC-003
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SKOOG-2016
+  - REF-MELCHIOR-1992
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 2.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENOUS-EXPONENTIAL-VOLUME-SCALE
+  name: venous exponential volume scale ml
+  symbol: V_e
+  model_field: Stage14Architecture.venous_exponential_volume_scale_ml
+  healthy_reference_value: 100.0
+  value: 100.0
+  units: mL
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-VASC-NONLINEAR-PV
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-VASC-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SKOOG-2016
+  - REF-MELCHIOR-1992
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 100.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENOUS-MAX-EXCESS-VOLUME
+  name: venous max excess volume ml
+  symbol: V_max
+  model_field: Stage14Architecture.venous_max_excess_volume_ml
+  healthy_reference_value: 500.0
+  value: 500.0
+  units: mL
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-VASC-NONLINEAR-PV
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-VASC-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SKOOG-2016
+  - REF-MELCHIOR-1992
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 500.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CARDIOPULMONARY-PRESSURE-SETPOINT
+  name: cardiopulmonary pressure setpoint mmHg
+  symbol: P_cp_set
+  model_field: Stage14Architecture.cardiopulmonary_pressure_setpoint_mmHg
+  healthy_reference_value: 5.0
+  value: 5.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CARDIOPULMONARY
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JACOBSEN-1993
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 5.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CARDIOPULMONARY-PRESSURE-SCALE
+  name: cardiopulmonary pressure scale mmHg
+  symbol: sigma_cp
+  model_field: Stage14Architecture.cardiopulmonary_pressure_scale_mmHg
+  healthy_reference_value: 1.0
+  value: 1.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CARDIOPULMONARY
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JACOBSEN-1993
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 1.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CARDIOPULMONARY-VASCULAR-GAIN
+  name: cardiopulmonary vascular gain
+  symbol: g_cp
+  model_field: Stage14Architecture.cardiopulmonary_vascular_gain
+  healthy_reference_value: 0.2
+  value: 0.2
+  units: dimensionless
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CARDIOPULMONARY
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JACOBSEN-1993
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.2
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CARDIOPULMONARY-TIME-CONSTANT
+  name: cardiopulmonary time constant s
+  symbol: tau_cp
+  model_field: Stage14Architecture.cardiopulmonary_time_constant_s
+  healthy_reference_value: 15.0
+  value: 15.0
+  units: s
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CARDIOPULMONARY
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JACOBSEN-1993
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 15.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-TIME-CONSTANT
+  name: catecholamine time constant s
+  symbol: tau_A
+  model_field: Stage14Architecture.catecholamine_time_constant_s
+  healthy_reference_value: 30.0
+  value: 30.0
+  units: s
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 30.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-EXERTION-GAIN
+  name: catecholamine exertion gain
+  symbol: g_Ae
+  model_field: Stage14Architecture.catecholamine_exertion_gain
+  healthy_reference_value: 0.25
+  value: 0.25
+  units: dimensionless per normalized exertion
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.25
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-POSTURAL-GAIN
+  name: catecholamine postural gain
+  symbol: g_Au
+  model_field: Stage14Architecture.catecholamine_postural_gain
+  healthy_reference_value: 0.25
+  value: 0.25
+  units: dimensionless
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.25
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-HEART-RATE-GAIN
+  name: catecholamine heart rate gain bpm
+  symbol: g_AHR
+  model_field: Stage14Architecture.catecholamine_heart_rate_gain_bpm
+  healthy_reference_value: 10.0
+  value: 10.0
+  units: bpm
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 10.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-CONTRACTILITY-GAIN
+  name: catecholamine contractility gain
+  symbol: g_AE
+  model_field: Stage14Architecture.catecholamine_contractility_gain
+  healthy_reference_value: 0.1
+  value: 0.1
+  units: dimensionless
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.1
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CATECHOLAMINE-RESISTANCE-GAIN
+  name: catecholamine resistance gain
+  symbol: g_AR
+  model_field: Stage14Architecture.catecholamine_resistance_gain
+  healthy_reference_value: 0.1
+  value: 0.1
+  units: dimensionless
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-AUT-005
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.1
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-INTRACRANIAL-PRESSURE-OPERATING-POINT
+  name: intracranial pressure mmHg
+  symbol: P_ICP
+  model_field: Stage14Architecture.intracranial_pressure_mmHg
+  healthy_reference_value: 5.0
+  value: 5.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-CBF-DYNAMIC-OUTFLOW
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-CBF-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-2004
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 5.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CEREBRAL-VENOUS-PRESSURE-OFFSET
+  name: cerebral venous pressure offset mmHg
+  symbol: delta_cv
+  model_field: Stage14Architecture.cerebral_venous_pressure_offset_mmHg
+  healthy_reference_value: 0.0
+  value: 0.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-CBF-DYNAMIC-OUTFLOW
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-CBF-004
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-2004
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CO2-CAPACITANCE
+  name: co2 capacitance ml per mmHg
+  symbol: K_CO2
+  model_field: Stage14Architecture.co2_capacitance_ml_per_mmHg
+  healthy_reference_value: 10.0
+  value: 10.0
+  units: mL/mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-001
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 10.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CO2-PRODUCTION-REST
+  name: co2 production rest ml s
+  symbol: M_rest
+  model_field: Stage14Architecture.co2_production_rest_ml_s
+  healthy_reference_value: 3.3333333333333335
+  value: 3.3333333333333335
+  units: mL/s
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-001
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 3.3333333333333335
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-CO2-PRODUCTION-EXERTION-GAIN
+  name: co2 production exertion gain
+  symbol: g_Me
+  model_field: Stage14Architecture.co2_production_exertion_gain
+  healthy_reference_value: 3.0
+  value: 3.0
+  units: dimensionless per normalized exertion
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-001
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 3.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-ALVEOLAR-VENTILATION-REST
+  name: alveolar ventilation rest ml s
+  symbol: Vdot_rest
+  model_field: Stage14Architecture.alveolar_ventilation_rest_ml_s
+  healthy_reference_value: 59.416666666666664
+  value: 59.416666666666664
+  units: mL/s
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-002
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 59.416666666666664
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENTILATION-EXERTION-GAIN
+  name: ventilation exertion gain
+  symbol: g_Ve
+  model_field: Stage14Architecture.ventilation_exertion_gain
+  healthy_reference_value: 3.0
+  value: 3.0
+  units: dimensionless per normalized exertion
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-002
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 3.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENTILATION-TIME-CONSTANT
+  name: ventilation time constant s
+  symbol: tau_V
+  model_field: Stage14Architecture.ventilation_time_constant_s
+  healthy_reference_value: 30.0
+  value: 30.0
+  units: s
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-002
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 30.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENTILATION-CHEMOREFLEX-GAIN
+  name: ventilation chemoreflex gain ml s per mmHg
+  symbol: g_CO2
+  model_field: Stage14Architecture.ventilation_chemoreflex_gain_ml_s_per_mmHg
+  healthy_reference_value: 2.0
+  value: 2.0
+  units: mL/s/mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-002
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 2.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-VENTILATION-CO2-SETPOINT
+  name: ventilation setpoint mmHg
+  symbol: C_set
+  model_field: Stage14Architecture.ventilation_setpoint_mmHg
+  healthy_reference_value: 40.0
+  value: 40.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-002
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 40.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-RESPIRATORY-GAS-PRESSURE
+  name: respiratory gas pressure mmHg
+  symbol: P_gas
+  model_field: Stage14Architecture.respiratory_gas_pressure_mmHg
+  healthy_reference_value: 713.0
+  value: 713.0
+  units: mmHg
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-RESP-DYNAMIC-CO2
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-RESP-001
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-GARRETT-2017
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 713.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-METABOLIC-DEMAND-EXERTION-GAIN
+  name: metabolic demand exertion gain
+  symbol: g_dem
+  model_field: Stage14Architecture.metabolic_demand_exertion_gain
+  healthy_reference_value: 3.0
+  value: 3.0
+  units: dimensionless per normalized exertion
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-MET-SUPPLY-DEMAND
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-MET-003
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JOSEPH-2021
+  - REF-SINGH-2022
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 3.0
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point
+- id: PAR-OXYGEN-DELIVERY-FLOOR
+  name: oxygen delivery floor
+  symbol: D_floor
+  model_field: Stage14Architecture.oxygen_delivery_floor
+  healthy_reference_value: 0.05
+  value: 0.05
+  units: dimensionless
+  source: Stage 1.4 explicitly declared computational operating assumption; not measured or calibrated against independent
+    human data.
+  evidence_claims:
+  - CLM-MET-SUPPLY-DEMAND
+  estimation_method: Declared for reproducible isolated structural experiments; no physiological estimation or patient-specific
+    fitting performed.
+  supported_range:
+    status: No empirically supported human range established; architecture positivity/finiteness checks are numerical
+      domain guards only.
+  uncertainty:
+    qualitative: high; value is unmeasured and structure-dependent
+    sensitivity_required: true
+  calibration:
+    required_for_patient_use: true
+    current_status: research structural hypothesis only; no patient-specific calibration performed
+  dependencies:
+    equations:
+    - EQ-MET-003
+    validation:
+    - VAL-STAGE14-STRUCTURES
+  phenotype_values: {}
+  provenance: Introduced in Stage14Architecture for opt-in Stage 1.4 structural comparisons; disabled/default options
+    preserve the Stage 1.3 model.
+  references:
+  - REF-JOSEPH-2021
+  - REF-SINGH-2022
+  description: Exploratory architecture parameter. The nominal number enables computation and must not be interpreted
+    as a measured human physiological constant.
+  nominal_value: 0.05
+  population: No patient or reference population; deterministic computational structural experiments only.
+  value_class: assumed_computational_operating_point

@@ -38,6 +38,8 @@ python -m ocpe validate ocpe/packages/disease-models --strict   # strict OCPE pa
 python scripts/run_examples.py                            # all six demonstrations
 python scripts/run_sensitivity.py                         # deterministic sensitivity grids
 python scripts/run_validation.py                          # seven-layer runner (regenerates sensitivity first)
+python scripts/run_stage1_3_validation.py                # preserved Stage 1.3 experiments
+python scripts/run_stage1_4_validation.py                  # Stage 1.4 structures/global analysis
 python scripts/run_validation.py --no-analysis            # seven-layer runner, reuse sensitivity outputs
 python scripts/simulate.py simulate --phenotype <id> --protocol <id> --output <dir>
 ```
@@ -60,13 +62,18 @@ Every persisted run records, per the scope note in
 `simulations/simulation_registry.yaml`:
 
 - **Configuration SHA256** (`configuration_sha256`) over the composed
-  phenotype parameters and protocol — the primary reproducibility key.
+  phenotype parameters and protocol. Non-default Stage 1.4 runs also include the
+  complete architecture, including dormant non-default options; the exact
+  default omits it to preserve legacy hashes.
 - **Solver settings**: `sample_interval`, `max_step`, `rtol`, `atol`, and
   `seed` (the solver keys recognized by the sensitivity runner).
 - **Dependency versions** and the **OCPE commit** (the pinned
   `3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d`).
 - **Model version**, **Python version**, and **repository commit** (also embedded in
-  `validation/reports/validation-report.json`).
+  `validation/reports/validation-report.json`). The Python package is 0.5.0;
+  default result metadata remains `model_version: 0.4.0`, while non-default
+  Stage 1.4 results use `0.5.0-stage1.4`. The unchanged declarative OCPE domain
+  package remains `disease-models@0.4.0`.
 
 The traceability audit additionally records the repository git SHA
 (`git rev-parse HEAD`, overridable via `TRACEABILITY_GIT_SHA`). With
@@ -74,21 +81,11 @@ The traceability audit additionally records the repository git SHA
 reports under `validation/traceability/audit/` are byte-for-byte
 reproducible; the seven-layer runner always audits in deterministic mode.
 
-Sensitivity scenarios are deterministic computational grids over named
-parameter overrides — not random samples, synthetic patients, or
-population-level uncertainty estimates. Where a `seed` is part of a solver
-configuration it is fixed and recorded; results are reproducible
-bit-for-bit only for the same dependency versions and platform.
+Stage 1.3 sensitivity scenarios are deterministic computational grids over named parameter overrides. Stage 1.4 additionally uses fixed-seed Morris, scrambled-Sobol, and LHS numerical designs with declared uniform analysis weights. None is a synthetic patient cohort or population-level uncertainty estimate. Sobol bootstrap intervals resample design points, not patients. Seeds and designs are recorded; results are reproducible bit-for-bit only for the same dependency versions and platform. Both N=16 and N=64 physiological Sobol results remain `NOT_CONVERGED`; a reproducible non-converged estimate is still non-converged.
 
 ## Known limitations
 
-- **Source checkout required.** The built wheel contains only
-  `src/ocpe_disease_models`; phenotypes, protocols, literature registries,
-  validation registries, and the `ocpe/packages/disease-models` domain
-  package live at the repository root and are **not** package data. Running
-  simulations or the audit from an installed wheel without the checkout
-  raises `FileNotFoundError` unless `OCPE_DM_ROOT` points at a checkout (see
-  `src/ocpe_disease_models/config.py::repository_root`).
+- **Repository audit data remains external.** The wheel includes runtime phenotype, simulation/protocol, and OCPE domain-package data, with installed-data discovery fallbacks. Literature and validation registries, scientific reports, tests, and audit scripts remain repository-level data; strict audits and development commands still require a source checkout. `OCPE_DM_ROOT` or an explicit adapter `package_dir` can select external/custom data.
 - **Pinned git dependency.** Installation resolves OCPE from GitHub at the
   pinned commit; without network, use the offline editable install above.
   One adapter test (`test_upstream_commit_matches_checkout`) additionally

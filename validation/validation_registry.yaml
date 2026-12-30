@@ -1403,20 +1403,144 @@ validation_tests:
     solver: DOP853 where applicable
     dependency_versions: validation/reproducibility.json
   last_validated_commit: 557cd6b88b52a065de7db72eea385d2409bcb9a8
+- id: VAL-STAGE14-STRUCTURES
+  name: Stage 1.4 opt-in physiological structures
+  layer: physiological
+  mechanisms:
+  - MEC-VASC-CONSTITUTIVE
+  - MEC-AUT-CARDIOPULMONARY
+  - MEC-AUT-CATECHOLAMINE-DYNAMIC
+  - MEC-CBF-DYNAMIC-OUTFLOW
+  - MEC-RESP-CO2-DYNAMIC
+  - MEC-MET-SUPPLY-DEMAND
+  expected_behavior: Alternative venous laws preserve their declared supine values, slopes, monotonicity, and domains;
+    the full opt-in model has a 16-state fixed point and conserved stressed volume; added feedback, CO2, cerebral-outflow,
+    and supply-demand couplings act independently in their declared directions without changing legacy defaults.
+  acceptance_criteria: All tests in tests/physiological/test_stage1_4_structures.py pass; initial full-architecture
+    RHS is zero within 1e-12; five-volume drift is below 1e-6 mL; every venous law passes the prospective structural-comparison
+    mathematical gates; selected_law remains null.
+  justification: Checks mathematical and directional requirements of competing structures without using calibration-era
+    physiological bands to select a mechanism.
+  test_path: tests/physiological/test_stage1_4_structures.py; src/ocpe_disease_models/validation/structural_comparison.py
+  evidence_claims:
+  - CLM-VASC-NONLINEAR-PV
+  - CLM-AUT-CARDIOPULMONARY
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  - CLM-CBF-DYNAMIC-OUTFLOW
+  - CLM-RESP-DYNAMIC-CO2
+  - CLM-MET-SUPPLY-DEMAND
+  equation_ids:
+  - EQ-CV-001
+  - EQ-VASC-002
+  - EQ-VASC-003
+  - EQ-VASC-004
+  - EQ-VASC-005
+  - EQ-AUT-004
+  - EQ-AUT-005
+  - EQ-CBF-004
+  - EQ-RESP-001
+  - EQ-RESP-002
+  - EQ-MET-003
+  parameter_ids:
+  - PAR-DEPENDENT-VENOUS-STIFFENING
+  - PAR-SPLANCHNIC-VENOUS-COMPLIANCE
+  - PAR-LOWER-LIMB-VENOUS-COMPLIANCE
+  - PAR-OXYGEN-EXTRACTION-FRACTION
+  - PAR-BASELINE-METABOLIC-CAPACITY
+  - PAR-VENOUS-PIECEWISE-ELASTANCE-RATIO
+  - PAR-VENOUS-EXPONENTIAL-VOLUME-SCALE
+  - PAR-VENOUS-MAX-EXCESS-VOLUME
+  - PAR-CARDIOPULMONARY-PRESSURE-SETPOINT
+  - PAR-CARDIOPULMONARY-PRESSURE-SCALE
+  - PAR-CARDIOPULMONARY-VASCULAR-GAIN
+  - PAR-CARDIOPULMONARY-TIME-CONSTANT
+  - PAR-CATECHOLAMINE-TIME-CONSTANT
+  - PAR-CATECHOLAMINE-EXERTION-GAIN
+  - PAR-CATECHOLAMINE-POSTURAL-GAIN
+  - PAR-CATECHOLAMINE-HEART-RATE-GAIN
+  - PAR-CATECHOLAMINE-CONTRACTILITY-GAIN
+  - PAR-CATECHOLAMINE-RESISTANCE-GAIN
+  - PAR-INTRACRANIAL-PRESSURE-OPERATING-POINT
+  - PAR-CEREBRAL-VENOUS-PRESSURE-OFFSET
+  - PAR-CO2-CAPACITANCE
+  - PAR-CO2-PRODUCTION-REST
+  - PAR-CO2-PRODUCTION-EXERTION-GAIN
+  - PAR-ALVEOLAR-VENTILATION-REST
+  - PAR-VENTILATION-EXERTION-GAIN
+  - PAR-VENTILATION-TIME-CONSTANT
+  - PAR-VENTILATION-CHEMOREFLEX-GAIN
+  - PAR-VENTILATION-CO2-SETPOINT
+  - PAR-RESPIRATORY-GAS-PRESSURE
+  - PAR-METABOLIC-DEMAND-EXERTION-GAIN
+  - PAR-OXYGEN-DELIVERY-FLOOR
+  validation_result:
+    status: PASS
+    execution_date: '2026-11-19'
+    report: validation/stage1-4/scientific-comparison-matrix.md
+    scope: Mathematical and isolated directional checks pass for the opt-in structures. No law is scientifically
+      selected and no independent physiological or clinical validation is established.
+  execution_environment:
+    python_requirement: '>=3.11'
+    executed_python: 3.12.12
+    solver: DOP853 where applicable
+    dependency_versions: validation/reproducibility.json
+  last_validated_commit: 4a8e6b5d3192aa750d2c25fdde41639baffa2966 plus the Stage 1.4 working-tree patch
+- id: VAL-GLOBAL-SENSITIVITY
+  name: Global sensitivity and identifiability numerical methods
+  layer: sensitivity_uncertainty
+  expected_behavior: Analytic tests recover Morris effects, additive-model Sobol indices, PRCC signs, rank-deficient
+    sensitivity spectra, and profile-loss nuisance reoptimization. The physiological experiment reports its prospective
+    convergence outcome without reclassifying non-convergence as success.
+  acceptance_criteria: All tests in tests/sensitivity/test_global_sensitivity.py pass and fixed seeds reproduce
+    outputs. For the physiological N=64 experiment, report max |ST(N)-ST(N/2)| <=0.10 and maximum total-order bootstrap
+    95% CI half-width <=0.15 as separate prospective criteria; retain NOT_CONVERGED if either fails.
+  justification: Separates numerical-method correctness from estimator convergence and prevents scenario samples
+    from being interpreted as patients or population uncertainty.
+  test_path: tests/sensitivity/test_global_sensitivity.py; scripts/run_stage1_4_validation.py
+  evidence_claims:
+  - CLM-UNC-GLOBAL-METHODS
+  - CLM-IDENTIFIABILITY-LIMITS
+  equation_ids:
+  - EQ-UNC-001
+  - EQ-UNC-002
+  - EQ-UNC-003
+  - EQ-UNC-004
+  - EQ-UNC-005
+  parameter_ids:
+  - PAR-AORTIC-BAROREFLEX-WEIGHT
+  - PAR-LOWER-LIMB-VENOUS-COMPLIANCE
+  - PAR-DEPENDENT-VENOUS-STIFFENING
+  - PAR-CONTRACTILITY-SYMPATHETIC-GAIN
+  - PAR-HEART-RATE-CARDIAC-SYMPATHETIC-GAIN
+  validation_result:
+    status: PASS
+    execution_date: '2026-11-19'
+    report: validation/stage1-4/global-sensitivity.json
+    scope: 'Analytic numerical-method tests PASS. Physiological Sobol convergence NOT_CONVERGED at N=64: maximum
+      total-order N/2 difference 0.0425165 passes 0.10, but maximum bootstrap half-width 0.213633 exceeds 0.15.
+      N=16 pilot also remains NOT_CONVERGED and is preserved.'
+  execution_environment:
+    python_requirement: '>=3.11'
+    executed_python: 3.12.12
+    solver: DOP853 where applicable
+    dependency_versions: validation/reproducibility.json
+  last_validated_commit: 4a8e6b5d3192aa750d2c25fdde41639baffa2966 plus the Stage 1.4 working-tree patch
 execution_summary:
-  repository_commit: 557cd6b88b52a065de7db72eea385d2409bcb9a8
+  repository_commit: 4a8e6b5d3192aa750d2c25fdde41639baffa2966 plus the Stage 1.4 working-tree patch
   ocpe_commit: 3f04b6f85566fbd4faa2fd8c0e8bdfe52750235d
-  full_suite: 354 passed, 1 skipped, 0 xfailed in 339.71s (2026-11-18)
+  full_suite: 383 passed, 1 skipped, 0 xfailed in 366.93s (2026-12-09); see validation/reports/full-suite.log
   seven_layer_report: validation/reports/validation-report.json
   seven_layer_status: PASS (declared executable layers; no strict scientific expected failures)
-  validation_records: 29 PASS, 0 FAIL, 0 PENDING (all eight preserved CO/SV comparisons are within band;
-    four 60-degree rows are direct-angle comparisons and four 70-degree rows are extrapolated criteria)
-  scientific_readiness: PARTIAL (narrow 60-degree CO and neuropathic-POTS HR margins, nonlinear-form and
-    parameter identifiability uncertainty, calibration overlap, and healthy MAP over-defence remain disclosed
-    in validation/stage1-3/scientific-comparison-matrix.json and docs/stage1-3/readiness-assessment.md)
+  validation_records: 31 PASS, 0 FAIL, 0 PENDING. Stage 1.4 mathematical/directional checks pass;
+    physiological Sobol N=16 and N=64 remain NOT_CONVERGED and no venous law is selected. Stage
+    1.3's four 60-degree direct-angle and four 70-degree extrapolated comparisons remain within
+    band as calibration-overlapping outcomes.
+  scientific_readiness: PARTIAL (structural non-selection, global-estimator non-convergence,
+    parameter/structural non-identifiability, calibration overlap, narrow Stage 1.3 margins,
+    surrogate states, and omitted physiology remain decisive in docs/stage1-4/stage-1-4-readiness-assessment.md)
   traceability_report: validation/traceability/audit/traceability_report.json
   strict_ocpe: 0 errors, 0 warnings (disease-models@0.4.0; declarative/executable consistency checks passed
-    2026-11-18; one optional upstream-checkout adapter test skipped)
+    2026-12-09; one optional upstream-checkout adapter test skipped)
   lint: PASS (Ruff)
   clinical_status: No clinical validity, diagnostic accuracy, treatment efficacy, or patient-specific
     calibration established

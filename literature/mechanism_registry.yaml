@@ -660,3 +660,177 @@ mechanisms:
   tests: []
   confidence: moderate for observation, low for current equation specification
   limitations: Oxygen-extraction phenotypes must not be treated as respiratory simulations.
+- id: MEC-VASC-CONSTITUTIVE
+  name: Competing dependent venous pressure-volume constitutive laws
+  description: Optional linear, one-sided quadratic, one-sided piecewise, one-sided exponential, and domain-bounded
+    one-sided arctan pressure-volume relations for splanchnic and lower-limb venous compartments; all preserve the
+    legacy five-volume balances.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  claims:
+  - CLM-VASC-NONLINEAR-PV
+  - CLM-EDS-VASCULAR
+  classification: competing_mechanistic_constitutive_hypotheses
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::dependent_venous_pressure; src/ocpe_disease_models/models/shared/architecture.py::Stage14Architecture
+  parameters:
+  - PAR-DEPENDENT-VENOUS-STIFFENING
+  - PAR-VENOUS-PIECEWISE-ELASTANCE-RATIO
+  - PAR-VENOUS-EXPONENTIAL-VOLUME-SCALE
+  - PAR-VENOUS-MAX-EXCESS-VOLUME
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for selection; high for implemented mathematical properties
+  limitations: No independent dependent pressure-volume observations or prospective law selection; piecewise has
+    an intentional elastance jump and arctan has a finite excess-volume domain.
+  equations:
+  - EQ-CV-001
+  - EQ-VASC-002
+  - EQ-VASC-003
+  - EQ-VASC-004
+  - EQ-VASC-005
+- id: MEC-AUT-CARDIOPULMONARY
+  name: Opt-in central-venous-pressure cardiopulmonary feedback
+  description: A normalized sigmoidal low-pressure target driven by central venous pressure evolves independently
+    and adds to the vascular-sympathetic target without altering the arterial baroreflex state.
+  diseases:
+  - shared
+  - POTS
+  claims:
+  - CLM-AUT-CARDIOPULMONARY
+  classification: mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-CARDIOPULMONARY-PRESSURE-SETPOINT
+  - PAR-CARDIOPULMONARY-PRESSURE-SCALE
+  - PAR-CARDIOPULMONARY-VASCULAR-GAIN
+  - PAR-CARDIOPULMONARY-TIME-CONSTANT
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: moderate for pathway motivation; low for equation and parameters
+  limitations: No measured afferent firing, MSNA output, cardiopulmonary anatomy, or regional venous capacitance
+    control; no independent physiological validation.
+  equations:
+  - EQ-AUT-004
+- id: MEC-AUT-CATECHOLAMINE-DYNAMIC
+  name: Opt-in normalized non-baroreflex catecholamine pathway
+  description: A bounded normalized state driven by exertion and upright posture independently modulates heart rate,
+    contractility, and systemic arterial resistances while leaving the arterial baroreflex target unchanged.
+  diseases:
+  - POTS
+  - Long COVID
+  claims:
+  - CLM-AUT-CATECHOLAMINE-DYNAMIC
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-CATECHOLAMINE-TIME-CONSTANT
+  - PAR-CATECHOLAMINE-EXERTION-GAIN
+  - PAR-CATECHOLAMINE-POSTURAL-GAIN
+  - PAR-CATECHOLAMINE-HEART-RATE-GAIN
+  - PAR-CATECHOLAMINE-CONTRACTILITY-GAIN
+  - PAR-CATECHOLAMINE-RESISTANCE-GAIN
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low
+  limitations: Not a catecholamine concentration, release/uptake model, or universal hyperadrenergic-POTS mechanism;
+    no disease-specific validation or neuroeffector identification.
+  equations:
+  - EQ-AUT-005
+- id: MEC-CBF-DYNAMIC-OUTFLOW
+  name: Opt-in dynamic effective cerebral outflow pressure
+  description: Effective cerebral downstream pressure is the maximum of a declared intracranial-pressure operating
+    point and central venous pressure plus an offset.
+  diseases:
+  - shared
+  claims:
+  - CLM-CBF-DYNAMIC-OUTFLOW
+  - CLM-CBF-OUTFLOW
+  classification: mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived
+  parameters:
+  - PAR-INTRACRANIAL-PRESSURE-OPERATING-POINT
+  - PAR-CEREBRAL-VENOUS-PRESSURE-OFFSET
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for quantitative structure
+  limitations: Does not model ICP dynamics, CSF, venous collapse, or posture-specific outflow pathways; cerebral-flow
+    index remains normalized.
+  equations:
+  - EQ-CBF-004
+- id: MEC-RESP-CO2-DYNAMIC
+  name: Opt-in dynamic CO2 store and alveolar ventilation
+  description: Two added states represent an arterial-CO2 proxy and alveolar ventilation; production, ventilation-dependent
+    elimination, exertion scaling, declared ventilation scaling, and a one-sided chemoreflex determine their dynamics
+    and couple CO2 to the legacy bounded cerebral factor.
+  diseases:
+  - shared
+  - POTS
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-RESP-DYNAMIC-CO2
+  - CLM-CBF-CO2
+  classification: reduced_order_mechanistic_approximation
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient.rhs; RespiratoryProtocolSegment
+  parameters:
+  - PAR-CO2-CAPACITANCE
+  - PAR-CO2-PRODUCTION-REST
+  - PAR-CO2-PRODUCTION-EXERTION-GAIN
+  - PAR-ALVEOLAR-VENTILATION-REST
+  - PAR-VENTILATION-EXERTION-GAIN
+  - PAR-VENTILATION-TIME-CONSTANT
+  - PAR-VENTILATION-CHEMOREFLEX-GAIN
+  - PAR-VENTILATION-CO2-SETPOINT
+  - PAR-RESPIRATORY-GAS-PRESSURE
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: moderate for balance structure; low for parameters and arterial interpretation
+  limitations: Single well-mixed CO2 store; no pulmonary circulation, V/Q mismatch, respiratory mechanics, oxygen
+    state, or validated PaCO2/end-tidal conversion.
+  equations:
+  - EQ-RESP-001
+  - EQ-RESP-002
+  - EQ-CBF-003
+- id: MEC-MET-SUPPLY-DEMAND
+  name: Opt-in Fick-inspired supply-demand exertional-load gate
+  description: A normalized cardiac-output/extraction delivery index is compared with exertion-scaled demand; positive
+    deficit replaces direct exertion as the load target while delayed stress and PEM remain unchanged phenomenological
+    cascades.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  claims:
+  - CLM-MET-SUPPLY-DEMAND
+  - CLM-ME-PRELOAD
+  - CLM-LC-EXTRACTION
+  classification: phenomenological_mechanistic_hybrid
+  maturity: M2
+  status: implemented
+  implementation: src/ocpe_disease_models/models/shared/model.py::ComputationalPatient._derived and rhs
+  parameters:
+  - PAR-METABOLIC-DEMAND-EXERTION-GAIN
+  - PAR-OXYGEN-DELIVERY-FLOOR
+  - PAR-OXYGEN-EXTRACTION-FRACTION
+  - PAR-BASELINE-METABOLIC-CAPACITY
+  tests:
+  - VAL-STAGE14-STRUCTURES
+  confidence: low for PEM mechanism; moderate for separation of delivery and extraction
+  limitations: Not a molecular, mitochondrial, immune, or inflammatory model; no oxygen-utilization state, absolute
+    VO2, independent symptom validation, or evidence of universal PEM causality.
+  equations:
+  - EQ-MET-003
+  - EQ-RCV-001
+  - EQ-RCV-002
+  - EQ-RCV-003

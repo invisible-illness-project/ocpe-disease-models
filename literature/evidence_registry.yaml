@@ -1267,3 +1267,281 @@ evidence_claims:
   validation_links:
   - VAL-SENSITIVITY
   confidence_detail: moderate for direction, low for dynamics
+- id: CLM-VASC-NONLINEAR-PV
+  statement: Dependent venous pressure-volume behavior is mechanically important and can be nonlinear, but the available
+    evidence does not identify one constitutive law for the model compartments.
+  description: Human venous occlusion measurements and cardiovascular models support explicit pressure-volume mechanics
+    and orthostatic pooling. Linear, one-sided quadratic, piecewise, exponential, and bounded arctan laws are therefore
+    retained as competing reduced-order structures.
+  diseases:
+  - shared
+  - POTS
+  - hEDS
+  mechanism: Dependent venous constitutive modeling
+  references:
+  - REF-SKOOG-2016
+  - REF-ROTHE-1983
+  - REF-MELCHIOR-1992
+  - REF-LIM-2013
+  evidence_type: human venous physiology and mathematical modeling
+  measured_variables:
+  - venous pressure
+  - venous volume
+  - calf compliance
+  - orthostatic pooling
+  reported_effect: Venous mechanical properties alter blood pooling and orthostatic responses; the literature does
+    not supply the specific compartment laws or coefficients used here.
+  parameter_implications: Compliance, stiffening, volume scale, elastance ratio, and excess-volume domain require
+    independent pressure-volume observations; none is established as an hEDS tissue constant.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Calf and syncope evidence cannot be transferred directly to POTS, hEDS, or the splanchnic compartment;
+    the arctan law is a numerical bounded candidate rather than an established physiological equation.
+  modeling_implications: Match all candidates at the supine value and slope, test conservation and domains, and
+    select none without independent dependent pressure-volume data.
+  implementation_links:
+  - MEC-VASC-CONSTITUTIVE
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: moderate for nonlinearity as a research requirement; very low for law selection
+- id: CLM-AUT-CARDIOPULMONARY
+  statement: Cardiopulmonary low-pressure feedback contributes to sympathetic vascular control during orthostatic
+    stress and is not redundant with arterial baroreflex feedback.
+  description: Controlled human experiments distinguish cardiopulmonary and sinoaortic contributions to muscle sympathetic
+    activation. A central-venous-pressure-driven state is therefore a defensible research candidate, while its exact
+    reduced-order form remains assumed.
+  diseases:
+  - shared
+  - POTS
+  mechanism: Cardiopulmonary baroreflex
+  references:
+  - REF-JACOBSEN-1993
+  - REF-ROTHE-1983
+  evidence_type: controlled human autonomic physiology
+  measured_variables:
+  - central blood volume and pressure
+  - muscle sympathetic nerve activity
+  - orthostatic stress
+  reported_effect: Cardiopulmonary and sinoaortic reflexes make distinguishable contributions to orthostatic sympathetic
+    activation.
+  parameter_implications: Supports a separate pathway, not the implemented 5 mmHg setpoint, 1 mmHg scale, 0.20 gain,
+    or 15 s time constant.
+  evidence_grade: E3
+  confidence: high
+  limitations: Central venous pressure is an imperfect proxy for cardiopulmonary stretch; no afferent anatomy, venous
+    sympathetic capacitance response, or regional reflex specificity is resolved.
+  modeling_implications: Use an opt-in vascular feedback state and compare against the legacy model; do not label
+    it a validated hyperadrenergic-POTS mechanism.
+  implementation_links:
+  - MEC-AUT-CARDIOPULMONARY
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: high for independent feedback; low for equation calibration
+- id: CLM-AUT-CATECHOLAMINE-DYNAMIC
+  statement: Catecholamine-related cardiovascular effects can require a pathway distinct from integrated arterial
+    baroreflex error, but hyperadrenergic POTS is mechanistically heterogeneous.
+  description: Specific human catecholamine-handling defects and hyperadrenergic-POTS observations motivate independent
+    heart-rate, contractility, and resistance effects. A normalized non-baroreflex state is a phenomenological candidate,
+    not a measured plasma norepinephrine concentration.
+  diseases:
+  - POTS
+  - Long COVID
+  mechanism: Non-baroreflex catecholamine candidate pathway
+  references:
+  - REF-SHANNON-2000
+  - REF-FU-2010
+  - REF-THIEBEN-2007
+  evidence_type: human mechanistic and clinical physiological evidence
+  measured_variables:
+  - catecholamine handling
+  - orthostatic heart rate
+  - blood pressure
+  - contractile and vascular responses
+  reported_effect: Specific catecholamine abnormalities can produce orthostatic tachycardia; this does not establish
+    one mechanism across all hyperadrenergic POTS or Long COVID.
+  parameter_implications: All normalized target gains, effector gains, and the 30 s time constant are computational
+    assumptions requiring catecholamine and effector time-series for identification.
+  evidence_grade: E2
+  confidence: medium
+  limitations: The norepinephrine-transporter defect is specific and rare; the state is not a neurotransmitter concentration
+    and exertion/posture inputs do not represent all central sympathetic drives.
+  modeling_implications: Keep the pathway independent of the baroreflex target and optional; preserve alternative
+    hyperadrenergic mechanisms.
+  implementation_links:
+  - MEC-AUT-CATECHOLAMINE-DYNAMIC
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for disease-specific quantitative use
+- id: CLM-CBF-DYNAMIC-OUTFLOW
+  statement: Effective cerebral downstream pressure can depend on intracranial and venous pressures, but a max(ICP,CVP+offset)
+    law is an unvalidated reduced-order candidate.
+  description: Posture and central venous pressure alter cerebral venous outflow pathways. The maximum-pressure
+    form represents a simple Starling-resistor-like alternative to fixed outflow pressure without claiming to reproduce
+    jugular collapse or vertebral-plexus dynamics.
+  diseases:
+  - shared
+  mechanism: Dynamic effective cerebral outflow pressure
+  references:
+  - REF-GISOLF-2004
+  - REF-WILLIE-2014
+  evidence_type: controlled human cerebral venous physiology plus explicit modeling hypothesis
+  measured_variables:
+  - central venous pressure
+  - cerebral venous outflow pathway
+  - posture
+  - jugular cross-sectional area
+  reported_effect: Cerebral venous outflow pathways change with posture and central venous pressure.
+  parameter_implications: Supports testing a dynamic downstream-pressure candidate, not a universal 5 mmHg intracranial
+    pressure or zero venous offset.
+  evidence_grade: E1
+  confidence: medium
+  limitations: No dynamic intracranial-pressure or cerebrospinal-fluid state, collapsible-vessel law, venous-sinus
+    pressure, or posture-dependent pathway resistance is implemented.
+  modeling_implications: Retain fixed pressure as legacy and dynamic max pressure as a separately selectable structure;
+    keep cerebral output normalized.
+  implementation_links:
+  - MEC-CBF-DYNAMIC-OUTFLOW
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for quantitative cerebral perfusion pressure
+- id: CLM-RESP-DYNAMIC-CO2
+  statement: CO2 during postural and exertional transients is dynamically determined by production, ventilation,
+    and circulatory/gas-store processes rather than being a fixed physiological constant.
+  description: Human standing studies show coupled respiratory and circulatory contributions to end-tidal CO2 transients.
+    The implemented single CO2 store and dynamic alveolar ventilation are deliberately minimal and do not reproduce
+    full gas exchange.
+  diseases:
+  - shared
+  - POTS
+  - ME/CFS
+  - Long COVID
+  mechanism: Dynamic CO2 balance and ventilation
+  references:
+  - REF-GISOLF-CO2-2004
+  - REF-IMMINK-2006
+  - REF-GARRETT-2017
+  evidence_type: controlled human respiratory-cerebrovascular physiology and modeling
+  measured_variables:
+  - end-tidal CO2
+  - arterial CO2
+  - ventilation
+  - cardiac output
+  - cerebral blood velocity
+  reported_effect: Posture-related CO2 and cerebral-velocity changes have multiple contributing drivers, and end-tidal
+    and arterial CO2 changes need not be interchangeable.
+  parameter_implications: The single-store capacitance, resting production and ventilation, exertion gains, chemoreflex
+    gain, and time constant are operating assumptions, not fitted human measurements.
+  evidence_grade: E3
+  confidence: high
+  limitations: No breath cycle, dead space, ventilation-perfusion matching, oxygen store, blood-gas dissociation,
+    or end-tidal-to-arterial conversion; arterial_co2_proxy_mmHg is not validated PaCO2.
+  modeling_implications: Reject simultaneous declared end-tidal and dynamic CO2 drivers; preserve the legacy declared-input
+    pathway for historical runs.
+  implementation_links:
+  - MEC-RESP-CO2-DYNAMIC
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: moderate for structural motivation; low for quantitative CO2 prediction
+- id: CLM-MET-SUPPLY-DEMAND
+  statement: Exertional responses can be decomposed into oxygen delivery, extraction, and demand contributions,
+    but a supply-deficit gate is not an established causal mechanism of PEM.
+  description: Invasive and repeated exercise studies in selected ME/CFS and Long COVID groups motivate separable
+    central delivery and peripheral extraction mechanisms. The Fick-inspired normalized index links those existing
+    model quantities to exertional load without introducing a molecular diagnosis.
+  diseases:
+  - ME/CFS
+  - Long COVID
+  mechanism: Normalized oxygen supply-demand deficit gating exertional load
+  references:
+  - REF-JOSEPH-2021
+  - REF-SINGH-2022
+  - REF-KELLER-2024
+  - REF-APPELMAN-2024
+  evidence_type: selected human invasive and repeated exercise physiology
+  measured_variables:
+  - cardiac output
+  - oxygen extraction
+  - VO2
+  - workload
+  - post-exertional response
+  reported_effect: Selected cohorts show heterogeneous preload, extraction, and repeated-exertion abnormalities;
+    no universal PEM-causing deficit is established.
+  parameter_implications: Demand gain and the delivery floor are computational assumptions; delivery and extraction
+    indices are normalized constructs rather than measured whole-body oxygen flux.
+  evidence_grade: E2
+  confidence: medium
+  limitations: Selected cohorts, construct mismatch, absent cellular mechanism, and no independent symptom-scale
+    validation; mitochondrial, immune, and inflammatory causes are not implemented.
+  modeling_implications: Use only as an opt-in competing load driver while preserving delayed stress and PEM as
+    phenomenological states.
+  implementation_links:
+  - MEC-MET-SUPPLY-DEMAND
+  validation_links:
+  - VAL-STAGE14-STRUCTURES
+  confidence_detail: low for mechanism selection and symptom forecasting
+- id: CLM-UNC-GLOBAL-METHODS
+  statement: Global screening, variance decomposition, stratified sampling, and rank-based association quantify
+    different aspects of model-input influence under declared analysis weights.
+  description: Morris elementary effects, Saltelli/Jansen Sobol estimators, Latin hypercube sampling, and PRCC provide
+    complementary numerical analyses. They do not turn bounded parameter scenarios into population distributions
+    or patient simulations.
+  diseases:
+  - shared
+  mechanism: Global sensitivity and scenario uncertainty methodology
+  references:
+  - REF-MORRIS-1991
+  - REF-SALTELLI-2010
+  - REF-JANSEN-1999
+  - REF-MARINO-2008
+  - REF-MCKAY-1979
+  evidence_type: established numerical methodology
+  measured_variables:
+  - elementary effects
+  - variance-based indices
+  - rank correlations
+  - sampled model outputs
+  reported_effect: The methods screen interactions, decompose output variance, and quantify monotonic associations
+    for a declared design.
+  parameter_implications: Bounds and uniform weights are analytic choices; estimator convergence and interval width
+    must be checked before interpreting rankings.
+  evidence_grade: E3
+  confidence: high
+  limitations: Sampling weights are not physiological prevalence; PRCC requires suitable monotonicity and finite-sample
+    Sobol intervals can be wide or extend beyond theoretical index bounds.
+  modeling_implications: Report N/2 versus N differences and bootstrap intervals, preserve failed convergence, and
+    avoid patient or clinical interpretation.
+  implementation_links: []
+  validation_links:
+  - VAL-GLOBAL-SENSITIVITY
+  confidence_detail: method support high; current physiological inference low
+- id: CLM-IDENTIFIABILITY-LIMITS
+  statement: Sensitivity spectra and profile methods expose weakly constrained parameter combinations, but noise-free
+    scenario outputs do not establish practical identifiability.
+  description: Sloppy-model analysis motivates eigen-decomposition of normalized output sensitivities. Profile approaches
+    reoptimize nuisance parameters; likelihood-based inference additionally needs experimental observations and
+    a measurement-error model.
+  diseases:
+  - shared
+  mechanism: Structural and practical identifiability methodology
+  references:
+  - REF-GUTENKUNST-2007
+  - REF-RAUE-2009
+  evidence_type: established identifiability methodology
+  measured_variables:
+  - sensitivity information spectrum
+  - profile loss or likelihood
+  - partially observed dynamics
+  reported_effect: Multiple parameter combinations can produce indistinguishable aggregated outputs even when individual
+    sensitivities are nonzero.
+  parameter_implications: Three aggregated tilt outputs cannot uniquely identify five varied parameters; no patient-level
+    estimate follows.
+  evidence_grade: E3
+  confidence: high
+  limitations: The Stage 1.4 spectrum is local, deterministic, noise-free, and based on three outputs; physiological
+    profile fitting was not run because of calibration overlap and no independent error model.
+  modeling_implications: Report rank deficiency explicitly and do not assign chi-square thresholds to deterministic
+    profile loss.
+  implementation_links: []
+  validation_links:
+  - VAL-GLOBAL-SENSITIVITY
+  confidence_detail: high for underdetermination of the declared observable set

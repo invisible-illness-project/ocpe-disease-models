@@ -1277,3 +1277,384 @@ references:
       protocol-specific group anchors rather than universal thresholds or patient-level validation.
     diseases:
     - shared
+  - id: REF-MELCHIOR-1992
+    title: Mathematical modeling of human cardiovascular system for simulation of orthostatic response
+    authors:
+    - F. M. Melchior
+    - R. S. Srinivasan
+    - J. B. Charles
+    year: 1992
+    journal: American Journal of Physiology-Heart and Circulatory Physiology
+    volume: '262'
+    issue: '6'
+    pages: H1920-H1933
+    doi: 10.1152/ajpheart.1992.262.6.H1920
+    url: https://doi.org/10.1152/ajpheart.1992.262.6.H1920
+    study_type: Established mathematical cardiovascular modeling study
+    measured_variables:
+    - orthostatic cardiovascular response
+    - venous pooling
+    - baroreflex control
+    relevant_findings: Provides a closed-loop mathematical framework for orthostatic hemodynamics and motivates
+      comparison of structurally different cardiovascular representations rather than treating a calibrated
+      response as proof of a unique mechanism.
+    limitations: A modeling reference, not direct measurement of the Stage 1.4 dependent venous constitutive
+      parameters.
+    diseases:
+    - shared
+  - id: REF-LIM-2013
+    title: A Cardiovascular Mathematical Model of Graded Head-Up Tilt
+    authors:
+    - Einly Lim
+    - Gregory S. H. Chan
+    - Socrates Dokos
+    - Siew C. Ng
+    - Lydia A. Latif
+    - Stijn Vandenberghe
+    - Mohan Karunanithi
+    - Nigel H. Lovell
+    year: 2013
+    journal: PLoS ONE
+    volume: '8'
+    issue: '10'
+    pages: e77357
+    doi: 10.1371/journal.pone.0077357
+    url: https://doi.org/10.1371/journal.pone.0077357
+    study_type: Mathematical modeling with human graded-tilt comparisons
+    measured_variables:
+    - graded head-up tilt
+    - heart rate
+    - blood pressure
+    - cardiac output
+    relevant_findings: Supports explicit tilt-angle-dependent hemodynamic modeling and comparison against
+      multiple physiological outputs across graded orthostatic stress.
+    limitations: Agreement of a different cardiovascular model with tilt observations does not identify
+      the constitutive form or parameters of this repository.
+    diseases:
+    - shared
+  - id: REF-JACOBSEN-1993
+    title: Relative contributions of cardiopulmonary and sinoaortic baroreflexes in causing sympathetic
+      activation in the human skeletal muscle circulation during orthostatic stress
+    authors:
+    - T. N. Jacobsen
+    - B. J. Morgan
+    - U. Scherrer
+    - S. F. Vissing
+    - R. A. Lange
+    - N. Johnson
+    - W. S. Ring
+    - P. S. Rahko
+    - P. Hanson
+    - R. G. Victor
+    year: 1993
+    journal: Circulation Research
+    volume: '73'
+    issue: '2'
+    pages: 367-378
+    doi: 10.1161/01.RES.73.2.367
+    url: https://doi.org/10.1161/01.RES.73.2.367
+    study_type: Controlled human orthostatic baroreflex physiology study
+    measured_variables:
+    - muscle sympathetic nerve activity
+    - cardiopulmonary baroreflex unloading
+    - sinoaortic baroreflex input
+    - orthostatic stress
+    relevant_findings: Demonstrates that cardiopulmonary and sinoaortic baroreflexes make distinguishable
+      contributions to sympathetic activation during orthostatic stress, motivating a low-pressure feedback
+      pathway separate from the arterial pressure-error sigmoid.
+    limitations: Does not supply the sigmoid, time constant, pressure scale, or vascular gain implemented
+      as the reduced-order Stage 1.4 candidate.
+    diseases:
+    - shared
+    - POTS
+  - id: REF-SHANNON-2000
+    title: Orthostatic Intolerance and Tachycardia Associated with Norepinephrine-Transporter Deficiency
+    authors:
+    - John R. Shannon
+    - Nancy L. Flattem
+    - Jens Jordan
+    - Giris Jacob
+    - Bonnie K. Black
+    - Italo Biaggioni
+    - Randy D. Blakely
+    - David Robertson
+    year: 2000
+    journal: New England Journal of Medicine
+    volume: '342'
+    issue: '8'
+    pages: 541-549
+    doi: 10.1056/NEJM200002243420803
+    url: https://doi.org/10.1056/NEJM200002243420803
+    study_type: Human mechanistic case and family physiological study
+    measured_variables:
+    - norepinephrine transport
+    - orthostatic heart rate
+    - catecholamines
+    - blood pressure
+    relevant_findings: Establishes that a specific catecholamine-handling defect can produce orthostatic
+      intolerance and tachycardia, supporting investigation of catecholamine effects that are not reducible
+      to arterial baroreflex error.
+    limitations: A specific norepinephrine-transporter defect is not a universal mechanism for hyperadrenergic
+      POTS and does not identify the normalized catecholamine-state gains.
+    diseases:
+    - POTS
+  - id: REF-GISOLF-CO2-2004
+    title: Tidal volume, cardiac output and functional residual capacity determine end-tidal CO2 transient
+      during standing up in humans
+    authors:
+    - Janneke Gisolf
+    - Ronald Wilders
+    - Rogier V. Immink
+    - Johannes J. Van Lieshout
+    - John M. Karemaker
+    year: 2004
+    journal: Journal of Physiology
+    volume: '554'
+    issue: '2'
+    pages: 579-590
+    doi: 10.1113/jphysiol.2003.056895
+    url: https://doi.org/10.1113/jphysiol.2003.056895
+    study_type: Human respiratory-circulatory physiology and mathematical modeling study
+    measured_variables:
+    - end-tidal carbon dioxide
+    - tidal volume
+    - cardiac output
+    - functional residual capacity
+    - standing transients
+    relevant_findings: Shows that posture-related end-tidal CO2 transients depend on ventilatory and circulatory
+      factors, not ventilation alone, motivating an explicit dynamic CO2 balance rather than posture-inferred
+      hypocapnia.
+    limitations: The Stage 1.4 single-store arterial-CO2 proxy omits breath dynamics, ventilation-perfusion
+      heterogeneity, lung gas stores, and an end-tidal-to-arterial transformation.
+    diseases:
+    - shared
+  - id: REF-GARRETT-2017
+    title: Postural effects on cerebral blood flow and autoregulation
+    authors:
+    - Zachary K. Garrett
+    - James Pearson
+    - Andrew W. Subudhi
+    year: 2017
+    journal: Physiological Reports
+    volume: '5'
+    issue: '4'
+    pages: e13150
+    doi: 10.14814/phy2.13150
+    url: https://doi.org/10.14814/phy2.13150
+    study_type: Controlled human supine-to-seated physiology study
+    population: 18 healthy adults
+    sample_size: 18
+    measured_variables:
+    - middle cerebral artery blood velocity
+    - end-tidal carbon dioxide
+    - cerebral perfusion pressure
+    - cardiac output
+    relevant_findings: Reports concurrent postural reductions in cerebral velocity, pressure, and end-tidal
+      CO2 but weak individual-level prediction from those candidate drivers, supporting multivariable structural
+      uncertainty rather than a single-cause cerebral model.
+    limitations: Doppler velocity is not volumetric flow; the seated protocol and small cohort do not validate
+      a dynamic CO2 equation or patient-specific response.
+    diseases:
+    - shared
+  - id: REF-SKOOG-2016
+    title: 'Reduced venous compliance: an important determinant for orthostatic intolerance in women with
+      vasovagal syncope'
+    authors:
+    - Johan Skoog
+    - Marcus Lindenberger
+    - Mikael Ekman
+    - Bengt Holmberg
+    - Helene Zachrisson
+    - Toste Länne
+    year: 2016
+    journal: American Journal of Physiology-Regulatory, Integrative and Comparative Physiology
+    volume: '310'
+    issue: '3'
+    pages: R253-R261
+    doi: 10.1152/ajpregu.00362.2015
+    url: https://doi.org/10.1152/ajpregu.00362.2015
+    study_type: Controlled human venous-occlusion plethysmography study
+    measured_variables:
+    - calf venous pressure-volume relation
+    - venous compliance
+    - lower-limb blood pooling
+    - orthostatic tolerance
+    relevant_findings: Provides measured pressure-volume evidence that dependent venous mechanical properties
+      matter for orthostatic responses and motivates comparison of nonlinear constitutive structures.
+    limitations: Women with vasovagal syncope are not POTS or hEDS cohorts; calf measurements cannot be
+      transferred directly to the model splanchnic and lower-limb compartments or to hEDS.
+    diseases:
+    - shared
+  - id: REF-MORRIS-1991
+    title: Factorial Sampling Plans for Preliminary Computational Experiments
+    authors:
+    - Max D. Morris
+    year: 1991
+    journal: Technometrics
+    volume: '33'
+    issue: '2'
+    pages: 161-174
+    doi: 10.1080/00401706.1991.10484804
+    url: https://doi.org/10.1080/00401706.1991.10484804
+    study_type: Methodological sensitivity-analysis paper
+    measured_variables:
+    - elementary effects
+    - computational model inputs and outputs
+    relevant_findings: Defines randomized one-factor-at-a-time trajectory designs and elementary-effect
+      summaries used for global screening.
+    limitations: Morris screening identifies influential inputs under a design; it does not estimate physiological
+      parameter values or population uncertainty.
+    diseases:
+    - shared
+  - id: REF-SALTELLI-2010
+    title: Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity
+      index
+    authors:
+    - Andrea Saltelli
+    - Paola Annoni
+    - Ivano Azzini
+    - Francesca Campolongo
+    - Marco Ratto
+    - Stefano Tarantola
+    year: 2010
+    journal: Computer Physics Communications
+    volume: '181'
+    issue: '2'
+    pages: 259-270
+    doi: 10.1016/j.cpc.2009.09.018
+    url: https://doi.org/10.1016/j.cpc.2009.09.018
+    study_type: Methodological variance-based sensitivity-analysis paper
+    measured_variables:
+    - variance-based sensitivity indices
+    - model output variance
+    relevant_findings: Provides variance-based designs and estimators used to compute first-order sensitivity
+      indices with declared input weighting.
+    limitations: Indices describe variance under chosen input weights and can be unstable at finite sample
+      sizes; they are not clinical importance rankings.
+    diseases:
+    - shared
+  - id: REF-JANSEN-1999
+    title: Analysis of variance designs for model output
+    authors:
+    - Michiel J. W. Jansen
+    year: 1999
+    journal: Computer Physics Communications
+    volume: '117'
+    issue: 1-2
+    pages: 35-43
+    doi: 10.1016/S0010-4655(98)00154-4
+    url: https://doi.org/10.1016/S0010-4655(98)00154-4
+    study_type: Methodological variance-based sensitivity-analysis paper
+    measured_variables:
+    - total sensitivity indices
+    - model output variance
+    relevant_findings: Supplies the total-order estimator used with the Stage 1.4 Saltelli design.
+    limitations: Finite-sample and negative first-order estimates require convergence assessment and uncertainty
+      intervals rather than deterministic interpretation alone.
+    diseases:
+    - shared
+  - id: REF-MARINO-2008
+    title: A methodology for performing global uncertainty and sensitivity analysis in systems biology
+    authors:
+    - Simeone Marino
+    - Ian B. Hogue
+    - Christian J. Ray
+    - Denise E. Kirschner
+    year: 2008
+    journal: Journal of Theoretical Biology
+    volume: '254'
+    issue: '1'
+    pages: 178-196
+    doi: 10.1016/j.jtbi.2008.04.011
+    url: https://doi.org/10.1016/j.jtbi.2008.04.011
+    study_type: Methodological systems-biology uncertainty and sensitivity paper
+    measured_variables:
+    - Latin hypercube samples
+    - partial rank correlation
+    - global sensitivity
+    relevant_findings: Supports Latin hypercube sampling and partial rank correlation for exploring input-output
+      relationships across a declared parameter space.
+    limitations: PRCC presupposes an appropriate monotonic relationship for interpretation and does not
+      prove causality, identifiability, or clinical significance.
+    diseases:
+    - shared
+  - id: REF-MCKAY-1979
+    title: Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output
+      from a Computer Code
+    authors:
+    - M. D. McKay
+    - R. J. Beckman
+    - W. J. Conover
+    year: 1979
+    journal: Technometrics
+    volume: '21'
+    issue: '2'
+    pages: 239-245
+    doi: 10.1080/00401706.1979.10489755
+    url: https://doi.org/10.1080/00401706.1979.10489755
+    study_type: Methodological computer-experiment sampling paper
+    measured_variables:
+    - stratified input samples
+    - computer-code output
+    relevant_findings: Introduces the Latin hypercube sampling approach used for stratified deterministic
+      scenario exploration.
+    limitations: Stratification improves design coverage but does not make samples patients or specify epidemiological
+      probabilities.
+    diseases:
+    - shared
+  - id: REF-GUTENKUNST-2007
+    title: Universally Sloppy Parameter Sensitivities in Systems Biology Models
+    authors:
+    - Ryan N. Gutenkunst
+    - Joshua J. Waterfall
+    - Fergal P. Casey
+    - Kevin S. Brown
+    - Christopher R. Myers
+    - James P. Sethna
+    year: 2007
+    journal: PLoS Computational Biology
+    volume: '3'
+    issue: '10'
+    pages: e189
+    doi: 10.1371/journal.pcbi.0030189
+    url: https://doi.org/10.1371/journal.pcbi.0030189
+    study_type: Methodological identifiability and systems-biology modeling paper
+    measured_variables:
+    - parameter sensitivity spectra
+    - sloppy eigen-directions
+    relevant_findings: Shows that model behavior can constrain combinations of parameters much more strongly
+      than individual parameters, motivating sensitivity-information spectra.
+    limitations: A finite-difference spectrum for three noise-free outputs is not practical identifiability
+      under experimental error.
+    diseases:
+    - shared
+  - id: REF-RAUE-2009
+    title: Structural and practical identifiability analysis of partially observed dynamical models by exploiting
+      the profile likelihood
+    authors:
+    - A. Raue
+    - C. Kreutz
+    - T. Maiwald
+    - J. Bachmann
+    - M. Schilling
+    - U. Klingmüller
+    - J. Timmer
+    year: 2009
+    journal: Bioinformatics
+    volume: '25'
+    issue: '15'
+    pages: 1923-1929
+    doi: 10.1093/bioinformatics/btp358
+    url: https://doi.org/10.1093/bioinformatics/btp358
+    study_type: Methodological identifiability-analysis paper
+    measured_variables:
+    - profile likelihood
+    - structural identifiability
+    - practical identifiability
+    relevant_findings: Supports profiling one parameter while reoptimizing nuisance parameters to expose
+      non-identifiability in partially observed dynamic models.
+    limitations: Likelihood thresholds and practical-identifiability claims require a measurement-error
+      model and appropriate experimental observations; neither is available for the Stage 1.4 calibration-overlapping
+      outputs.
+    diseases:
+    - shared

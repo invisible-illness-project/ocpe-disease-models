@@ -22,7 +22,13 @@ def repository_root() -> Path:
         return candidate
     if (Path.cwd() / "phenotypes").is_dir():
         return Path.cwd()
-    raise FileNotFoundError("Set OCPE_DM_ROOT to the ocpe-disease-models repository root")
+    packaged_data = Path(__file__).resolve().parents[0] / "data"
+    if (packaged_data / "phenotypes").is_dir():
+        return packaged_data
+    raise FileNotFoundError(
+        "Set OCPE_DM_ROOT to the ocpe-disease-models repository root or install "
+        "a wheel containing the packaged phenotype/protocol data"
+    )
 
 
 @dataclass(frozen=True)

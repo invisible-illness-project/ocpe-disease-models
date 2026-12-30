@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ocpe-disease-models"
-version = "0.4.0"
+version = "0.5.0"
 description = "Literature-grounded computational disease models with OCPE semantic interoperability"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -31,6 +31,11 @@ allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ocpe_disease_models"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"phenotypes" = "ocpe_disease_models/data/phenotypes"
+"simulations" = "ocpe_disease_models/data/simulations"
+"ocpe/packages/disease-models" = "ocpe_disease_models/data/ocpe/packages/disease-models"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

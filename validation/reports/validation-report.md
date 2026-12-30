@@ -4,13 +4,13 @@ A pass denotes completion of the declared computational check only. Software exe
 
 | Layer | Status | Pytest result |
 |---|---|---|
-| software | PASS | 131 passed, 1 skipped, 223 deselected in 182.16s (0:03:02) |
-| mathematical | PASS | 45 passed, 310 deselected in 11.71s |
-| physiological | PASS | 83 passed, 272 deselected in 10.89s |
-| disease_phenotype | PASS | 35 passed, 320 deselected in 172.07s (0:02:52) |
-| empirical | PASS | 10 passed, 345 deselected in 96.19s (0:01:36) |
-| sensitivity_uncertainty | PASS | 15 passed, 340 deselected in 132.07s (0:02:12) |
-| scientific_traceability | PASS | 40 passed, 315 deselected in 3.77s |
+| software | PASS | 132 passed, 1 skipped, 251 deselected in 195.24s (0:03:15) |
+| mathematical | PASS | 66 passed, 318 deselected in 12.58s |
+| physiological | PASS | 104 passed, 280 deselected in 14.22s |
+| disease_phenotype | PASS | 35 passed, 349 deselected in 184.86s (0:03:04) |
+| empirical | PASS | 10 passed, 374 deselected in 107.59s (0:01:47) |
+| sensitivity_uncertainty | PASS | 22 passed, 362 deselected in 145.61s (0:02:25) |
+| scientific_traceability | PASS | 40 passed, 344 deselected in 5.01s |
 
 Strict traceability: PASS — 0 errors, 0 warnings.
 

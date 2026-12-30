@@ -656,6 +656,7 @@ def test_mechanism_validation_records_expose_claim_equation_and_parameter_links(
 @pytest.mark.software
 def test_parameter_defaults_and_phenotype_overrides_match_registry():
     """Registry values mirror executable defaults/YAML and disclose range exceptions."""
+    from ocpe_disease_models.models.shared.architecture import Stage14Architecture
     from ocpe_disease_models.models.shared.model import ModelParameters
 
     records = yaml.safe_load(
@@ -663,6 +664,7 @@ def test_parameter_defaults_and_phenotype_overrides_match_registry():
     )["parameters"]
     by_field = {record["model_field"]: record for record in records}
     defaults = ModelParameters()
+    architecture_defaults = Stage14Architecture()
     actual: dict[str, dict[str, dict[str, object]]] = {}
     for path in sorted((REPO_ROOT / "phenotypes").rglob("*.yaml")):
         phenotype = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -673,8 +675,16 @@ def test_parameter_defaults_and_phenotype_overrides_match_registry():
             actual.setdefault(field, {})[phenotype_id] = {"value": value, "config": config}
 
     for field, record in by_field.items():
-        assert hasattr(defaults, field), f"{record['id']} names unknown model field {field}"
-        assert getattr(defaults, field) == pytest.approx(record["value"]), record["id"]
+        if field.startswith("Stage14Architecture."):
+            architecture_field = field.removeprefix("Stage14Architecture.")
+            assert hasattr(architecture_defaults, architecture_field), (
+                f"{record['id']} names unknown model field {field}"
+            )
+            default_value = getattr(architecture_defaults, architecture_field)
+        else:
+            assert hasattr(defaults, field), f"{record['id']} names unknown model field {field}"
+            default_value = getattr(defaults, field)
+        assert default_value == pytest.approx(record["value"]), record["id"]
         assert record["healthy_reference_value"] == pytest.approx(record["value"]), record["id"]
         assert record["nominal_value"] == pytest.approx(record["value"]), record["id"]
         registered = record.get("phenotype_values", {})
